@@ -60,7 +60,7 @@ dist/AnarchyME_v<version>/
 dist/AnarchyME_v<version>.zip
 ```
 
-`build.json` sits **inside `_internal/`**, not beside the exe. It's proof of what the build contains, not something anyone is meant to open, and a stray `.json` next to the exe reads as clutter — which is an invitation to delete it. Deleting it costs the user their download verification and their half-applied-update warning, silently. Builds up to 2.4.2 put it at the root and the app still reads it there, so an old install can still be updated.
+`build.json` sits **inside `_internal/`**, not beside the exe. It's proof of what the build contains, not something anyone is meant to open, and a stray `.json` next to the exe reads as clutter — which is an invitation to delete it. Deleting it costs the user their download verification and their half-applied-update warning, silently.
 
 > ⚠️ **The FOLDER carries the version. The EXE does not.** That's not an
 > oversight — it's load-bearing, for two reasons. The versioned folder is what
@@ -70,7 +70,7 @@ dist/AnarchyME_v<version>.zip
 > **break every desktop shortcut and every non-Steam-game entry** pointing at
 > it, in exchange for nothing.
 
-**Size, measured on the last build made — v2.4.4: 174.0 MB installed, 70.3 MB zipped.** That build predates `audio/` moving out of the Steam mod and into the app, and `audio/` weighs 3.5 MB, so the next one lands a shade above both numbers.
+**Size, measured on the last build made: 174.0 MB installed, 70.3 MB zipped.** That build predates `audio/` moving out of the Steam mod and into the app, and `audio/` weighs 3.5 MB, so the next one lands a shade above both numbers.
 
 ## 🔢 Before a release
 

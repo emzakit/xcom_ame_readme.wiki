@@ -1,9 +1,5 @@
 # 🕐 Programme your own station
 
-> **This is v3.0.0 material.** Everything on this page needs the v3 app. If
-> you're still on a 2.4.x download, none of it will do anything — check the
-> version on your title bar before you spend an evening writing a running order.
-
 Shuffle is not a radio station. A station has a **running order**: an ident, the
 host saying something, a couple of tracks, another ident, an advert if there's
 time, three more tracks, round again.
@@ -977,9 +973,6 @@ is dropped from the roll entirely.
 Check the spelling against [the twelve names above](#events-making-the-station-talk-back).
 `mission_won`, `mission_failed` and `pre_mission` are not among them and never
 were, whatever an older copy of this page said.
-
-**I disabled a pack and its station kept playing.**
-Fixed. If you're on an older build, restart the app.
 
 ---
 

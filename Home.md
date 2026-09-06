@@ -5,7 +5,7 @@
 This wiki covers everything past *"download it and run the exe."* Brand new here? Start with the **[Features](Features)** page — it's the whole tour.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_main_menu.png" alt="The Anarchy Music Engine control panel" width="420">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_main_menu.png" alt="The app's window: the transport and screen toggles down the left, the eight-tab settings panel filling the rest" width="720">
 </p>
 
 ---
@@ -29,6 +29,30 @@ This wiki covers everything past *"download it and run the exe."* Brand new here
 > No wizard. The settings panel is open down the right-hand side from the moment it starts, and it opens on the **Options** tab so a half-finished setup is the first thing you see. Set your **Game Launcher / AML** at the top, press **Find my paths**, and it works most of the rest out from there. Anything it can't, it marks in red on the box that fixes it.
 
 **4.** Drop your music into the folders it builds for you. Done. *Vigilo Confido.*
+
+---
+
+## 🎬 From a zip to music playing
+
+The four steps above in full, for anyone who'd rather not guess. It's about ten minutes, most of which is Steam downloading things.
+
+**1 · Subscribe to both mods and let Steam fetch them.** Tick both in whatever launcher you use — subscribing on its own isn't enough, they have to be *enabled* as well.
+
+**2 · Unzip the app anywhere you like** and run `AnarchyME.exe`. Its own folder is fine; it doesn't want to live next to XCOM and it doesn't install anything.
+
+> Antivirus stopped you? [That's a false positive and here's the honest reason why](Troubleshooting#-flagged-as-a-virus).
+
+**3 · The panel opens on the Options tab.** Set **Game Launcher / AML** — `XCom2.exe`, or your mod launcher — then press **Find my paths**. That one answer gets it the Workshop folder, the log folder, the game config folder and the addon testing folder, and it drops a music folder beside the app to start you off. It never overwrites a box you filled in yourself. A box it couldn't work out goes **red**; a good one goes **green**. The title bar carries a red line until none are red.
+
+**4 · Point Music Library Folder wherever you want your tracks to live** if the one it picked isn't where you want it. Then press **Create JSON File** underneath that box: it builds the `STATE_` folders for you and writes a starter settings file into the folder. Pressing it twice is harmless — it never overwrites.
+
+**5 · Put music in them.** Start with `STATE_AVENGER/` and `STATE_SHELL_MENU/`; they're the two you'll hear first and the two this app is best at. Any of `.mp3` `.ogg` `.wav` `.flac` `.m4a` `.opus` `.wma`, straight in at the top level — **not in a subfolder**, because nothing looks in one.
+
+**6 · Check it worked, before you launch anything.** Open the **Local Files** tab. Every folder the app found is listed with a count, and every track named underneath. Your files are there, or the app never saw them — and that's the whole question answered in one look, with no game running.
+
+**7 · Start the app first, then XCOM.** In that order, always: the game reads the app's track list once at launch and cannot be made to read it again.
+
+**8 · You should hear your music on the main menu.** If you don't, [Troubleshooting](Troubleshooting) opens with the two faults that account for nearly all of it.
 
 ---
 
@@ -98,6 +122,7 @@ You don't have to alt-tab out to change the record.
 - 📂 Which folder scores which screen — `music_readme.md`, in your music folder
 - ⬇️ [Latest release](https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA)
 - 🎮 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3796844123)
+- 🐛 [Report a bug](https://github.com/emzakit/xcom_ame_readme/issues)
 - 🐛 Something's broken — see [Troubleshooting](Troubleshooting)
 
 ---

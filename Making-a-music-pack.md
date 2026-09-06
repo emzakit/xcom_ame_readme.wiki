@@ -28,6 +28,7 @@ Think of it as handing someone else a copy of your tape.
 - [8. Build](#8-build)
 - [9. Test it](#9-test-it)
 - [10. Publish](#10-publish)
+- [Soundtrack or station?](#soundtrack-or-station)
 - [The optional bits](#the-optional-bits)
 - [Handing a pack to a friend](#handing-a-pack-to-a-friend)
 - [Troubleshooting](#troubleshooting)
@@ -428,6 +429,64 @@ Then tell me about it — I'd genuinely like to see what people build with this.
 
 ---
 
+## Soundtrack or station?
+
+Your pack is one of two things, and by default it's the first.
+
+**A soundtrack** plays in the background and changes with whatever screen the
+player is on — the Avenger, the Geoscape, a firefight. The player never picks
+it and never sees it listed. This is what you get by doing nothing, and for
+most packs it's the right answer: you wrote music for the game, and the game
+plays it at the right moments.
+
+**A station** sits on the dial in the in-game overlay. The player can flick
+through the stations, tune to yours on purpose, and the app remembers the one
+they chose. You have to ask for this.
+
+Ask for it in one of two ways.
+
+**The whole pack is one station** — the common case. One line:
+
+```json
+{
+  "name": "The Sundown Frequency 89.3",
+  "type": "radio"
+}
+```
+
+**Or some of it is** — for a pack that ships background music *and* a station.
+Name the stations under `dial`, and everything you don't name stays soundtrack:
+
+```json
+{
+  "name": "Big Pack",
+  "folders": {
+    "STATE_AVENGER": "Content/ambient"
+  },
+  "dial": {
+    "sundown": {
+      "name": "The Sundown Frequency 89.3",
+      "folder": "Content/sundown"
+    }
+  }
+}
+```
+
+`folders` is your soundtrack half — screens to folders, exactly as before.
+`dial` is your station half. They're independent; a pack can have either, both,
+or neither.
+
+Leave `"name"` off a `dial` entry and the station takes the pack's own name.
+That's fine for one station and confusing for four, so name them if you have
+more than one.
+
+> **Why you have to ask.** Every pack used to land on the dial automatically,
+> which meant a pack of forty combat cues showed up as forty things to tune to.
+> Nobody tunes to Combat Music on purpose. Declaring keeps the dial to the
+> things somebody actually built as stations.
+
+---
+
 ## The optional bits
 
 Everything above is a complete pack. These are the extras, and every one of them
@@ -517,7 +576,12 @@ The roles are `music`, `jingle`, `dj`, `transition`, `ad`, `news`, `id`, `intro`
 stops a song called `The_DJ_Song.mp3` becoming host chatter. Tag a folder and you
 get a sensible rotation for free, with no format clock at all.
 
-### A station, and its own sound effects
+### A running order, and its own sound effects
+
+> The block below is called `stations`, and it is **not** what puts your pack
+> on the in-game dial. It is a running order. The dial is the `dial` block,
+> described in [Soundtrack or station?](#soundtrack-or-station) above. Two
+> different jobs that both got called "station" for a long time.
 
 Add a `stations` block to your `xipod_settings.json` and your pack stops being
 a folder to shuffle and becomes a **running order** — jingle, the host says one

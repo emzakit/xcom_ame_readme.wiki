@@ -40,6 +40,12 @@ Nothing to restart. Nothing to rescan by hand.
 
 ## What's on a card
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_stations.png" alt="The Stations tab: a name box and Create station button at the top, one folded row per station, and below them one station opened out into its full set of controls" width="720">
+</p>
+
+<p align="center"><em>Two stations. <strong>Blues</strong> is folded up — the header alone tells you it has a DJ and nothing to play yet. <strong>Rock</strong> is open, showing every control a card has.</em></p>
+
 Each station folds open into the same set of controls.
 
 | Control | What it does |
@@ -50,7 +56,7 @@ Each station folds open into the same set of controls.
 | **Plays on** | Which of the game's screens this station takes. |
 | **Default station** | Which station that screen starts on. See [below](#several-stations-on-one-screen). |
 | **DJ** | Who presents it, or *Nobody — just the music*. |
-| **Preview** | Hear that DJ before you commit to them. |
+| **Preview Jingle** · **Preview DJ** | Hear that presenter before you commit to them — the two halves on separate buttons, so you can audition one without the other. |
 | **Remove** | Forgets the station. Your music and the DJ pack are untouched. |
 
 A station with a DJ on it grows two more rows: **Songs between links**, and
@@ -149,26 +155,21 @@ music* sits at the top, which is where a station starts.
 
 ### Preview — hear them first
 
-**Preview** plays a sample of that presenter: their **jingle**, then the **DJ**
-talking. Up to eight seconds of each — a shorter clip plays right through, a
-long one is cut and faded — and both are drawn at random from what the pack
-ships, so pressing it twice gets you two different clips.
-
-**A preview plays:** sits under the list of cards, with a tick box for each
-half — *the jingle* and *the DJ*. Turn either off and you'll hear only the
-other; turn both off and the line beside them tells you a preview would play
-nothing. They're settings of the audition, not of a station, so they're on the
-page once rather than on every card.
+Two buttons, one per half of what a presenter brings: **Preview Jingle** plays
+the station ident, **Preview DJ** plays them talking. Up to eight seconds each
+— a shorter clip plays right through, a long one is cut and faded — and both
+are drawn at random from what the pack ships, so pressing either twice gets you
+two different clips.
 
 It plays through your speakers on its own, without touching whatever the app is
 already playing, so you can audition four presenters in a row without stopping
 the music.
 
-> **A pack with neither gets a dead button and a sentence saying why:**
-> *"{DJ}'s pack ships no jingle and nothing recorded, so there is nothing to
-> preview."* That's a pack that ships only ads, or only station idents — it
-> still works fine on a station, there's just nothing to audition. A button
-> that looked live and did nothing would be worse.
+> **A pack missing one half says so rather than playing silence** — *"…'s pack
+> ships no jingle."*, or *"…'s pack ships no voice clips."* That's a pack that
+> ships only ads, or only station idents. It works fine on a station; there's
+> just nothing to audition on that button. Press either with no DJ picked and
+> it tells you that instead.
 
 ### Songs between links
 
@@ -208,11 +209,10 @@ and **Show all stations** doesn't bring them back. That switch is about which
 *screens* are worth tuning to, and "show me everything" is a fair answer to
 that question. It isn't a fair answer to "this presenter has nothing to play".
 
-> **This changed in v3, and the old behaviour is the reason.** An unassigned DJ
-> used to sit on the dial like any other station. Tuning to one announced that
-> presenter by name in the comms log, and then played **the screen's own
+> **And there's a reason for that.** An unassigned DJ on the dial would announce
+> that presenter by name in the comms log, and then play **the screen's own
 > shuffle** underneath — somebody else's records, wearing their name, with
-> nothing anywhere saying so. The dial was telling you something that wasn't
+> nothing anywhere saying so. The dial would be telling you something that wasn't
 > true, and that's worse than a station that isn't offered.
 
 Give them a station with music on it and they're on the dial straight away.
@@ -246,10 +246,10 @@ nothing at all.
 
 **The fix takes ten seconds: point the station at the screen's own folder**, or
 at a folder of *different* music. Either works fine. Copying your Avenger tracks
-into a second folder is the one arrangement that doesn't — and until v3 it
-failed in total silence, with the card cheerfully reading *"on Avenger"* and
-*"43 tracks found"* while your own music played underneath a presenter who
-never said a word. Somebody lost an hour to that. Now it just tells you.
+into a second folder is the one arrangement that doesn't — and left unsaid it
+fails in total silence, with the card cheerfully reading *"on Avenger"* and
+*"43 tracks found"* while your own music plays underneath a presenter who
+never says a word. Somebody lost an hour to that. So the app just tells you.
 
 ---
 

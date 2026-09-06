@@ -20,7 +20,7 @@ It also spots a cinematic coming and shouts about it *before* the thing actually
 
 > 🛡️ **The nice side effect of keeping this as two separate processes:** one dodgy audio file can't take the game down with it. Worst case, the app shrugs, skips the track, and carries on regardless. Nobody's losing a campaign to a corrupted mp3.
 
-The comms log — now the sixth tab in the settings panel — is the app narrating exactly this, out loud: every state it spots, every track it picks, every path it can't find.
+The comms log — the seventh tab in the settings panel — is the app narrating exactly this, out loud: every state it spots, every track it picks, every path it can't find.
 
 It also reads MMS's own log output as a backup, so one missed signal doesn't mean total silence.
 
@@ -144,7 +144,7 @@ So the app writes `XComShellSound.ini`, `XComStrategySound.ini` and `XComTactica
 
 ### 🧪 Prove it without the game
 
-Everything above is a claim about what happens when a line appears in a log file. The **Test Bench** — the seventh tab — is where you check it, no XCOM required.
+Everything above is a claim about what happens when a line appears in a log file. The **Test Bench** — the eighth and last tab — is where you check it, no XCOM required.
 
 Its own description says the point better than I can: *every button here writes a real line into a fake log, and the app reads it exactly the way it reads XCOM's.* Not a shortcut into the director, not a bus event published by hand — an actual line, written to an actual file, tailed by the actual watcher. If it works there it works in the game.
 
@@ -200,11 +200,24 @@ Want to build the `.exe` yourself instead? **[Building the exe](Building-the-exe
 
 ## 🧭 Setting it up
 
-There is no setup wizard any more, and there are no settings windows. Everything lives in **one panel down the right-hand side of the main window**, always open, as tabs: **Options, Effects, Addons, Stations, Updater, Comms Log, Test Bench**.
+There is no setup wizard any more, and there are no settings windows. Everything lives in **one panel down the right-hand side of the main window**, always open, as eight tabs: **Options, Local Files, Effects, Addons, Stations, Updater, Comms Log, Test Bench**.
 
 It opens on **Options** deliberately — so a broken setup is the first thing you see rather than something you go looking for. A path that's wrong or missing turns **red in the box itself**, and the title bar carries a plain "Settings incomplete, app won't work" line until it isn't.
 
 New install? Set your **Game Launcher / AML** first, then press **Find my paths** — most of the rest can be worked out from it, and it never overwrites a path you've already set yourself.
+
+**There is no Save button on Options**, and there isn't meant to be: a path is written the moment you finish typing it.
+
+Under the music folder box sit the two controls that aren't paths, and a line saying which of them you need:
+
+| | |
+|---|---|
+| **Create JSON File** | Makes the `STATE_` folders and writes a starter `xipod_settings.json` into your music folder. It never overwrites one that's already there, so pressing it twice is harmless |
+| **Reset JSON File** | Starts that file over from the shipped one. Your current file is moved aside with the date on the end of its name rather than deleted |
+
+> Your music plays perfectly well with no `xipod_settings.json` at all — the app reads the folders as it finds them. What you can't do without one is **rename a station or name a DJ**. The line above the buttons says which of the two situations you're in.
+>
+> **Reset is the only route in.** A settings file scaffolded before a change to the shipped one keeps the old wording for ever, by design: nothing else ever overwrites a file you might have edited.
 
 ### Must have paths
 
@@ -250,7 +263,6 @@ A handful of keys are deliberately config-file-only. They're not secret, they're
 
 | Key | Default | What it does |
 |---|---|---|
-| `transition` | `"crossfade"` | The other value is `"sweep"`. Read at startup. |
 | `overlay_hotkey` | `Ctrl+Alt+R` | Summons the overlay. |
 | `hotkey_play_pause` / `hotkey_next` / `hotkey_prev` | `Ctrl+Alt+P` / `N` / `B` | Global transport keys, registered by the app itself. Media keys work as values but aren't the default, because Windows would then hand us that key for the whole desktop — along with whatever else you had bound to it. Blank means "don't register this one". |
 

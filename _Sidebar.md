@@ -4,7 +4,9 @@
 
 **🎧 Using it**
 - [Home](Home)
+  - [Set it up, start to finish](Home#-from-a-zip-to-music-playing)
 - [Features](Features)
+  - [Did it find my music?](Features#-did-it-find-my-music)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 - [Console commands](Console-commands)
@@ -18,4 +20,5 @@
 
 **🔗 Links**
 - [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3796844123)
+- [Report a bug](https://github.com/emzakit/xcom_ame_readme/issues)
 - [Music Modding System](https://steamcommunity.com/sharedfiles/filedetails/?id=757398474) — *required*

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📦 Start your own station</title>
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<div class="wrap">
+<nav><h3 id="-anarchy-music-engine">📡 <a href="index.html">Anarchy Music Engine</a></h3>
+<p><em>Broadcasting from a van that is, at best, structurally optimistic.</em></p>
+<p><strong>🎧 Using it</strong></p>
+<ul>
+<li><a href="index.html">Home</a></li>
+<ul>
+<li><a href="index.html#-from-a-zip-to-music-playing">Set it up, start to finish</a></li>
+</ul>
+<li><a href="Features.html">Features</a></li>
+<ul>
+<li><a href="Features.html#-did-it-find-my-music">Did it find my music?</a></li>
+</ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="FAQ.html">FAQ</a></li>
+<li><a href="Console-commands.html">Console commands</a></li>
+<li><a href="The-format-clock.html">Programme a station</a></li>
+<li><a href="Making-a-music-pack.html" class="current">Make a music pack</a></li>
+<li><a href="Stations.html">Stations</a></li>
+</ul>
+<p><strong>🔧 Under the bonnet</strong></p>
+<ul>
+<li><a href="How-it-works.html">How it works</a></li>
+<li><a href="Building-the-exe.html">Building the exe</a></li>
+</ul>
+<p><strong>🔗 Links</strong></p>
+<ul>
+<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3796844123">Steam Workshop</a></li>
+<li><a href="https://github.com/emzakit/xcom_ame_readme/issues">Report a bug</a></li>
+<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=757398474">Music Modding System</a> — <em>required</em></li>
+</ul></nav>
+<main><h1 id="-start-your-own-station">📦 Start your own station</h1>
+<p>A music pack is a folder carrying audio files and one small settings file. Anyone who gets hold of it has your tracks turned up in their library alongside their own, with a simple on/off switch in the <strong>Addons</strong> tab.</p>
+<p><strong>No UnrealScript. No coding.</strong> It&#x27;s a content-only mod, and the template handles every fiddly part for you. Realistically: <em>name it, drop your music in, fill in a few lines, build.</em></p>
+<p>Think of it as handing someone else a copy of your tape.</p>
+<blockquote>
+<p><strong>The Workshop is no longer the only route.</strong> The app looks for packs in three places: the Steam Workshop folder, your <strong>Addon Testing / Offline Mod Folder</strong>, and the listener&#x27;s own music folder. That last one means a pack you zip up and send a friend has somewhere legitimate to go without either of you touching Steam — see <a href="#handing-a-pack-to-a-friend">Handing a pack to a friend</a>.</p>
+</blockquote>
+<hr>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#-before-you-start-what-youre-allowed-to-upload">Before you start: what you&#x27;re allowed to upload</a></li>
+<li><a href="#what-youll-need">What you&#x27;ll need</a></li>
+<li><a href="#1-set-up-the-sdk">1. Set up the SDK</a></li>
+<li><a href="#2-install-the-template">2. Install the template</a></li>
+<li><a href="#3-create-your-mod">3. Create your mod</a></li>
+<li><a href="#4-check-the-names-took">4. Check the names took</a></li>
+<li><a href="#5-fill-in-xipod_settingsjson">5. Fill in xipod_settings.json</a></li>
+<li><a href="#6-make-your-music-folder">6. Make your music folder</a></li>
+<li><a href="#7-add-your-audio">7. Add your audio</a></li>
+<li><a href="#8-build">8. Build</a></li>
+<li><a href="#9-test-it">9. Test it</a></li>
+<li><a href="#10-publish">10. Publish</a></li>
+<li><a href="#soundtrack-or-station">Soundtrack or station?</a></li>
+<li><a href="#the-optional-bits">The optional bits</a></li>
+<li><a href="#handing-a-pack-to-a-friend">Handing a pack to a friend</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#reference-the-state-folders">Reference: the state folders</a></li>
+</ul>
+<hr>
+<h2 id="-before-you-start-what-youre-allowed-to-upload">⚖️ Before you start: what you&#x27;re allowed to upload</h2>
+<p><strong>This is the section that can get your Steam account slapped</strong>, so it earns a few paragraphs before we get to the fun part.</p>
+<p>You&#x27;d be publishing audio to Steam <strong>under your own account</strong>, which makes it entirely your responsibility. Not mine. Not Valve&#x27;s.</p>
+<p>The actual rules, no dressing up:</p>
+<ul>
+<li><strong>Music you don&#x27;t hold the rights to doesn&#x27;t belong on the Workshop.</strong> Ripping</li>
+ a commercial album, a film score or a radio station into a pack and publishing
+ it is copyright infringement, however routine it looks across modding
+ communities generally.
+<li>Valve acts on DMCA notices. The realistic outcome is your item pulled and a</li>
+ strike landing on <strong>your</strong> account, not a stern warning.
+<li>Safe ground: <strong>your own compositions</strong>, music you have <strong>explicit permission</strong></li>
+ to redistribute, or tracks under a licence that clearly allows it — Creative
+ Commons, public domain, royalty-free libraries. Check the actual licence, and
+ honour any attribution it asks for.
+</ul>
+<blockquote>
+<p><strong>Just want a favourite album scoring your own Avenger? You don&#x27;t need a pack for that.</strong> Drop the files straight into your own <code>STATE_*</code> folders and enjoy them there. Nothing leaves your machine, and none of the above applies — that concern only kicks in the moment you publish something for other people to download.</p>
+</blockquote>
+<p><em>Not legal advice — I&#x27;m a modder, not a lawyer. If you&#x27;re genuinely unsure about a track, the safe answer is don&#x27;t publish it.</em></p>
+<p>Realistically, some of you will publish it anyway — that&#x27;s just how this hobby goes, and I&#x27;m not pretending otherwise. So if you&#x27;re going to gamble, gamble smart: things like radio station rips (GTA and friends), DJ sets, podcasts, or film and game scores tend to sit in much friendlier territory than a chart album ripped straight off a streaming service. A scraped mp3 collection is a far easier target for an automated takedown than most other content on here. Keep the risky stuff on your own desktop, where it&#x27;s just for you.</p>
+<p>You&#x27;re broadcasting under the Anarchy Music Engine banner now. ADVENT&#x27;s not the only one who can end a station&#x27;s run — so be smart about it.</p>
+<hr>
+<h2 id="what-youll-need">What you&#x27;ll need</h2>
+<p><strong>The XCOM 2 SDK</strong> — free in your Steam library under Tools. Get it set up with <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=956935800">this guide</a>.</p>
+<blockquote>
+<p><strong>&quot;But I only play War of the Chosen!&quot;</strong></p>
+<p>That&#x27;s fine. Use the <strong>plain XCOM 2 SDK, not the WOTC one.</strong> Packs built with it work in both, and the XCOM 2 SDK is considerably less painful to set up. Save yourself the headache.</p>
+</blockquote>
+<p><strong>The template — it ships with the app.</strong> Look in the folder you unzipped Anarchy Music Engine into:</p>
+<pre><code>AnarchyME_v&lt;version&gt;/
+  Music Pack Template/
+    AnarchyFMTemplate.zip   &lt;- the ModBuddy project template
+    how_to.txt              &lt;- where to put it, in three lines</code></pre>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">File</th>
+<th style="text-align:left">What it&#x27;s for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>AnarchyFMTemplate.zip</strong></td>
+<td style="text-align:left">The ModBuddy project template — everything pre-built for you</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>how_to.txt</strong></td>
+<td style="text-align:left">The same instructions as the next two steps, kept beside the file</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Your audio</strong>, in a format Anarchy Music Engine actually reads: <code>.mp3</code>, <code>.ogg</code>, <code>.wav</code>, <code>.flac</code>, <code>.m4a</code>, <code>.opus</code>, <code>.wma</code>. No conversion required.</p>
+<blockquote>
+<p>The original project template grew out of E3245&#x27;s <a href="https://docs.google.com/document/d/1qWKWoiinOu-A4u4W6L9g7gUdWPabb5_vkd0zHO6egSw/edit?tab=t.0">mammoth modding guide</a> — yes, it&#x27;s every bit as fiddly as it looks. Without robojumper, E3245 and the rest of the XCOM modding crowd, this mod wouldn&#x27;t exist at all. They&#x27;re rockstars. All I&#x27;ve done here is smooth off a few of the sharper edges.</p>
+</blockquote>
+<hr>
+<h2 id="1-set-up-the-sdk">1. Set up the SDK</h2>
+<p>Install it, then in ModBuddy go to <strong>Tools → Options</strong> and set your paths.</p>
+<p><strong>Projects and Solutions</strong> → wherever you&#x27;d like your solutions to live. Anarchy Radio FM makes an <code>addon_projects</code> folder next to itself that you can point straight at.</p>
+<p align="center">
+  <img src="assets/addon_instructions/img_addon_01a.png" alt="ModBuddy Tools > Options, project location" width="720">
+</p>
+<p><strong>XCOM 2 → General → user path</strong> → leave it at ModBuddy&#x27;s default:</p>
+<pre><code>\steamapps\common\XCOM 2 SDK\Binaries\Win32\ModBuddy\Mods</code></pre>
+<p align="center">
+  <img src="assets/addon_instructions/img_addon_01b.png" alt="ModBuddy XCOM 2 user path, where builds land" width="720">
+</p>
+<p>That&#x27;s the same folder Anarchy Music Engine watches for packs by default, so a finished build is testable the moment it&#x27;s done — nothing to copy anywhere. If you&#x27;d rather keep the two apart, point the app&#x27;s <strong>Addon Testing / Offline Mod Folder</strong> (in Options) somewhere else and copy each build across by hand instead.</p>
+<hr>
+<h2 id="2-install-the-template">2. Install the template</h2>
+<p>Drop <strong>AnarchyFMTemplate.zip</strong> — from the <code>Music Pack Template</code> folder beside the app, still zipped, don&#x27;t extract it — into:</p>
+<pre><code>\SteamLibrary\steamapps\common\XCOM 2 SDK\Binaries\Win32\ModBuddy\Extensions\Application\ProjectTemplates\XCOM2Mod\1033</code></pre>
+<p align="center">
+  <img src="assets/addon_instructions/img_addon_02a.png" alt="The template zip sitting alongside the stock XCOM 2 templates" width="720">
+</p>
+<p>ModBuddy picks it up the next time it starts.</p>
+<blockquote>
+<p><strong>The <code>xipod_settings.json</code> the template creates is the plain one</strong>, with none of the optional blocks this page describes. That is deliberate — a starter file you add to rather than one you cut down. Everything below explains what each key does and what happens if you leave it out.</p>
+</blockquote>
+<hr>
+<h2 id="3-create-your-mod">3. Create your mod</h2>
+<p><strong>File → New → Project</strong>, and pick the <strong>AnarchyFMTemplate</strong> template.</p>
+<p>Give it a short name with <strong>no spaces and no punctuation</strong> — <code>GTARadio</code>, <code>SynthwavePack</code>. Unreal uses this as the mod package name, and it has no patience for anything fancier.</p>
+<blockquote>
+<p>This is the <em>package</em> name, not what people will see. The public title comes later, at <a href="#10-publish">step 10</a>, and that one wants <strong>(XIPOD)</strong> on the end.</p>
+</blockquote>
+<p align="center">
+  <img src="assets/addon_instructions/img_addon_02b.png" alt="Creating a new project from the template" width="720">
+</p>
+<hr>
+<h2 id="4-check-the-names-took">4. Check the names took</h2>
+<p><strong>Don&#x27;t skip this step.</strong> The template&#x27;s meant to fill your project name in everywhere automatically, and mostly it does — but it has a mind of its own on occasion, so it&#x27;s worth thirty seconds of checking now rather than an hour of confusion later.</p>
+<p>Right-click the project → <strong>Properties</strong>, and confirm <strong>Mod Name</strong> and <strong>Description</strong> are actually yours.</p>
+<p><strong>For safety, click the &quot;new&quot; button to generate a fresh mod ID.</strong></p>
+<p align="center">
+  <img src="assets/addon_instructions/img_addon_03a.png" alt="Project properties with the mod name and description filled in" width="720">
+</p>
+<p>Then check the same thing in <code>Config/</code>:</p>
+<p align="center">
+  <img src="assets/addon_instructions/img_addon_03b.png" alt="Checking the config files use the project name" width="720">
+</p>
+<p><strong>This is what you&#x27;re checking for</strong> — the template&#x27;s placeholders left sitting there untouched:</p>
+<p align="center">
+  <img src="assets/addon_instructions/img_addon_03c.png" alt="Mod properties still showing the literal $Name$ and $Description$ placeholders" width="720">
+</p>
+<p>If you spot <code>$Name$</code> or <code>$Description$</code> anywhere, type over them. Everything downstream assumes these names agree with each other, and a mismatch fails the build in a genuinely confusing way — <code>0 error(s)</code> and <code>FAILED</code> sitting on consecutive lines, taunting you.</p>
+<hr>
+<h2 id="5-fill-in-xipod_settingsjson">5. Fill in xipod_settings.json</h2>
+<p>This is the file that turns your mod into a music pack. <strong>Don&#x27;t rename it</strong> — that exact filename is how Anarchy Music Engine recognises one, and it&#x27;s identical for every pack anyone&#x27;s ever made.</p>
+<p>Fill in the top four lines: <code>name</code>, <code>author</code>, <code>description</code> and <code>genres</code> are what people see in the Addons tab, and <code>genres</code> drives the genre filter there.</p>
+<p>Then <strong><code>folders</code></strong>, which is the only part that actually matters. Each key is a screen name; each value is a folder <strong>path relative to this file</strong>. Point them wherever your audio ended up, and delete every screen you aren&#x27;t scoring — a screen you leave out is a screen your pack doesn&#x27;t claim.</p>
+<p align="center">
+  <img src="assets/addon_instructions/img_addon_05.png" alt="Editing xipod_settings.json down to the screens you're using" width="720">
+</p>
+<p align="center"><em>One way of laying it out — a folder per screen. Pointing several screens at one folder works just as well.</em></p>
+<p>A complete, working file, in case you need to start fresh:</p>
+<pre><code class="language-json">{
+    &quot;name&quot;: &quot;Name of your addon&quot;,
+    &quot;author&quot;: &quot;Your name&quot;,
+    &quot;description&quot;: &quot;what kind of addon is it&quot;,
+    &quot;genres&quot;: [&quot;separate&quot;, &quot;genres&quot;, &quot;with&quot;, &quot;commas&quot;],
+    &quot;folders&quot;: {
+        &quot;STATE_AVENGER&quot;: &quot;Content/&quot;,
+        &quot;STATE_GEOSCAPE&quot;: &quot;Content/&quot;,
+        &quot;STATE_RESISTANCE_RADIO&quot;: &quot;Content/&quot;
+    }
+}</code></pre>
+<p>Several screens can share a single folder, exactly as above — that&#x27;s the whole of it for most packs. The full list of screen names is in <a href="#reference-the-state-folders">the reference</a> at the bottom of this page. A name that isn&#x27;t on that list is skipped with a note in the app&#x27;s comms log.</p>
+<blockquote>
+<p><strong>⚠️ A screen folder is read ONE LEVEL DEEP.</strong> Point <code>STATE_AVENGER</code> at <code>Content/</code> and it plays everything sitting directly in <code>Content/</code>. It does <strong>not</strong> go into <code>Content/somesubfolder/</code>. If you want your audio organised in subfolders, either give each subfolder its own line in <code>folders</code>, or write a <a href="The-format-clock.html">format clock</a> — a station&#x27;s <code>pool</code> <em>does</em> search all the way down, which is the difference people trip over.</p>
+</blockquote>
+<blockquote>
+<p><strong>Use forward slashes.</strong> A single backslash is a JSON escape character and makes the whole file unreadable.</p>
+</blockquote>
+<blockquote>
+<p>Lost the file entirely? Open Notepad, paste the block above in, and save it in your mod&#x27;s root folder as <code>xipod_settings.json</code>. Watch that Notepad doesn&#x27;t quietly tack <code>.txt</code> onto the end without asking.</p>
+</blockquote>
+<hr>
+<h2 id="6-make-your-music-folder">6. Make your music folder</h2>
+<p>Right-click <strong>Content → Add → New Folder</strong>.</p>
+<p align="center">
+  <img src="assets/addon_instructions/img_addon_04a.png" alt="Adding a new folder under Content" width="720">
+</p>
+<p><strong>Easiest option:</strong> don&#x27;t make one at all. Drop your audio straight into <code>Content/</code> and leave every line in <code>folders</code> pointing at <code>&quot;Content/&quot;</code>. One pile of music, every screen you named playing from it, nothing to keep in step.</p>
+<p><strong>Or name a folder to match the screen</strong> — <code>STATE_RESISTANCE_RADIO</code> here, for example — and point that screen&#x27;s line at it.</p>
+<p align="center">
+  <img src="assets/addon_instructions/img_addon_04b.png" alt="Folder named to match the state" width="720">
+</p>
+<p><strong>Or name it whatever you like</strong> — <code>podcast</code>, <code>bangers</code>, anything at all — as long as you point <code>xipod_settings.json</code> at it in return:</p>
+<pre><code class="language-json">&quot;STATE_RESISTANCE_RADIO&quot;: &quot;Content/podcast/&quot;</code></pre>
+<p align="center">
+  <img src="assets/addon_instructions/img_addon_04c.png" alt="Folder with a custom name, with the settings file pointing at it" width="720">
+</p>
+<p>Whichever you pick, remember the one-level rule from step 5: the folder you name is the folder that&#x27;s read, and nothing below it.</p>
+<hr>
+<h2 id="7-add-your-audio">7. Add your audio</h2>
+<p>Drop your files into the folder, then — and <strong>this is the step people skip</strong> — right-click that folder → <strong>Add → Existing Item</strong>, and select your tracks.</p>
+<p align="center">
+  <img src="assets/addon_instructions/img_addon_04d.png" alt="Audio files added to the project" width="720">
+</p>
+<p>Files just sitting in the folder without being added to the project <strong>will not be copied when you build.</strong> The build reports success, the finished pack turns up completely empty, and absolutely nothing tells you why.</p>
+<hr>
+<h2 id="8-build">8. Build</h2>
+<p><strong>Build → Clean Solution</strong>, then <strong>Build → Build Solution.</strong></p>
+<p align="center">
+  <img src="assets/addon_instructions/img_addon_06.png" alt="Clean and build the solution in ModBuddy" width="720">
+</p>
+<blockquote>
+<p><strong>Clean before every rebuild.</strong> Stale output is a remarkably reliable source of confusing results that have nothing to do with your actual changes.</p>
+</blockquote>
+<p>Your built pack lands here:</p>
+<pre><code>\steamapps\common\XCOM 2 SDK\Binaries\Win32\ModBuddy\Mods\&lt;YourModName&gt;</code></pre>
+<hr>
+<h2 id="9-test-it">9. Test it</h2>
+<p>If you left the paths at their defaults back in <a href="#1-set-up-the-sdk">step 1</a>, it&#x27;s already sitting exactly where Anarchy Music Engine is looking. Nothing to copy anywhere.</p>
+<p>Open the app and go to the <strong>Addons</strong> tab, down the right-hand side of the main window. Your pack should be listed and ticked, with its track count showing. Click the card header to unfold it and see the author, description and which screens it scores.</p>
+<p><strong>There&#x27;s no Save button any more.</strong> Ticking or unticking a pack writes the setting and rescans the library on its own, a beat after your last click — so the change is audible without restarting anything.</p>
+<p><strong>Not there?</strong> Hit <strong>Refresh</strong>. The list is built when the panel is, so a pack you&#x27;ve only just subscribed to or dropped in is invisible until something goes and looks again — that&#x27;s what Refresh is. It re-reads the descriptors <em>and</em> rescans the audio behind them.</p>
+<p>Every card carries a badge saying which folder its pack came out of, so you can always tell your in-progress build from a subscribed one:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Badge</th>
+<th style="text-align:left">Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>TEST</strong></td>
+<td style="text-align:left">Found in your Addon Testing / Offline Mod Folder</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Music Library Folder</strong></td>
+<td style="text-align:left">Someone dropped it in beside your own tracks</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Workshop Folder</strong></td>
+<td style="text-align:left">An ordinary subscribed pack</td>
+</tr>
+</tbody>
+</table></div>
+<p>Heads up: you do <strong>not</strong> need to enable it inside the Alternative Mod Launcher for any addon to work. The app reads the files off disk itself; its own switch is all it needs.</p>
+<p>Then load the game and listen. If it plays, you&#x27;re done.</p>
+<p>Working somewhere else? Copy the built folder into whichever folder you&#x27;ve set as your <strong>Addon Testing / Offline Mod Folder</strong>, or straight into <code>\SteamLibrary\steamapps\workshop\content\268500</code>. Either works — but a pack placed by hand is only searched for <strong>three folders deep</strong>, so don&#x27;t bury it.</p>
+<hr>
+<h2 id="10-publish">10. Publish</h2>
+<p>Back in ModBuddy: <strong>Tools → Publish Mod</strong>. Fill in the title, description and preview image, and upload.</p>
+<blockquote>
+<h3 id="-put-xipod-in-the-workshop-title">📛 Put <strong>(XIPOD)</strong> in the Workshop title</h3>
+<pre><code>GTA Radio Rock (XIPOD)
+Synthwave Avenger Pack (XIPOD)</code></pre>
+<p><strong>Please do this.</strong> The Workshop has no category for &quot;music pack that needs Anarchy Music Engine&quot;, so the tag in the title is the only thing making these findable — searching <strong>XIPOD</strong> brings up the lot, yours included.</p>
+<p>It also saves someone subscribing to a pack, hearing nothing, and assuming it&#x27;s broken. It isn&#x27;t; they just don&#x27;t have the app. The tag is a hint before that happens rather than an explanation afterwards.</p>
+<p>Only the <strong>Workshop title</strong> needs it. Your project name from <a href="#3-create-your-mod">step 3</a> stays short and punctuation-free — Unreal has no patience for brackets.</p>
+<p><strong>A published example to copy from:</strong> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3775888357">Resistance Podcast</a> — title, description and preview image all laid out the way this section describes. Worth a look before you write your own. <a href="https://steamcommunity.com/workshop/filedetails/?id=3785517540"><strong>Full collection of addons --&gt;</strong></a></p>
+</blockquote>
+<p align="center">
+  <img src="assets/addon_instructions/img_addon_08.png" alt="Publishing the mod from ModBuddy" width="720">
+</p>
+<p>Worth putting in the Workshop description itself:</p>
+<ul>
+<li>That it needs <strong>Anarchy Music Engine</strong> — the pack alone makes no sound whatsoever.</li>
+<li>Which screens it scores, so people know exactly what they&#x27;re subscribing to.</li>
+<li>Where the music came from and under what licence, especially if it&#x27;s your own work.</li>
+</ul>
+<p>Then tell me about it — I&#x27;d genuinely like to see what people build with this.</p>
+<hr>
+<h2 id="soundtrack-or-station">Soundtrack or station?</h2>
+<p>Your pack is one of two things, and by default it&#x27;s the first.</p>
+<p><strong>A soundtrack</strong> plays in the background and changes with whatever screen the player is on — the Avenger, the Geoscape, a firefight. The player never picks it and never sees it listed. This is what you get by doing nothing, and for most packs it&#x27;s the right answer: you wrote music for the game, and the game plays it at the right moments.</p>
+<p><strong>A station</strong> sits on the dial in the in-game overlay. The player can flick through the stations, tune to yours on purpose, and the app remembers the one they chose. You have to ask for this.</p>
+<p>Ask for it in one of two ways.</p>
+<p><strong>The whole pack is one station</strong> — the common case. One line:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;The Sundown Frequency 89.3&quot;,
+  &quot;type&quot;: &quot;radio&quot;
+}</code></pre>
+<p><strong>Or some of it is</strong> — for a pack that ships background music <em>and</em> a station. Name the stations under <code>dial</code>, and everything you don&#x27;t name stays soundtrack:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;Big Pack&quot;,
+  &quot;folders&quot;: {
+    &quot;STATE_AVENGER&quot;: &quot;Content/ambient&quot;
+  },
+  &quot;dial&quot;: {
+    &quot;sundown&quot;: {
+      &quot;name&quot;: &quot;The Sundown Frequency 89.3&quot;,
+      &quot;folder&quot;: &quot;Content/sundown&quot;
+    }
+  }
+}</code></pre>
+<p><code>folders</code> is your soundtrack half — screens to folders, exactly as before. <code>dial</code> is your station half. They&#x27;re independent; a pack can have either, both, or neither.</p>
+<p>Leave <code>&quot;name&quot;</code> off a <code>dial</code> entry and the station takes the pack&#x27;s own name. That&#x27;s fine for one station and confusing for four, so name them if you have more than one.</p>
+<blockquote>
+<p><strong>Why you have to ask.</strong> Every pack used to land on the dial automatically, which meant a pack of forty combat cues showed up as forty things to tune to. Nobody tunes to Combat Music on purpose. Declaring keeps the dial to the things somebody actually built as stations.</p>
+</blockquote>
+<hr>
+<h2 id="the-optional-bits">The optional bits</h2>
+<p>Everything above is a complete pack. These are the extras, and every one of them is optional — leave them out and nothing changes.</p>
+<h3 id="more-keys-in-xipod_settingsjson">More keys in <code>xipod_settings.json</code></h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Key</th>
+<th style="text-align:left">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>&quot;id&quot;: &quot;my-radio&quot;</code></td>
+<td style="text-align:left">A name your pack calls itself, so its on/off setting survives the folder being renamed. <strong>Only read for a pack in the listener&#x27;s music folder</strong> — Workshop and testing packs get a stable id for free. 1–64 letters, digits, <code>-</code> or <code>_</code>; anything else is refused outright with a line in the comms log.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>&quot;track_names&quot;: { … }</code></td>
+<td style="text-align:left">What your files are called <strong>on air</strong>, as opposed to on disk. Key is the bare filename, matched case-insensitively; the value is what shows on screen. Ship nothing here and your filenames show, which is what every published pack does today.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>&quot;fx&quot;: &quot;none&quot;</code></td>
+<td style="text-align:left"><strong>Leave my audio alone.</strong> No filter, no reverb, no crusher — what you mastered is what plays.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>&quot;fx&quot;: { … }</code></td>
+<td style="text-align:left">These exact values, for everything in this pack. Same vocabulary as the app&#x27;s own presets.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>&quot;fx&quot;: { &quot;folders&quot;: { … }, … }</code></td>
+<td style="text-align:left">One pack, two kinds of audio.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>About <code>fx</code>, because it&#x27;s the one worth understanding.</strong> Normally the <em>listener</em> owns the sound: they pick a preset per screen and everything plays through it. That&#x27;s right when your pack is ordinary music. It&#x27;s wrong when you&#x27;ve already dressed it — if you mastered your tracks to sound like a radio, their radio filter goes on top of yours, and two radios stacked is not a stronger one.</p>
+<p>Anything you don&#x27;t name goes to its <strong>default</strong>, not to the listener&#x27;s sliders, so your pack sounds the same for everyone. That&#x27;s the whole point of writing the block.</p>
+<p><code>fx.folders</code> exists because a pack can be both. Resistance Radio Redux is what it was built for: its songs were mastered with the radio sound already on them, and its DJ was voiced dry.</p>
+<pre><code class="language-json">&quot;fx&quot;: {
+    &quot;folders&quot;: {
+        &quot;RRM_Blues/music_blues&quot;: &quot;none&quot;,
+        &quot;RRM_Rock/music_rock&quot;: &quot;none&quot;
+    }
+}</code></pre>
+<p>The songs play untouched. <strong>A folder you leave out is not touched either</strong> — the DJ&#x27;s folders aren&#x27;t listed, so his lines go through whatever the listener has set for the screen they&#x27;re on, which is what makes him sound like he&#x27;s on the same radio as the music instead of standing in the room next to it. A path that climbs out of your pack is refused, and the rest of your block still applies.</p>
+<p><strong><code>fx.roles</code> says the same thing by what a file <em>is</em>, not where it sits.</strong> If your music is spread across a dozen folders — or mixed in beside the DJ — one line covers all of it:</p>
+<pre><code class="language-json">&quot;fx&quot;: {
+    &quot;roles&quot;: { &quot;music&quot;: &quot;none&quot; }
+}</code></pre>
+<p>Every music track plays untouched, tagged <code>_music</code> or untagged (untagged <em>is</em> music), whatever folder it&#x27;s in; the jingles and the DJ keep the listener&#x27;s chain. When rules overlap, the most specific wins: a <strong>folder</strong> rule beats a <strong>role</strong> rule beats the pack-wide setting.</p>
+<p><strong>Naming your stations.</strong> Each entry in your <code>stations</code> block takes a <code>&quot;name&quot;</code>, and that name is what the listener tunes to. An entry with no <code>name</code> falls back to the pack&#x27;s own name, which is why four stations in one pack all reading &quot;Test Pack&quot; is a sign you&#x27;ve forgotten one.</p>
+<blockquote>
+<p><code>&quot;station_names&quot;</code> is <strong>not</strong> yours. It&#x27;s a key in the <em>listener&#x27;s</em> own <code>xipod_settings.json</code>, sitting beside their music, and it renames <em>their</em> <code>STATE_</code> folders on the dial. A pack that writes it changes nothing at all — we drove that and confirmed it. Use <code>name</code> on your station entries.</p>
+</blockquote>
+<h3 id="naming-your-files">Naming your files</h3>
+<p>You don&#x27;t have to name files anything in particular. An untagged file is music, which is what most files are. But put a <strong>role</strong> in the last part of the name and the app knows what it&#x27;s holding:</p>
+<pre><code>blues_jingle_01.mp3        -&gt;  jingle
+blues_stationid_id_04.mp3  -&gt;  id
+blues_daytoday_dj_12.mp3   -&gt;  dj</code></pre>
+<p>The roles are <code>music</code>, <code>jingle</code>, <code>dj</code>, <code>transition</code>, <code>ad</code>, <code>news</code>, <code>id</code>, <code>intro</code>, <code>outro</code>, <code>bed</code>, <code>time</code> and <code>weather</code>, and most have synonyms — <code>sweeper</code> is a <code>transition</code>, <code>host</code> is a <code>dj</code>, <code>advert</code> is an <code>ad</code>.</p>
+<p><strong>Only the last two parts of a name are read</strong>, which is deliberate: it&#x27;s what stops a song called <code>The_DJ_Song.mp3</code> becoming host chatter. Tag a folder and you get a sensible rotation for free, with no format clock at all.</p>
+<h3 id="a-running-order-and-its-own-sound-effects">A running order, and its own sound effects</h3>
+<blockquote>
+<p>The block below is called <code>stations</code>, and it is <strong>not</strong> what puts your pack on the in-game dial. It is a running order. The dial is the <code>dial</code> block, described in <a href="#soundtrack-or-station">Soundtrack or station?</a> above. Two different jobs that both got called &quot;station&quot; for a long time.</p>
+</blockquote>
+<p>Add a <code>stations</code> block to your <code>xipod_settings.json</code> and your pack stops being a folder to shuffle and becomes a <strong>running order</strong> — jingle, the host says one line, four songs, round again. That has <a href="The-format-clock.html">a page of its own</a>; everything on it applies to a pack unchanged.</p>
+<p>That includes <strong><a href="The-format-clock.html#-scoring-the-battlefield">scoring the battlefield</a></strong> — different music in the sewers than downtown, a theme for the Assassin, something ominous for a Retaliation. There is <strong>no folder convention for any of that</strong>: a <code>STATE_MISSION_COMBAT_CHOSEN</code> folder is a folder the app ignores. Qualifiers only exist inside a format clock, so if you want them, this is the block. (Read the honesty section on that page before you build a pack around a Chosen theme — the enemy detection is very experimental and can be missed.)</p>
+<p>An <code>sfx</code> block in the same file replaces the tuning sting and the vinyl crackle for your pack. Precedence, in the app&#x27;s own words: <em>&quot;Nearest the listener wins: a station&#x27;s own <code>sfx</code> block, then the <code>sfx</code> block in the music folder&#x27;s <code>xipod_settings.json</code>, then an enabled addon&#x27;s, then the installed mod&#x27;s.&quot;</em></p>
+<hr>
+<h2 id="handing-a-pack-to-a-friend">Handing a pack to a friend</h2>
+<p>The Workshop isn&#x27;t the only way out. Zip your <strong>built</strong> folder up, send it, and they unzip it into their music folder — whichever one their <strong>Music Library Folder</strong> setting points at. It&#x27;ll show up in the Addons tab with a <strong>Music Library Folder</strong> badge, and it plays exactly as a subscribed pack does.</p>
+<p>Two things make this worth doing properly:</p>
+<ul>
+<li><strong>Give it an <code>&quot;id&quot;</code>.</strong> A pack in the music folder is identified by whatever</li>
+ the folder is called, and folder names don&#x27;t survive travel — unzip it as
+ <code>RadioPack (1)</code> because there was already one, and it&#x27;s a different pack as far
+ as the app is concerned, so a pack they&#x27;d switched off comes back on. An <code>&quot;id&quot;</code>
+ travels with the pack. The app tells them off in the comms log if you didn&#x27;t
+ write one.
+<li><strong>Give it a folder of its own.</strong> Unzip it <em>beside</em> their <code>STATE_*</code> folders, not</li>
+ <em>into</em> one. A pack found inside one gets named and skipped:
+ *&quot;STATE_AVENGER looks like a music pack, but it is one of your own music folders
+ — move the pack into a folder of its own beside it.&quot;*
+</ul>
+<hr>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Build says <code>Success - 0 error(s)</code> then <code>FAILED</code>.</strong> A name mismatch. See <a href="#4-check-the-names-took">step 4</a> — the project properties and the files in <code>Config/</code> all have to agree, with no <code>$Name$</code> placeholders left anywhere. Clean the solution and build again.</p>
+<p><strong>Pack doesn&#x27;t appear in the Addons tab.</strong></p>
+<ul>
+<li>Press <strong>Refresh</strong> first. The list doesn&#x27;t poll on its own, and a pack that</li>
+ arrived after the app started isn&#x27;t in it.
+<li>Is the file named exactly <code>xipod_settings.json</code>? That filename is the entire</li>
+ identifier. Check Notepad hasn&#x27;t saved it as <code>xipod_settings.json.txt</code> — turn
+ file extensions on in Explorer if you can&#x27;t tell at a glance.
+<li>Is it valid JSON? A stray trailing comma is enough to break the whole thing.</li>
+ The app names the file and the problem in the comms log when it can&#x27;t read
+ one, so look there before you look anywhere else.
+<li>Did you point at the <strong>built</strong> folder, not the project folder?</li>
+<li>Is it buried? A pack placed by hand is searched <strong>three folders deep</strong> and no</li>
+ further. In the Workshop folder, a folder Steam made (the numeric one) is
+ searched at its root only.
+<li>Changed a path in <strong>Options</strong> just now? Refresh reads the <em>saved</em> config.</li>
+ Options commits when a box loses focus, so click somewhere else first.
+</ul>
+<p><strong>Pack appears but shows 0 tracks.</strong> Almost always <a href="#7-add-your-audio">step 7</a>: the audio&#x27;s in the folder but was never added to the project, so the build never copied it. Open the built folder and check your files are actually in there.</p>
+<p><strong>Pack appears with tracks but nothing plays.</strong></p>
+<ul>
+<li>Does the screen you filled match the screen you&#x27;re actually testing on? A</li>
+ pack scoring <code>STATE_AVENGER</code> will stay dead quiet on the Geoscape.
+<li>Does the path in <code>xipod_settings.json</code> match the folder you actually made?</li>
+<li><strong>Is your audio in a subfolder of the folder you named?</strong> A screen folder is</li>
+ read one level deep. That&#x27;s the most common version of this.
+<li>Is that screen switched off in the app? State toggles take effect immediately,</li>
+ so flip it and listen — no restart needed.
+<li>Is your own music folder also scoring that same screen? Yours always wins a</li>
+ filename clash.
+</ul>
+<p><strong>Two packs, one screen.</strong> Their tracks are folded into one pile for that screen and shuffled together, so airtime is roughly proportional to how many tracks each one brought — a forty-track pack will be heard more than a four-track one, and that&#x27;s arithmetic rather than a bug. Untick one in the Addons tab if you&#x27;d rather hear the other.</p>
+<hr>
+<h2 id="reference-the-state-folders">Reference: the state folders</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">State</th>
+<th style="text-align:left">When it plays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>STATE_SHELL_MENU</code></td>
+<td style="text-align:left">Main menu</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>STATE_AVENGER</code></td>
+<td style="text-align:left">On board the Avenger</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>STATE_GEOSCAPE</code></td>
+<td style="text-align:left">Geoscape</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>STATE_SQUADSELECT</code></td>
+<td style="text-align:left">Squad select</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>STATE_MISSION_EXPLORE</code></td>
+<td style="text-align:left">In a mission, concealed / calm</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>STATE_MISSION_COMBAT</code></td>
+<td style="text-align:left">In a mission, fighting</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>STATE_VICTORY</code></td>
+<td style="text-align:left">Mission won</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>STATE_DEFEAT</code></td>
+<td style="text-align:left">Mission lost</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>STATE_RESISTANCE_RADIO</code></td>
+<td style="text-align:left">Radio Mode&#x27;s station pool</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each of the first six also has a <code>_LOOP</code> variant — <code>STATE_AVENGER_LOOP</code> and so on. A <code>_LOOP</code> folder is used when the player has looping switched on for that screen: one track, repeated, instead of cycling through the lot. The fallback runs both ways, so a pack that fills only the <code>_LOOP</code> folders still plays with looping off, and one that fills only the plain folders still plays with it on.</p>
+<p><code>STATE_RESISTANCE_RADIO</code> is the interesting one: it feeds <strong>Radio Mode</strong>, where every track starts at a random point, as though you&#x27;d tuned into a broadcast that was already well underway. Long-form content — DJ banter, fake adverts, hour-long station rips — is precisely what it&#x27;s built for.</p>
+<hr>
+<h2 id="getting-help">Getting help</h2>
+<p>Stuck? Get in touch through the Steam Workshop page and say which step you&#x27;re on. Include the build output if it&#x27;s a build problem — the whole thing, not just the last line that happens to say <code>FAILED</code>.</p></main>
+</div>
+<footer><p>Anarchy Music Engine · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3796844123">Steam Workshop</a> · <a href="https://github.com/emzakit/xcom_ame_readme/issues">Report a bug</a> · MIT licensed · <em>Vigilo Confido</em></p></footer>
+</body>
+</html>

@@ -52,6 +52,12 @@ XiPod
 That prints the lot: every command, what it does, and one example each.
 `XiPodHelp` is the same thing under the name people actually type.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_v3_console.jpg" alt="XCOM's console open over the main menu, printing the XiPod command listing in three blocks with explanatory paragraphs underneath" width="760">
+</p>
+
+<p align="center"><em>What <code>XiPod</code> prints. Three blocks — the ones that just do a thing, the ones that list, and the ones that change a setting — then the paragraph that matters most: nothing comes back, and the desktop app has to be running for any of it to land.</em></p>
+
 The rest of this page is that listing with the reasoning attached.
 
 ---

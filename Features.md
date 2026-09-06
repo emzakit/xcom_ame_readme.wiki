@@ -2,17 +2,16 @@
 
 The full tour. Just want it working? [Home](Home) is four steps and you're done — this page is for everyone who wants to know what all the other buttons are for.
 
-<!-- STALE SCREENSHOT — last captured 2026-08-02, before the frameless title bar and the tabbed panel. Recapture and uncomment.
 <p align="center">
-  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_main_menu.png" alt="The Anarchy Music Engine control panel" width="460">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_main_menu.png" alt="The whole window: title bar across the top, a fixed left rail of controls, and the tabbed settings panel filling the rest — here showing the Local Files tab" width="720">
 </p>
 
-<p align="center"><em>The whole desk. Buttons up top, transport in the middle, and the comms log at the bottom where JAX and SILO bicker about what's queued.</em></p>
--->
+<p align="center"><em>Two halves and they never move. The <strong>left rail</strong> is the transport and the switches you reach for mid-game. The <strong>tabbed panel</strong> is everything else. Nothing here opens a second window.</em></p>
 
 - [Adding your music](#-adding-your-music)
 - [Radio Mode](#-radio-mode) ← **the good bit**
 - [The window](#-the-window)
+- [Did it find my music? — the Local Files tab](#-did-it-find-my-music)
 - [Effects](#-effects)
 - [The in-game overlay](#-the-in-game-overlay)
 - [Music addons](#-music-addons)
@@ -104,7 +103,7 @@ Three buttons decide what the Avenger actually pulls from:
 
 **Avenger Only is the sleeper hit** — it hands your existing library the "tuned in halfway through" treatment without needing a radio folder at all.
 
-> ⚖️ **Mix Both got properly fixed in v2.4.** It used to give each folder a share based on file count, so two hour-long station rips would bury your Avenger tracks almost entirely. Now the split is even whatever the file counts are, and it actually keeps trading off instead of camping on one folder for six tracks straight.
+> ⚖️ **Mix Both splits evenly, whatever the file counts are.** Share it out by file count instead and two hour-long station rips would bury your Avenger tracks almost entirely — so file counts don't come into it, and it keeps trading off instead of camping on one folder for six tracks straight.
 
 ### Small print
 
@@ -135,7 +134,12 @@ Measured the way Windows measures it, by poking the app every 20 milliseconds to
 
 ### The title bar
 
-It draws its own, so it doesn't look like a stray Windows dialog. Left to right: the wordmark **ANARCHYME (XIPOD)**, the version, a red line saying **"Settings incomplete, app won't work"** when something's missing, a **↻** check-for-updates button, then minimise / maximise / close. Drag it, snap it, resize it from any edge — it behaves like a normal window because it tells Windows which pixel is which.
+It draws its own, so it doesn't look like a stray Windows dialog. Left to right: the wordmark **ANARCHYME (XIPOD)**, the version, a red line saying **"Settings incomplete, app won't work"** when something's missing, then four buttons — **?**, **↻**, minimise, maximise, close. Drag it, snap it, resize it from any edge — it behaves like a normal window because it tells Windows which pixel is which.
+
+| Button | Does |
+|---|---|
+| **?** | Opens this manual. It ships **inside the app** and opens in whatever browser you already have, so it works with the network unplugged. Nothing is downloaded and no browser engine is bundled — it's the pages you're reading now, rendered to HTML at build time. |
+| **↻** | Check for an update, from anywhere in the app. [Below](#-staying-up-to-date). |
 
 That red line deliberately doesn't say *what's* wrong. The Options tab says that, by colouring the offending box.
 
@@ -148,14 +152,20 @@ That red line deliberately doesn't say *what's* wrong. The Options tab says that
 - **Tuning FX** — a short sweep across the band whenever a track starts part-way in rather than at its beginning. Landing mid-track is what tuning across a band sounds like, so that's what it marks. A track starting at 0:00 gets nothing. Click to switch it off.
 - **Transport** — play/pause, next/previous, master volume.
 - **State toggles** — flip us on or off, per screen. Switch one off and MMS hands that screen's music straight back to the game. *(The toggle itself takes effect immediately; silencing the game's own music waits for the next launch, because XCOM reads its config once at startup and refuses to be told otherwise mid-session.)*
-- **App behaviour** — close-with-XCOM, shuffle your local library, and **Interface size**, a slider from 75% to 160%. The app ships at 80% deliberately: it's a music player, not a cockpit. Restart to apply, and the label says so rather than hiding it in a tooltip.
+- **App behaviour** — close-with-XCOM, shuffle your local library, and **Interface size**, a slider from **80% to 125%**. The app ships at 80% deliberately: it's a music player, not a cockpit. Restart to apply, and the label says so rather than hiding it in a tooltip.
+
+  > Both ends of that slider are measured rather than guessed — 125% is where the Effects tab starts pushing controls out of reach, and 80% is the smallest the overlay stays readable at. Hand-editing `ui_scale` in `xipod_config.json` past either end is folded back inside a wider safety clamp, so you can go further, you just can't break the window doing it.
+
 - **Music Folder** — opens your music folder in Explorer. That's the whole feature.
 
 ### The tabs
 
+**Eight of them**, in this order:
+
 | Tab | What's on it |
 |---|---|
 | **Options** | Paths, and nothing else. Bad ones go red, good ones go green, right there in the box |
+| **Local Files** | Everything the scan found, folder by folder — [the "did my drag-and-drop work?" tab](#-did-it-find-my-music) |
 | **Effects** | [Below](#-effects) |
 | **Addons** | [Music packs](#-music-addons) |
 | **Stations** | [Your own dial — a name, your music, a screen, and a DJ if you want one](Stations) |
@@ -173,7 +183,23 @@ It tucks into the **system tray** while you're playing. **Close XCOM and the mus
 
 A tab that plays the game for you. Every button on it writes a real `XIPOD:` line into a fake log, and the app reads that line exactly the way it reads XCOM's — same matchers, same bus, same director, same playback. If it works here it works in the game.
 
-Press **Arm test mode** and the tab goes red, the app stops listening to XCOM and starts listening to the fake file. Then: transitions between any two screens, every screen the app knows, the lines the game and MMS write for themselves, cinematics, every cue the mod can send, the console verbs — and **Scenarios**, which are whole captured game sessions replayed line by line at whatever speed you set.
+Press **Arm test mode** and the tab goes red, the app stops listening to XCOM and starts listening to the fake file. Every other control on the page is dead until you do — a button that wrote nothing would be a button that lied.
+
+Nine cards, top to bottom:
+
+| Card | What's on it |
+|---|---|
+| **Arm** | **Arm test mode** / **Disarm**, a banner saying which file is being read, a live readout of the current screen, track and transition, and **Release the hold** for when a cinematic hold is stuck on |
+| **Transitions** | **From** and **To** dropdowns over every screen the app knows, **Run**, and **Bounce** — back and forth ×2, ×4 or ×8, for shaking out a crossfade |
+| **Screens** | One button per screen and per `_LOOP` folder, plus the tactical marker |
+| **What the game and MMS write** | The native lines — engine startup, map loads, MMS's own explore/combat/ambience chatter, a Kismet concealment break — plus **Write 8 lines of noise**, for checking nothing matches when nothing should |
+| **Specific missions** | A handful of named plots and a named boss, for the [mission and enemy qualifiers](The-format-clock#-scoring-the-battlefield) |
+| **Cinematics** | Mod cinematic on and off, a film starting and finishing, a film nobody has heard of, and **a whole film in one read** — the case `-forcelogflush` exists to prevent |
+| **Cues** | One button per cue the mod can send: a soldier bleeding out, stabilised, down, unconscious, critical; a Chosen or Ruler arriving; last soldier standing; squad wipe; a kill; enemies sighted; area clear |
+| **Console verbs** | Every verb the game console can put on the wire, one button each — then **Verbs that take a value**, where `SET`, `CONFIG` and `STATION` get a row with dropdowns for the group, the key and the value, so a legal line is picked rather than typed |
+| **Scenarios** | Whole sessions, replayed line by line at 1×, 5×, 10×, 25× or 50×, with a **Stop** and a progress count |
+
+Under **Scenarios** sits **Replay a real session** — genuine captured `Launch.log`s. Those live in `helpers/test_logs/` and aren't bundled into the exe, so in a release build that half is empty and says so. It's a from-source thing.
 
 It's always visible and always starts disarmed. Nothing is hidden behind a config key — while it's disarmed it writes nothing at all, so there's nothing to hide it from.
 
@@ -181,15 +207,37 @@ It's always visible and always starts disarmed. Nothing is hidden behind a confi
 
 ---
 
+## 📋 Did it find my music?
+
+That is the entire question the **Local Files** tab answers, and it answers it by listing what the library actually holds — folder by folder, with a count on each and every track named underneath. A total sits at the top: *"30 tracks across 15 folders."*
+
+You drag files into a folder. You have no idea whether the app noticed. This is where you look.
+
+**It draws what the engine loaded, not what's on your disk.** That distinction is the whole value of the tab. A page that went and re-scanned your folders for itself would happily show you a file the player never actually picked up — and that disagreement is precisely the failure you came here to find. If a track is listed here, it is in the library. If it isn't, it isn't, whatever Explorer says.
+
+Folders show under their plain-English names rather than their `STATE_` spelling — *Main Menu Music*, *Avenger Music Loop*, *Victory Sting*. Rename one in the `xipod_settings.json` beside your music and it's that name here too, because both are reading the same file. Fold a folder open to read the tracks in it.
+
+**Tracks from a pack are named as such.** Inside a folder, your own files sit under **Yours** and each pack's under that pack's own name, each with its own count. Two kinds and not three, and the rule is what decides it: a heading is earned by a kind of track you can do something *different* with. Your own files you can move. A pack's files you switch off on the [Addons](#-music-addons) tab. There is no third kind.
+
+Folders you haven't put anything in yet don't get a card each — they're named on one line at the bottom, *"Nothing in these yet: …"*, which is a list you can read rather than fifteen empty boxes you have to scroll past.
+
+> 🔎 **The one-line diagnosis.** Music missing from a screen? Open this tab.
+>
+> **Not listed** → the app never saw the files. Check the music folder on **Options**, check the tracks are at the top level of a `STATE_` folder rather than in a subfolder of one, then rescan — **Refresh** on the [Addons](#-music-addons) tab does one, so does `XiPodRescan` on the game console, and so does restarting.
+>
+> **Listed but silent** → the files are fine and the fault is downstream: that screen's toggle, its volume, or the game never telling the app which screen you're on.
+
+---
+
 ## 🎛 Effects
 
-<!-- STALE SCREENSHOT — last captured 2026-08-02, before the rack went to 14 sliders and every one of them was renamed. Recapture and uncomment.
 <p align="center">
-  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_effects.png" alt="The Effects panel" width="520">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_effects.png" alt="The Effects tab: seven sub-tabs across the top, then What-plays and How-it-sounds boxes above ten groups of sliders" width="720">
 </p>
--->
 
-**One tab per screen**, then **Presets** and **Extras**.
+<p align="center"><em>Shell Menu's page. Every control you can see belongs to this one screen — the Avenger's page is the same shape with its own numbers, and the two can sound nothing alike.</em></p>
+
+**Seven sub-tabs: one per screen** — Shell Menu, Avenger, Geoscape, Battle, Squad Select — then **Presets** and **Extras**.
 
 That is new. There used to be a Per-State tab and a Global FX Sliders tab, and the sliders on the second one only did anything when a screen's sound was set to Custom — so you could set the Avenger to Clean, drag every slider, and hear nothing change. Nothing said so.
 
@@ -201,9 +249,9 @@ Everything about one screen, on one page. Nothing on it belongs to a different s
 
 | | |
 |---|---|
-| **What plays here** | Play my music here · volume · Radio Source · Loop Track · Random Start |
-| **How it sounds here** | "Apply Effects to this Screen" toggle, preset dropdown, description, and **Save as…** |
-| The effects | Grouped by effect, each group with its own sliders |
+| **What plays on the {screen}** | Play my music here · Volume · Radio Source · Loop Track · Random Start |
+| **How it sounds here** | **Apply effects** toggle, **Sound:** dropdown, a line saying what that sound is, and **Save as…** |
+| The effects | Ten groups, fourteen sliders between them — [the rack](#the-rack) |
 
 **Geoscape, Squad Select and Shell Menu also get "No music here? Use my Avenger music instead."** It only does anything if that screen's own folder is empty — drop one track in and it plays that instead, straight away. Volume and sound stay the screen's own.
 
@@ -213,7 +261,7 @@ Everything about one screen, on one page. Nothing on it belongs to a different s
 
 A preset is one saved sound. Pick one on any screen's tab to drop it on that screen; move any slider and the name changes to **Custom**, because it is no longer that preset. Move it back and the name comes back.
 
-To hear music clean with no effects applied, untick the **Apply Effects to this Screen** checkbox at the top of that screen's tab.
+To hear music clean with no effects applied, untick **Apply effects** at the top right of that screen's tab. It leaves every slider exactly where you left it — it's a bypass, not a reset.
 
 | Sound | |
 |---|---|
@@ -253,9 +301,25 @@ You supply the spaces. Drop impulse responses into an `impulses/` folder beside 
 
 The dropdown opens on **Off**, and Off means off — nothing is convolved with anything until you pick a room yourself. Pick one per screen; go back to Off whenever you like. If a room you picked later disappears out of the folder, that screen goes dry and the comms log says which file went missing, rather than quietly swapping you into a room you never chose.
 
+### Extras
+
+The last sub-tab, and the only one that isn't about a single screen. Three things live on it, and they apply everywhere.
+
+**Track changes** — how one record becomes the next, on every screen change and every skip. Three styles, pick one:
+
+| | |
+|---|---|
+| **Hard Cut** | No blend at all. The old track stops, the new one starts |
+| **Crossfade** | The old fades down as the new fades up. What every version before this one did |
+| **Sweep** | A DJ segue — the old track filtered up and away on a rising echo while the new one comes up underneath. **The one it ships with** |
+
+There is no separate length for these. They all run for whatever `crossfade_ms` says, which is [one of the console-reachable settings](Console-commands#settings-xipodset-and-xipodconfig) and is 2500 by default.
+
+The other two things on Extras get a heading each below: [your own plugin](#your-own-plugin) and [vinyl crackle](#vinyl-crackle).
+
 ### Your own plugin
 
-There's a VST3 slot at the very end of the chain, after the echo. The sliders above shape the sound before your plugin ever hears it.
+On the **Extras** tab. There's a VST3 slot at the very end of the chain, after the echo — the sliders above shape the sound before your plugin ever hears it. **Load VST…** points it at a file, **Clear** empties the slot.
 
 > ⚠️ **A VST3 is a program, not a settings file** — loading one runs somebody else's code inside this app. Use plugins from their maker, and expect your antivirus to take more interest in this app once you do.
 
@@ -263,7 +327,7 @@ A plugin that won't load is skipped, the music carries on without it, and the co
 
 ### Vinyl crackle
 
-A layer of record noise under everything, running continuously — it doesn't restart when a track or a screen changes. It has a switch and a level now, which it spent a long time not having. 100% is the level the sound pack shipped at; drop it if it's sitting over the music rather than under it.
+Also on **Extras**. A layer of record noise under everything, running continuously — it doesn't restart when a track or a screen changes. **Play the crackle under the music** switches it on; **Crackle level** sets how much. 100% is the level the sound pack shipped at; drop it if it's sitting over the music rather than under it.
 
 ---
 
@@ -275,7 +339,26 @@ Three ways in: **Ctrl+Alt+R**, a **‹** tab a few pixels wide on the right edge
 
 > 🖥️ **Borderless windowed only.** In exclusive fullscreen the game covers it — no windowed app can draw over that mode. The app says so out loud in the comms log at startup rather than leaving you to work it out.
 
-Down the side is a station list: **Your Music** first, then one entry per installed pack, with **«** **»** to step between them and each pack's cover art. Four pages:
+<p align="center">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_v3_overlay.jpg" alt="The overlay open over XCOM's main menu: a strip across the top-right of the screen with the station list down its left side and the chosen station's tracks filling the rest" width="760">
+</p>
+
+<p align="center"><em>Over the shell menu, tuned to a station. The header knows both things worth knowing — <strong>which screen the game is on</strong> and <strong>what is playing right now</strong> — and the amber <strong>OVERRIDE</strong> flag says the track was your pick rather than the programme's.</em></p>
+
+**Along the top**, left to right: the current screen and the current track, the four page buttons, transport (back / pause / forward), the **OVERRIDE** flag when one is up, and a close **✕**.
+
+**Down the left** is the station list, with **«** **»** to step through it a station at a time. Below it sit two switches:
+
+- **Show all stations** — off, the list is the stations worth *tuning to*: your packs, the Avenger and the radio pool. On, every `STATE_` folder joins them, combat music and all. Nobody tunes to Squad Select Music on purpose, which is why it takes a switch.
+- **Switch back when the screen changes** — what happens after an override. See [below](#override--play-what-you-want-when-you-want).
+
+**Filling the rest** is the chosen station's tracks, each with its length, each with **Play** and **Override** on hover.
+
+**▶ Shuffle**, on the station's own header, tunes to that station and spins a random track off it — press it again to re-roll. It is deliberately **not** an override: it re-points the programme rather than holding a track against it, so there's nothing to hand back afterwards.
+
+The bottom-right corner gives the **length** of what's playing. Not a progress clock, and not an oversight: Random Start begins a track part-way in, so a counter running up from zero would sit there disagreeing with the audio, and a control that lies about its own state is worse than one that says less.
+
+Four pages:
 
 | Page | What's on it |
 |---|---|
@@ -304,15 +387,15 @@ The strip fades to about half opacity when your cursor leaves it and snaps strai
 
 ## 📦 Music addons
 
-<!-- STALE SCREENSHOT — last captured 2026-08-02, before this became a tab. Recapture and uncomment.
-<p align="center">
-  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_addons.png" alt="Music Addons panel" width="480">
-</p>
--->
-
 Someone builds a music pack, you subscribe on the Workshop, **it just appears.** No mod launcher wrangling, no copying files by hand.
 
 The tab lists everything you're subscribed to — author, genre tags, description, track count, and which screens the pack actually has music for — with a switch beside each one.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_addons.png" alt="The Addons tab: sort and genre dropdowns, Enable all and Disable all, then one folding row per pack with a tick box, a badge saying where it came from, and its track count" width="720">
+</p>
+
+<p align="center"><em>One row per pack, folded up. The badge on the right of the name is where it came from — grey <strong>Workshop Folder</strong> for the ordinary case, amber <strong>TEST</strong> for one out of your addon testing folder. The count at the bottom left is how many are switched on.</em></p>
 
 > 🚚 **Nothing gets copied to your drive.** Tracks play straight out of the workshop folder Steam already put them in. Deliberate: a station-rip pack can run to gigabytes, and once its files are sitting in your own music folder there's no telling them apart from yours — meaning no way to switch the pack back **off** again.
 
@@ -350,7 +433,7 @@ More packs are linked from the [Workshop page](https://steamcommunity.com/shared
 
 **Make a Pack** (on this tab) opens the walkthrough: **[Making a music pack](Making-a-music-pack)**.
 
-It's a manual job through the XCOM 2 SDK these days. The app used to stamp a project out in one click, but that got dropped in v2.3.1 — it was flaky and fought the SDK at every turn. Easier to just not.
+It's a manual job through the XCOM 2 SDK. The app doesn't stamp a project out for you in one click — doing that is flaky and fights the SDK at every turn. Easier to just not.
 
 > ⚠️ Publishing a pack means uploading audio to Steam **under your own account**, so what's in it is on you. Your own music, or something explicitly licensed for redistribution. The guide leads with this for a reason.
 
@@ -404,9 +487,21 @@ Folders, the game path, the hotkeys and your VST choice are deliberately **not**
 
 ## 🔄 Staying up to date
 
-The app checks GitHub on startup, shows you the release notes, and can install the update itself. There's also a **↻** button on the title bar, and an **Updater** tab, for whenever you can't wait for the timer.
+The app checks for a newer build on startup and can install it itself. There's also a **↻** button on the title bar, and an **Updater** tab, for whenever you'd rather ask than wait.
 
-**How it works now (v2.4.2+):** Windows refuses to let a running program overwrite itself — but it's perfectly happy to let you rename one. So your current version gets moved into a `_previous_v...` folder, and the new one moves into the space it left behind.
+**The check is off-thread and it never interrupts you.** No modal, no "an update is available" box stealing your click. What you get is a red dot on the **Updater** tab and a line in the status list; the offer sits there until you deal with it. If the check fails — no network, a page that didn't parse — the startup check says nothing at all, and the **↻** button is the one that reports it, because you asked.
+
+When you do open it, it names the version you're on and the version on offer, and gives you three buttons:
+
+| Button | Does |
+|---|---|
+| **Install** | Downloads, verifies, swaps, restarts. Greyed out if it can't — running from source, or nothing to download |
+| **Download Manually** | Opens the download folder in your browser and leaves you to it |
+| **Later** | Shuts the box; the tab keeps the dot |
+
+> 📝 **There are no release notes, and there's a reason.** Builds are published to a plain shared folder, which has nowhere to put them — so the box says it has none rather than showing you a blank space. What changed lives on the Workshop page.
+
+**How it works:** Windows refuses to let a running program overwrite itself — but it's perfectly happy to let you rename one. So your current version gets moved into a `_previous_v...` folder, and the new one moves into the space it left behind.
 
 - 🛡️ **Nothing is ever overwritten.** The old failure mode isn't patched, it's structurally impossible now.
 - ↩️ **The old version stays**, complete and working, with a `HOW_TO_REVERT.txt` inside. Delete the folder whenever you want the space back — nothing needs it hanging around.

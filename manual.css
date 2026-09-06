@@ -1,0 +1,174 @@
+:root {
+  --accent: #8beefa;
+  --amber: #d8a15a;
+  --bg: #0a1219;
+  --bg-field: #0a1119;
+  --bg-hover: #1c3d4c;
+  --border: #1e3a45;
+  --border-lit: #2a4d5c;
+  --card: #0c141c;
+  --font-family: Consolas;
+  --green-dim: #48c159;
+  --hover-lit: #206b7d;
+  --line: #10202b;
+  --log-bg: #080f16;
+  --muted: #7094a4;
+  --panel: #0c161f;
+  --panel-deep: #091018;
+  --primary: #35c8dc;
+  --primary-dim: #7fa8b5;
+  --primary-faint: #0f1e28;
+  --primary-lit: #4fd8e8;
+  --primary-on: #17505f;
+  --red-dim: #ff877f;
+  --selection: #123240;
+  --text: #ffffff;
+  --font: var(--font-family), "Cascadia Mono", "JetBrains Mono", ui-monospace,
+          SFMono-Regular, Menlo, monospace;
+  --nav-width: 17rem;
+  --measure: 54rem;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── Layout ──────────────────────────────────────────────────────────── */
+.wrap { display: flex; align-items: flex-start; min-height: 100vh; }
+
+nav {
+  width: var(--nav-width);
+  flex: 0 0 var(--nav-width);
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 1.6rem 1.2rem 2.5rem;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+}
+
+main {
+  flex: 1 1 auto;
+  min-width: 0;                       /* or a wide <pre> stretches the page */
+  max-width: var(--measure);
+  padding: 2rem 2.5rem 5rem;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 1.2rem 2.5rem;
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+/* ── Navigation ──────────────────────────────────────────────────────── */
+nav h3 { font-size: 1rem; margin: 0 0 .2rem; color: var(--primary-lit); }
+nav p  { color: var(--muted); font-size: .85em; margin: .2rem 0 1.4rem; }
+nav strong { display: block; margin: 1.3rem 0 .35rem; color: var(--accent);
+             font-size: .8em; letter-spacing: .08em; text-transform: uppercase; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav li { margin: 0; }
+nav a {
+  display: block;
+  padding: .28rem .55rem;
+  border-radius: 3px;
+  color: var(--text);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+}
+nav a:hover { background: var(--bg-hover); }
+nav a.current {
+  background: var(--selection);
+  border-left-color: var(--primary);
+  color: var(--accent);
+}
+
+/* ── Prose ───────────────────────────────────────────────────────────── */
+h1, h2, h3, h4 { line-height: 1.25; color: var(--primary-lit); }
+h1 { font-size: 1.9rem; margin: 0 0 1.2rem;
+     border-bottom: 1px solid var(--border); padding-bottom: .6rem; }
+h2 { font-size: 1.4rem; margin: 2.6rem 0 .8rem;
+     border-bottom: 1px solid var(--line); padding-bottom: .35rem; }
+h3 { font-size: 1.12rem; margin: 2rem 0 .6rem; color: var(--primary); }
+h4 { font-size: 1rem; margin: 1.5rem 0 .5rem; color: var(--primary-dim); }
+
+a { color: var(--primary); }
+a:hover { color: var(--accent); }
+
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.2rem 0; }
+
+strong { color: var(--accent); }
+em { color: var(--primary-dim); font-style: italic; }
+
+/* ── Code ────────────────────────────────────────────────────────────── */
+code {
+  background: var(--panel-deep);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: .08em .35em;
+  font-size: .9em;
+  color: var(--accent);
+  overflow-wrap: break-word;          /* a long path must never widen a cell */
+}
+pre {
+  background: var(--log-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: .9rem 1.1rem;
+  overflow-x: auto;                   /* SCROLL. Never clip — see CLAUDE.md */
+}
+pre code { background: none; border: 0; padding: 0; color: var(--text);
+           overflow-wrap: normal; }
+
+/* ── Tables ──────────────────────────────────────────────────────────── */
+.tablewrap { overflow-x: auto; margin: 1.2rem 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td {
+  border: 1px solid var(--border);
+  padding: .45rem .7rem;
+  vertical-align: top;
+}
+th { background: var(--panel); color: var(--accent); font-weight: 700; }
+tbody tr:nth-child(even) { background: var(--panel-deep); }
+
+/* ── Blockquotes ─────────────────────────────────────────────────────── */
+blockquote {
+  margin: 1.2rem 0;
+  padding: .1rem 1.1rem;
+  border-left: 3px solid var(--primary);
+  background: var(--card);
+  color: var(--primary-dim);
+}
+blockquote strong { color: var(--amber); }
+
+/* ── Media ───────────────────────────────────────────────────────────── */
+img { max-width: 100%; height: auto; border-radius: 4px; }
+p[align="center"] { text-align: center; }
+
+details {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: .6rem .9rem;
+  margin: 1.2rem 0;
+  background: var(--card);
+}
+summary { cursor: pointer; color: var(--primary-lit); }
+
+/* ── Narrow screens: the nav goes on top rather than off the edge ────── */
+@media (max-width: 60rem) {
+  .wrap { display: block; }
+  nav { width: auto; max-height: none; position: static;
+        border-right: 0; border-bottom: 1px solid var(--border); }
+  main { padding: 1.5rem 1.2rem 4rem; max-width: none; }
+  footer { padding: 1.2rem; }
+}

@@ -22,9 +22,9 @@ Something's wrong. Take a breath. It's almost always one of about six things, an
 
 ## 🎬 Music plays over cinematics
 
-**Add `-forcelogflush` to XCOM 2's launch options.** Required since v2.3.0, and it's comfortably the number one cause of weird audio timing anyone reports. If you read nothing else on this page, read this bit.
+**Add `-forcelogflush` to XCOM 2's launch options.** Required, and it's comfortably the number one cause of weird audio timing anyone reports. If you read nothing else on this page, read this bit.
 
-> 💡 **Since v2.4.2 the app can do this for you.** Open it and look above the Radio Mode button — there's a readout that turns **red** the instant the flag's missing, with a **Fix it** button right next to it. Running the Alternative Mod Launcher? One click, and it backs up your settings first, no drama.
+> 💡 **The app can do this for you.** Open it and look above the Radio Mode button — there's a readout that turns **red** the instant the flag's missing, with a **Fix it** button right next to it. Running the Alternative Mod Launcher? One click, and it backs up your settings first, no drama.
 
 ### In Steam
 
@@ -69,10 +69,6 @@ The snag: XCOM **buffers** that log. It writes in batches instead of as things h
 ## 🔊 Two soundtracks at once
 
 Two DJs, one microphone, neither of them backing down. Easy to fix.
-
-**First: are you on v2.3.0 or later, with the updated Workshop mod?** Before that version, the app was writing MMS's silencing settings somewhere the game never actually looked — so XCOM's own soundtrack kept playing underneath everything, no matter what your toggles said. Zeroing the Music volume was the old workaround. **You don't need that any more.**
-
-Still doubled up?
 
 1. **Check the comms log for a "Can't find the installed Anarchy Music Engine mod folder" complaint.** That means the app has no idea where the mod lives and can't silence anything at all. Open the **Options** tab and set the **Workshop Folder** — that's where it looks. Not a Workshop install (a ModBuddy build, or copied in by hand)? Set **XiPod Folder Override** to point straight at the mod folder instead.
 2. **Toggle changes need a game restart.** XCOM reads its config once, at launch — like a briefing it flatly refuses to update mid-mission. A screen you just switched on won't actually go quiet until the next session.
@@ -163,6 +159,17 @@ Work down this list. It's nearly always number 1 or number 4.
 > [that section above](#-the-app-says-waiting-for-xcom-while-youre-clearly-playing)
 > instead — it's a different fault with a different fix.
 
+> 🪓 **Split the problem in half first — it takes one click.** Open the **Local
+> Files** tab. It lists every folder the app's scan found, with a count on each
+> and every track named underneath.
+>
+> * **Your tracks are listed.** The app has them. Nothing below number 4 is your
+>   problem, and the fault is downstream: the screen's toggle, its volume, or
+>   the game never telling the app which screen you're on.
+> * **Your tracks aren't listed.** The app has never seen them. That's numbers 3
+>   and 4 on this list — wrong folder, or files in a subfolder — and you can fix
+>   it without launching XCOM at all.
+
 1. **Is MMS installed and enabled?** Anarchy Music Engine is an **add-on to [Music Modding System](https://steamcommunity.com/workshop/filedetails/?id=757398474), not a replacement for it.** MMS does the actual silencing. Nothing here works without it. Nothing at all.
 2. **Is the Workshop mod subscribed and enabled?** That half makes zero sound on its own — its only job is telling the app what screen you're on. Both halves are required.
 3. **Is the desktop app actually running?** It hides in the system tray, easy to lose track of.
@@ -185,6 +192,10 @@ Only the `STATE_` folders play by themselves, and only at the **top level** of
 your music folder. One track in `STATE_MISSION_COMBAT/` and three in
 `STATE_MISSION_COMBAT/heavy/` means one track plays. The other three aren't
 broken and aren't hidden — nothing is looking in there.
+
+**The Local Files tab shows you this directly.** That folder will read *1 track*
+where you're expecting four, and the three in the subfolder are named nowhere on
+the page — because as far as the library is concerned they don't exist.
 
 **The comms log names the folders now**, once per scan:
 
@@ -230,22 +241,10 @@ the one it keeps. Which leaves the station with nothing.
 **Point the station at the screen's own folder**, or at a folder of genuinely
 different music. Either works.
 
-> **The log line still says "Assign DJ" at the front.** That was the tab's name
-> before v3 and the message hasn't caught up. It's the **Stations** tab now.
+> **The log line still says "Assign DJ" at the front.** The message hasn't
+> caught up with the tab's name. It's the **Stations** tab.
 
 Full details on the [Stations page](Stations).
-
----
-
-## 🔁 A `_LOOP` station says it has no tracks
-
-**Fixed in v3.0.0.** If your `STATE_GEOSCAPE_LOOP` folder had two tracks in it
-and the app's track list said the station was empty, that was ours: a file
-called `STATE_GEOSCAPE_LOOP_01.mp3` was being read as background noise and left
-out of the listing. The music was playing the whole time — you just couldn't
-see it listed.
-
-Update and it comes back. Nothing to rename.
 
 ---
 
@@ -317,20 +316,14 @@ remove **AnarchyME** from the `ActiveMods` list, save, relaunch.
 
 ## 💨 The app closes on its own
 
-**Right after you open it, on v2.4.1 or earlier? Update.** That one was a genuine bug and it's fixed.
-
-The app used to launch XCOM the second it opened. If you'd pointed it at XCOM's own exe, that process would flicker into existence and vanish almost immediately (XCOM wants to arrive via Steam, not run standalone) — and the app read that flicker as *"the game's been played and closed"*, then politely shut itself down about six seconds later.
-
-It looked exactly like a crash. It was the precise opposite of a crash. It was the app being **far too well-mannered for its own good.**
-
-As of **v2.4.2** the app doesn't launch a single thing unless you press **Launch Game** yourself.
+**The app doesn't launch a single thing unless you press Launch Game yourself.** That matters: a program it started could flicker into existence and vanish almost immediately — point it at XCOM's own exe and that's exactly what happens, because XCOM wants to arrive via Steam rather than run standalone — and a flicker like that reads as *"the game's been played and closed"*. So it doesn't start anything behind your back.
 
 **Closing when you quit XCOM, though, is on purpose.** There's a **Close me when XCOM closes** checkbox down the left of the main window and it's ticked by default. Two separate things hang off the game exiting:
 
 - **The music pauses** when XCOM goes, whatever that checkbox says. Serenading an empty desktop isn't a feature.
 - **The app quits** once *both* the game and its launcher are gone — and only with that box ticked. Untick it if you launch XCOM more than once a session.
 
-> Genuinely crashing instead? Since v2.4.2 it leaves a note behind: **`%TEMP%\anarchyme_crash.log`**. That file is gold in a bug report — attach it, always.
+> Genuinely crashing instead? It leaves a note behind: **`%TEMP%\anarchyme_crash.log`**. That file is gold in a bug report — attach it, always.
 
 ---
 
@@ -399,7 +392,7 @@ If it hasn't budged, **[download the zip by hand](https://drive.google.com/drive
 >
 > If a bad update ever stops the app starting at all, the button is unreachable by definition. `update_manually.bat` next to the exe lists what you can go back to, and each backup keeps its own `HOW_TO_REVERT.txt`.
 
-*What actually went wrong: Windows won't let a running program overwrite itself, and every version before 2.4.2 tried to sneak around that rule and occasionally failed in total, deafening silence. It doesn't overwrite anything any more — problem solved by making it structurally impossible.*
+*Why it works that way: Windows won't let a running program overwrite itself, and sneaking around that rule fails occasionally, in total, deafening silence. The updater doesn't overwrite anything — problem solved by making it structurally impossible.*
 
 ---
 
@@ -427,10 +420,6 @@ Straight answer: the tactical side — combat, explore, the victory/defeat sting
 - **A Chosen or Ruler can be missed, and nothing says so.** We can't plug into the game. Twice a second the mod runs its eye down the list of everyone on the battlefield, and if it recognises a name it writes a line into a log we then read. A modded Chosen isn't on the list of names at all, and a line that doesn't reach us in time is simply never heard about. [The full explanation](How-it-works#-enemy-type-detection-is-buggy-and-very-experimental).
 - **A Chosen arriving mid-firefight doesn't change the music until the screen does.** Guaranteed, not occasional — the station is re-picked on the next screen change, and a mission that stays in combat throughout isn't one.
 
-*Fixed in v2.4.2: updates that silently did nothing, and the app closing itself a few seconds after opening.*
-*Fixed in v2.4: Radio Mode's "both folders" setting playing the bigger folder almost exclusively, and combat going silent.*
-*Fixed in v2.3.0: music over cinematics, and music carrying on into the main menu.*
-
 ---
 
 ## 🛡️ Flagged as a virus?
@@ -451,15 +440,6 @@ Code signing would clear it up properly — it also runs to a few hundred a year
 ---
 
 ## 📮 Reporting a bug
-
-<!-- STALE SCREENSHOT — recapture and uncomment. img_main_menu.png was last
-     updated 2026-08-02 and predates the frameless title bar, the tabbed
-     settings panel and the comms log moving into a tab.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_main_menu.png" alt="Where to find the comms log" width="420">
-</p>
--->
 
 **Get in touch through the Steam Workshop page** and bring these along:
 
