@@ -4,7 +4,7 @@ The full tour. Just want it working? [Home](Home) is four steps and you're done 
 
 <!-- STALE SCREENSHOT — last captured 2026-08-02, before the frameless title bar and the tabbed panel. Recapture and uncomment.
 <p align="center">
-  <img src="assets/img_main_menu.png" alt="The Anarchy Music Engine control panel" width="460">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_main_menu.png" alt="The Anarchy Music Engine control panel" width="460">
 </p>
 
 <p align="center"><em>The whole desk. Buttons up top, transport in the middle, and the comms log at the bottom where JAX and SILO bicker about what's queued.</em></p>
@@ -185,7 +185,7 @@ It's always visible and always starts disarmed. Nothing is hidden behind a confi
 
 <!-- STALE SCREENSHOT — last captured 2026-08-02, before the rack went to 14 sliders and every one of them was renamed. Recapture and uncomment.
 <p align="center">
-  <img src="assets/img_effects.png" alt="The Effects panel" width="520">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_effects.png" alt="The Effects panel" width="520">
 </p>
 -->
 
@@ -306,7 +306,7 @@ The strip fades to about half opacity when your cursor leaves it and snaps strai
 
 <!-- STALE SCREENSHOT — last captured 2026-08-02, before this became a tab. Recapture and uncomment.
 <p align="center">
-  <img src="assets/img_addons.png" alt="Music Addons panel" width="480">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_addons.png" alt="Music Addons panel" width="480">
 </p>
 -->
 
@@ -333,7 +333,7 @@ For this to work the pack has to declare an `"id"` in its descriptor. A folder n
 ### 📻 Hear what it's for
 
 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3775888357">
-  <img src="assets/mod_covers/mod_resistance_podcast.jpg" align="left" width="120" hspace="14">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_covers/mod_resistance_podcast.jpg" align="left" width="120" hspace="14">
 </a>
 
 **[Resistance Podcast](https://steamcommunity.com/sharedfiles/filedetails/?id=3775888357)** — two hosts talking about life under ADVENT.
@@ -344,7 +344,7 @@ Long-form chatter written for the Avenger, and the pack [Radio Mode](#-radio-mod
 
 <br clear="left">
 
-More packs are linked from the [Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3772839338).
+More packs are linked from the [Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3796844123).
 
 ### Making your own
 
@@ -418,6 +418,6 @@ The app checks GitHub on startup, shows you the release notes, and can install t
 
 Don't want any part of it? Untick **Check for updates when Anarchy Music Engine starts**.
 
-> 🤨 **Updated and nothing looks different?** Right-click `AnarchyME.exe` → Properties → Details and check the version. If it hasn't moved, [grab the zip](https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA) and unzip it by hand — that always works. There's an `update_manually.bat` in the app folder that opens the right page for you, no thinking required. It's also the one to reach for if a bad update stops the app starting at all, because a button inside the app is no use then.
+> 🤨 **Updated and nothing looks different?** Right-click `AnarchyME.exe` → Properties → Details and check the version. If it hasn't moved, [grab the zip](https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA) and unzip it by hand — that always works. There's an `update_manually.bat` in the app folder that opens the right page for you. It's also the one to reach for if a bad update stops the app starting at all, because a button inside the app is no use then.
 
 Running from source? It'll just mention the new version and leave the rest to `git pull`.

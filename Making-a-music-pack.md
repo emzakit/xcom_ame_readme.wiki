@@ -37,7 +37,7 @@ Think of it as handing someone else a copy of your tape.
 
 ## ⚖️ Before you start: what you're allowed to upload
 
-**Read this bit properly.** Yes, it's the boring section. It's also the one that can get your Steam account slapped, so — a few paragraphs, then we'll get on with the fun part.
+**This is the section that can get your Steam account slapped**, so it earns a few paragraphs before we get to the fun part.
 
 You'd be publishing audio to Steam **under your own account**, which makes it entirely your responsibility. Not mine. Not Valve's.
 
@@ -54,11 +54,11 @@ The actual rules, no dressing up:
   Commons, public domain, royalty-free libraries. Check the actual licence, and
   honour any attribution it asks for.
 
-> **You probably don't need a pack at all.** If you just want a favourite album
-> scoring your own Avenger, drop the files straight into your own `STATE_*`
-> folders and enjoy them there. Nothing leaves your machine, and none of the
-> above applies — that concern only kicks in the moment you publish something
-> for other people to download.
+> **Just want a favourite album scoring your own Avenger? You don't need a pack
+> for that.** Drop the files straight into your own `STATE_*` folders and enjoy
+> them there. Nothing leaves your machine, and none of the above applies — that
+> concern only kicks in the moment you publish something for other people to
+> download.
 
 *Not legal advice — I'm a modder, not a lawyer. If you're genuinely unsure about
 a track, the safe answer is don't publish it.*
@@ -122,7 +122,7 @@ Radio FM makes an `addon_projects` folder next to itself that you can point
 straight at.
 
 <p align="center">
-  <img src="assets/addon_instructions/img_addon_01a.png" alt="ModBuddy Tools > Options, project location" width="720">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/addon_instructions/img_addon_01a.png" alt="ModBuddy Tools > Options, project location" width="720">
 </p>
 
 **XCOM 2 → General → user path** → leave it at ModBuddy's default:
@@ -132,7 +132,7 @@ straight at.
 ```
 
 <p align="center">
-  <img src="assets/addon_instructions/img_addon_01b.png" alt="ModBuddy XCOM 2 user path, where builds land" width="720">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/addon_instructions/img_addon_01b.png" alt="ModBuddy XCOM 2 user path, where builds land" width="720">
 </p>
 
 That's the same folder Anarchy Music Engine watches for packs by default, so a
@@ -152,7 +152,7 @@ the app, still zipped, don't extract it — into:
 ```
 
 <p align="center">
-  <img src="assets/addon_instructions/img_addon_02a.png" alt="The template zip sitting alongside the stock XCOM 2 templates" width="720">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/addon_instructions/img_addon_02a.png" alt="The template zip sitting alongside the stock XCOM 2 templates" width="720">
 </p>
 
 ModBuddy picks it up the next time it starts.
@@ -176,7 +176,7 @@ patience for anything fancier.
 > later, at [step 10](#10-publish), and that one wants **(XIPOD)** on the end.
 
 <p align="center">
-  <img src="assets/addon_instructions/img_addon_02b.png" alt="Creating a new project from the template" width="720">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/addon_instructions/img_addon_02b.png" alt="Creating a new project from the template" width="720">
 </p>
 
 ---
@@ -194,20 +194,20 @@ Right-click the project → **Properties**, and confirm **Mod Name** and
 **For safety, click the "new" button to generate a fresh mod ID.**
 
 <p align="center">
-  <img src="assets/addon_instructions/img_addon_03a.png" alt="Project properties with the mod name and description filled in" width="720">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/addon_instructions/img_addon_03a.png" alt="Project properties with the mod name and description filled in" width="720">
 </p>
 
 Then check the same thing in `Config/`:
 
 <p align="center">
-  <img src="assets/addon_instructions/img_addon_03b.png" alt="Checking the config files use the project name" width="720">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/addon_instructions/img_addon_03b.png" alt="Checking the config files use the project name" width="720">
 </p>
 
 **This is what you're checking for** — the template's placeholders left sitting
 there untouched:
 
 <p align="center">
-  <img src="assets/addon_instructions/img_addon_03c.png" alt="Mod properties still showing the literal $Name$ and $Description$ placeholders" width="720">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/addon_instructions/img_addon_03c.png" alt="Mod properties still showing the literal $Name$ and $Description$ placeholders" width="720">
 </p>
 
 If you spot `$Name$` or `$Description$` anywhere, type over them. Everything
@@ -232,7 +232,7 @@ wherever your audio ended up, and delete every screen you aren't scoring — a
 screen you leave out is a screen your pack doesn't claim.
 
 <p align="center">
-  <img src="assets/addon_instructions/img_addon_05.png" alt="Editing xipod_settings.json down to the screens you're using" width="720">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/addon_instructions/img_addon_05.png" alt="Editing xipod_settings.json down to the screens you're using" width="720">
 </p>
 
 <p align="center"><em>One way of laying it out — a folder per screen. Pointing several screens at one folder works just as well.</em></p>
@@ -279,7 +279,7 @@ that isn't on that list is skipped with a note in the app's comms log.
 Right-click **Content → Add → New Folder**.
 
 <p align="center">
-  <img src="assets/addon_instructions/img_addon_04a.png" alt="Adding a new folder under Content" width="720">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/addon_instructions/img_addon_04a.png" alt="Adding a new folder under Content" width="720">
 </p>
 
 **Easiest option:** don't make one at all. Drop your audio straight into
@@ -290,7 +290,7 @@ of music, every screen you named playing from it, nothing to keep in step.
 example — and point that screen's line at it.
 
 <p align="center">
-  <img src="assets/addon_instructions/img_addon_04b.png" alt="Folder named to match the state" width="720">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/addon_instructions/img_addon_04b.png" alt="Folder named to match the state" width="720">
 </p>
 
 **Or name it whatever you like** — `podcast`, `bangers`, anything at all — as
@@ -301,7 +301,7 @@ long as you point `xipod_settings.json` at it in return:
 ```
 
 <p align="center">
-  <img src="assets/addon_instructions/img_addon_04c.png" alt="Folder with a custom name, with the settings file pointing at it" width="720">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/addon_instructions/img_addon_04c.png" alt="Folder with a custom name, with the settings file pointing at it" width="720">
 </p>
 
 Whichever you pick, remember the one-level rule from step 5: the folder you name
@@ -315,7 +315,7 @@ Drop your files into the folder, then — and **this is the step people skip** �
 right-click that folder → **Add → Existing Item**, and select your tracks.
 
 <p align="center">
-  <img src="assets/addon_instructions/img_addon_04d.png" alt="Audio files added to the project" width="720">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/addon_instructions/img_addon_04d.png" alt="Audio files added to the project" width="720">
 </p>
 
 Files just sitting in the folder without being added to the project **will not
@@ -329,7 +329,7 @@ up completely empty, and absolutely nothing tells you why.
 **Build → Clean Solution**, then **Build → Build Solution.**
 
 <p align="center">
-  <img src="assets/addon_instructions/img_addon_06.png" alt="Clean and build the solution in ModBuddy" width="720">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/addon_instructions/img_addon_06.png" alt="Clean and build the solution in ModBuddy" width="720">
 </p>
 
 > **Clean before every rebuild.** Stale output is a remarkably reliable source
@@ -415,7 +415,7 @@ preview image, and upload.
 > [**Full collection of addons -->**](https://steamcommunity.com/workshop/filedetails/?id=3785517540)
 
 <p align="center">
-  <img src="assets/addon_instructions/img_addon_08.png" alt="Publishing the mod from ModBuddy" width="720">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/addon_instructions/img_addon_08.png" alt="Publishing the mod from ModBuddy" width="720">
 </p>
 
 Worth putting in the Workshop description itself:

@@ -17,5 +17,5 @@
 - [Building the exe](Building-the-exe)
 
 **🔗 Links**
-- [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3772839338)
+- [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3796844123)
 - [Music Modding System](https://steamcommunity.com/sharedfiles/filedetails/?id=757398474) — *required*

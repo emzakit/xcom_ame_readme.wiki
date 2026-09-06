@@ -1,6 +1,6 @@
 # ❓ Questions that keep coming in
 
-Nobody reads the manual, so here's the bit people write in about anyway.
+Same handful of questions, on repeat. Here they all are in one place, so I stop retyping the same answer.
 
 ---
 

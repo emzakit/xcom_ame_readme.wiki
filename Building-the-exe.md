@@ -1,6 +1,6 @@
 # 🔨 Build it yourself
 
-Don't fancy trusting a stranger's binary? **Good instinct, keep it.** Here's how to make your own.
+Trust nobody's binary if you don't have to. Here's how to make your own.
 
 This turns the Python app into a standalone Windows build that runs without Python installed on the target machine. The in-game Workshop mod is built separately in ModBuddy from the source in `modbuddy/`, and isn't covered on this page.
 

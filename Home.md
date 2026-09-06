@@ -1,18 +1,18 @@
-# 📡 Anarchy Music Engine — the manual nobody reads
+# 📡 Anarchy Music Engine — the station manual
 
 **Frequency found.** Well done. It's coming out of a van somewhere in the Wilderness, run by two people with no business operating broadcast equipment and even less business staying alive this long.
 
-This wiki covers everything past *"download it and run the exe."* Brand new here? The **[Features](Features)** page has the whole tour, and honestly that covers most people.
+This wiki covers everything past *"download it and run the exe."* Brand new here? Start with the **[Features](Features)** page — it's the whole tour.
 
 <p align="center">
-  <img src="assets/img_main_menu.png" alt="The Anarchy Music Engine control panel" width="420">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_main_menu.png" alt="The Anarchy Music Engine control panel" width="420">
 </p>
 
 ---
 
 ## ⏱️ The two-minute version
 
-**1.** Subscribe to the **[Anarchy Music Engine mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3772839338)** *and* **[Music Modding System](https://steamcommunity.com/workshop/filedetails/?id=757398474)**.
+**1.** Subscribe to the **[Anarchy Music Engine mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3796844123)** *and* **[Music Modding System](https://steamcommunity.com/workshop/filedetails/?id=757398474)**.
 
 > Both, not one. MMS mutes the game's own soundtrack; we fill the silence with yours. Neither does the other's job.
 
@@ -97,7 +97,7 @@ You don't have to alt-tab out to change the record.
 
 - 📂 Which folder scores which screen — `music_readme.md`, in your music folder
 - ⬇️ [Latest release](https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA)
-- 🎮 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3772839338)
+- 🎮 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3796844123)
 - 🐛 Something's broken — see [Troubleshooting](Troubleshooting)
 
 ---

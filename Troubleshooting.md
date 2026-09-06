@@ -31,11 +31,11 @@ Something's wrong. Take a breath. It's almost always one of about six things, an
 Library → right-click **XCOM 2** → **Properties** → **General**, then type it into the **Launch Options** box at the bottom.
 
 <p align="center">
-  <img src="assets/img_inst_forceflush_xcom_launcher_01.png" alt="Right-click XCOM 2 in your Steam library and choose Properties" width="440">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_inst_forceflush_xcom_launcher_01.png" alt="Right-click XCOM 2 in your Steam library and choose Properties" width="440">
 </p>
 
 <p align="center">
-  <img src="assets/img_inst_forceflush_xcom_launcher_02.png" alt="Type -forcelogflush into the Launch Options box" width="620">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_inst_forceflush_xcom_launcher_02.png" alt="Type -forcelogflush into the Launch Options box" width="620">
 </p>
 
 ### In the Alternative Mod Launcher
@@ -45,11 +45,11 @@ Library → right-click **XCOM 2** → **Properties** → **General**, then type
 > ⚠️ **On the END of what's already there. Don't nuke the existing line.** Those other arguments are pulling their own weight. Wiping them clean trades one problem for several livelier new ones.
 
 <p align="center">
-  <img src="assets/img_inst_forceflush_aml_launcher_01.png" alt="AML Options menu, Settings" width="440">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_inst_forceflush_aml_launcher_01.png" alt="AML Options menu, Settings" width="440">
 </p>
 
 <p align="center">
-  <img src="assets/img_inst_forceflush_aml_launcher_02.png" alt="-forcelogflush added to the end of the Active arguments field" width="620">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_inst_forceflush_aml_launcher_02.png" alt="-forcelogflush added to the end of the Active arguments field" width="620">
 </p>
 
 *Different launcher entirely? Same idea applies. Find its arguments field, tack it onto the end.*
@@ -393,7 +393,7 @@ Leave one **blank** and it isn't registered at all — that's how you hand a com
 
 Check whether it actually landed first: **right-click `AnarchyME.exe` → Properties → Details** and look at the version number. The app's own title bar carries it too, next to the wordmark, and the **↻** button beside the window controls checks for a new one from anywhere in the app.
 
-If it hasn't budged, **[download the zip by hand](https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA)** and unzip it. That route always works. There's also an `update_manually.bat` sitting in the app folder that opens the right page for you, no thinking required.
+If it hasn't budged, **[download the zip by hand](https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA)** and unzip it. That route always works. There's also an `update_manually.bat` sitting in the app folder that opens the right page for you.
 
 > **Want to roll back a version?** Whenever there's a usable `_previous_v...` folder beside the app, the **Updater** tab carries a **Go back to v…** button naming that exact version. It puts that one back and restarts; your settings, presets and music are left exactly as they are. Nothing needs that folder to exist — delete it the moment you want the space back, and the button goes with it.
 >
@@ -457,7 +457,7 @@ Code signing would clear it up properly — it also runs to a few hundred a year
      settings panel and the comms log moving into a tab.
 
 <p align="center">
-  <img src="assets/img_main_menu.png" alt="Where to find the comms log" width="420">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_main_menu.png" alt="Where to find the comms log" width="420">
 </p>
 -->
 
