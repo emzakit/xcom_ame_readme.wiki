@@ -27,7 +27,7 @@
 <li><a href="Making-a-music-pack.html">Make a music pack</a></li>
 <li><a href="Stations.html" class="current">Stations</a></li>
 </ul>
-<p><strong>🔧 Under the bonnet</strong></p>
+<p><strong>🔧 For the curious</strong></p>
 <ul>
 <li><a href="How-it-works.html">How it works</a></li>
 <li><a href="Building-the-exe.html">Building the exe</a></li>
@@ -39,10 +39,10 @@
 <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=757398474">Music Modding System</a> — <em>required</em></li>
 </ul></nav>
 <main><h1 id="-stations">📻 Stations</h1>
-<p>A <strong>station</strong> is a thing you make. Give it a name, point it at your music, say which screen it plays on — and if you want a voice on it, give it a DJ.</p>
+<p>A <strong>station</strong> is a thing you make. Give it a name, point it at your music, say where in the game it plays — and if you want a voice on it, give it a DJ.</p>
 <p>That&#x27;s the whole idea. The <strong>Stations</strong> tab is where you build your own dial: one station for the ship, one for the Geoscape, one for whatever you&#x27;ve got on the D: drive that only makes sense at 2am.</p>
 <blockquote>
-<p><strong>This used to work the other way round.</strong> The tab was <strong>Assign DJ</strong>, and a DJ pack was the thing you owned — you handed <em>it</em> a folder. That worked right up until you wanted a station with no DJ on it, or two stations on one screen, or one folder of music with a name of its own. So it turned over: you make the station, and a presenter is something you give <em>to</em> one. If you knew the old tab, everything you did on it is still here — it&#x27;s just filed under the station now instead of under the person.</p>
+<p><strong>This used to work the other way round.</strong> The tab was <strong>Assign DJ</strong>, and a DJ pack was the thing you owned — you handed <em>it</em> a folder. That worked right up until you wanted a station with no DJ on it, or two stations covering the same part of the game, or one folder of music with a name of its own. So it turned over: you make the station, and a presenter is something you give <em>to</em> one. If you knew the old tab, everything you did on it is still here — it&#x27;s just filed under the station now instead of under the person.</p>
 </blockquote>
 <hr>
 <h2 id="the-five-minute-version">The five-minute version</h2>
@@ -52,14 +52,15 @@
  a station with no name is a row you can&#x27;t tell from the next one.)
 <li>A card appears. <strong>Plays</strong> — point it at a folder of your own music.</li>
  <strong>Browse…</strong> is there because a folder is easier to pick than to type.
-<li><strong>Plays on</strong> — tick the screen. The Avenger, the Geoscape, combat, wherever.</li>
+<li><strong>Plays on</strong> — tick where in the game it should play. The Avenger, the</li>
+ Geoscape, combat, wherever.
 <li>That&#x27;s a working station. Play the game.</li>
 <li>Want a voice on it? <strong>DJ</strong> — pick a presenter from the dropdown, press</li>
  <strong>Preview</strong> to hear them first, and they&#x27;ll host it.
 </ol>
 <p>Nothing to restart. Nothing to rescan by hand.</p>
 <blockquote>
-<p>⚠️ <strong>Nothing plays until a station has both a source and a screen.</strong> A name on its own does nothing, a folder with no screen ticked does nothing, and a ticked screen with an empty box does nothing. The card says which half is missing rather than leaving you to guess.</p>
+<p>⚠️ <strong>A station needs both a folder of music and somewhere to play it.</strong> A name on its own does nothing. A folder with nothing ticked does nothing. A tick with an empty music box does nothing. The card tells you which half is missing rather than leaving you to guess.</p>
 </blockquote>
 <hr>
 <h2 id="whats-on-a-card">What&#x27;s on a card</h2>
@@ -90,11 +91,11 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>Plays on</strong></td>
-<td style="text-align:left">Which of the game&#x27;s screens this station takes.</td>
+<td style="text-align:left">Where in the game this station takes over.</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Default station</strong></td>
-<td style="text-align:left">Which station that screen starts on. See <a href="#several-stations-on-one-screen">below</a>.</td>
+<td style="text-align:left">Which station plays there first. See <a href="#several-stations-in-one-place">below</a>.</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>DJ</strong></td>
@@ -127,7 +128,7 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>also on Avenger</strong></td>
-<td style="text-align:left">Ready to go, but another station has that screen.</td>
+<td style="text-align:left">Ready to go, but another station has the Avenger.</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>nothing to play yet</strong></td>
@@ -139,24 +140,24 @@
 </tr>
 </tbody>
 </table></div>
-<p>The last two are two halves of doing nothing, and they&#x27;re two different sentences because the fix is different. Neither of them says <em>on Avenger</em>, because a screen ticked with no music is a station that plays nothing, and a page that claimed otherwise would be lying about the one rule it exists to teach.</p>
+<p>The last two are two halves of doing nothing, and they&#x27;re two different sentences because the fix is different. Neither of them says <em>on Avenger</em>. A tick with no music behind it is a station that plays nothing, and a page that claimed otherwise would be lying about the one rule it exists to teach.</p>
 <hr>
 <h2 id="plays-where-the-records-live">Plays: where the records live</h2>
 <p><strong>Plays</strong> points at <strong>a folder on this machine</strong>, and everything underneath it counts — so aim it at <code>E:\Music</code>, let the artist folders sort themselves out, and think about it no further. <strong>Browse…</strong> is there for when you&#x27;d rather point than type. The line under the box then says what it found — <em>&quot;217 tracks found.&quot;</em>, or that the folder is empty, or that it isn&#x27;t there any more.</p>
 <p><strong>Type something that isn&#x27;t a folder you have</strong> — a mistyped path, a drive letter that moved — and the card says so and stores nothing:</p>
 <pre><code>That is not a folder I can find on this machine.
 Check the path, or use Browse.</code></pre>
-<p>What you typed stays in the box so you can fix the one wrong character rather than start again, and nothing is stored until it&#x27;s a folder that&#x27;s really there. That matters more than it sounds: the moment a station claims a screen, the game&#x27;s own music is switched off to make room for it — so one that claims a screen and then can&#x27;t fill it leaves you with silence rather than a fallback. Silence with the fallback already stood down is worse than a complaint.</p>
+<p>What you typed stays in the box so you can fix the one wrong character rather than start again, and nothing is saved until it&#x27;s a folder that&#x27;s really there. That matters more than it sounds: the moment a station takes over somewhere, the game&#x27;s own music is switched off to make room for it. So a station that takes over and then has nothing to play leaves you in silence, with the game&#x27;s music already stood down. That&#x27;s worse than a complaint.</p>
 <hr>
-<h2 id="several-stations-on-one-screen">Several stations on one screen</h2>
-<p>You can make as many stations as you like, and <strong>more than one of them can name the same screen</strong>. Three stations on the Avenger is a perfectly ordinary thing to build.</p>
-<p><strong>One of them plays.</strong> The <strong>Default station</strong> button is how you say which: press it on a card and that&#x27;s the station its screen starts on when the game launches. The others sit there ready, reading <em>also on Avenger</em>.</p>
-<p>Never press it and you still get music — a screen with no default falls back to the first station on it, so the button changes <em>which</em> one rather than switching the screen on.</p>
+<h2 id="several-stations-in-one-place">Several stations in one place</h2>
+<p>You can make as many stations as you like, and <strong>more than one of them can tick the same part of the game</strong>. Three stations on the Avenger is a perfectly ordinary thing to build.</p>
+<p><strong>One of them plays.</strong> The <strong>Default station</strong> button is how you say which: press it on a card and that&#x27;s the station you&#x27;ll get there when the game launches. The others sit ready, reading <em>also on Avenger</em>.</p>
+<p>Never press it and you still get music — with no default set, the first station that ticked that part of the game plays. So the button changes <em>which</em> one you get, rather than switching anything on.</p>
 <blockquote>
-<p>⚠️ <strong>Right now the default is the one you get, for the whole session.</strong> Making a second station on a screen doesn&#x27;t give you a way to flip between them mid-game yet — the machinery to remember a mid-session change is built and there&#x27;s nothing wired to it, so what actually plays is whatever <strong>Default station</strong> says. If you want a different one on the Avenger tonight, press <strong>Default station</strong> on it before you launch.</p>
+<p>⚠️ <strong>Right now the default is the one you get, for the whole session.</strong> Making a second station for the same place doesn&#x27;t yet give you a way to flip between them mid-game. The part that would remember a mid-game change is built, but nothing is connected to it, so what actually plays is whatever <strong>Default station</strong> says. If you want a different one on the Avenger tonight, press <strong>Default station</strong> on it before you launch.</p>
 <p>The app&#x27;s own <strong>Stations</strong> page says the overlay dial does this. It doesn&#x27;t, not yet. We&#x27;d rather tell you that here than have you hunt for a control that isn&#x27;t there.</p>
 </blockquote>
-<p><strong>The overlay&#x27;s station list is a different dial.</strong> It lists your <em>packs</em> and your <code>STATE_</code> folders, and tuning to one of those plays it directly, over the top of whatever the screen was doing. That still works exactly as it always has — it just isn&#x27;t the thing that picks between two stations you made.</p>
+<p><strong>The overlay&#x27;s station list is a different dial.</strong> It lists your <em>packs</em> and your <code>STATE_</code> folders, and tuning to one of those plays it straight away, over the top of whatever was playing. That still works exactly as it always has — it just isn&#x27;t the thing that picks between two stations you made.</p>
 <hr>
 <h2 id="giving-a-station-a-dj">Giving a station a DJ</h2>
 <p>Some packs don&#x27;t ship music. They ship a <strong>person</strong> — the jingles, the station idents, the links between records, the ad reads — and leave the records to you.</p>
@@ -169,7 +170,7 @@ Check the path, or use Browse.</code></pre>
 <p><strong>A pack missing one half says so rather than playing silence</strong> — <em>&quot;…&#x27;s pack ships no jingle.&quot;</em>, or <em>&quot;…&#x27;s pack ships no voice clips.&quot;</em> That&#x27;s a pack that ships only ads, or only station idents. It works fine on a station; there&#x27;s just nothing to audition on that button. Press either with no DJ picked and it tells you that instead.</p>
 </blockquote>
 <h3 id="songs-between-links">Songs between links</h3>
-<p>How many of your records play before the jingle and the DJ come back. It starts at whatever the pack author wrote into their own running order, or 5 if they wrote nothing. Your number beats both.</p>
+<p>How many of your records play before the jingle and the DJ come back. It starts at whatever the pack&#x27;s author set in their own running order, or 5 if they set nothing. Your number beats both.</p>
 <h3 id="also-play--the-tick-boxes">&quot;Also play&quot; — the tick boxes</h3>
 <p>The boxes on each card are built <strong>from what that pack actually ships</strong>. Ships no ads, no <em>Ads</em> box gets drawn. Depending on the pack you might see <em>Jingles</em>, <em>Station idents</em>, <em>Ads</em>, <em>News</em>, <em>Time checks</em>, <em>Weather</em>, <em>Stings</em>, <em>Intro</em>, <em>Outro</em> and <em>Backing beds</em>.</p>
 <p>There&#x27;s a <strong>DJ breaks</strong> group too, for packs that sort their talking into kinds: <em>Introductions</em>, <em>Into the music</em>, <em>Out of the music</em>, <em>Station IDs</em> and <em>Stories</em>.</p>
@@ -178,9 +179,9 @@ Check the path, or use Browse.</code></pre>
 <hr>
 <h2 id="a-dj-nobody-has-given-a-station-to">A DJ nobody has given a station to</h2>
 <p>Install a personality pack and it appears at the <strong>bottom of the Stations tab</strong> on a card of its own, with its name, its description and a <strong>Preview</strong> button. One button — <strong>Make a station for {DJ}</strong> — turns it into a station named after them, ready for you to point at your music.</p>
-<p><strong>That card is the only place in the app you&#x27;ll see them.</strong> Until a DJ is on a station with something to play, they&#x27;re <strong>not on the overlay&#x27;s station dial</strong>, and <strong>Show all stations</strong> doesn&#x27;t bring them back. That switch is about which <em>screens</em> are worth tuning to, and &quot;show me everything&quot; is a fair answer to that question. It isn&#x27;t a fair answer to &quot;this presenter has nothing to play&quot;.</p>
+<p><strong>That card is the only place in the app you&#x27;ll see them.</strong> Until a DJ is on a station with something to play, they&#x27;re <strong>not on the overlay&#x27;s station dial</strong>, and <strong>Show all stations</strong> doesn&#x27;t bring them back. That switch is about which <em>parts of the game</em> are worth tuning to, and &quot;show me everything&quot; is a fair answer to that question. It isn&#x27;t a fair answer to &quot;this presenter has nothing to play&quot;.</p>
 <blockquote>
-<p><strong>And there&#x27;s a reason for that.</strong> An unassigned DJ on the dial would announce that presenter by name in the comms log, and then play <strong>the screen&#x27;s own shuffle</strong> underneath — somebody else&#x27;s records, wearing their name, with nothing anywhere saying so. The dial would be telling you something that wasn&#x27;t true, and that&#x27;s worse than a station that isn&#x27;t offered.</p>
+<p><strong>And there&#x27;s a reason for that.</strong> Put a DJ with no station on the dial and tuning to them would announce their name in the comms log, then play whatever that part of the game normally shuffles underneath — somebody else&#x27;s records, wearing their name, with nothing anywhere saying so. The dial would be telling you something that wasn&#x27;t true, and that&#x27;s worse than a station you&#x27;re not offered.</p>
 </blockquote>
 <p>Give them a station with music on it and they&#x27;re on the dial straight away. Nothing to restart.</p>
 <hr>
@@ -193,18 +194,18 @@ Assign DJ: bluesfm is on avenger and has nothing to play — none of the 43 reco
 <p><strong>Yes, it still says &quot;Assign DJ&quot;.</strong> The comms log prefix hasn&#x27;t caught up with the tab&#x27;s new name. Same message, same meaning.</p>
 </blockquote>
 <p>The first two speak for themselves. The third one is sneaky, looks like a bug, and isn&#x27;t — so here&#x27;s what&#x27;s going on.</p>
-<p><strong>The app only ever plays one copy of a song.</strong> If the same filename turns up twice — once in your <code>STATE_AVENGER</code> folder and once in the &quot;DJ music&quot; folder you copied it into — the app keeps one and quietly drops the other, so you don&#x27;t hear that track twice as often as everything else. The one it keeps is the copy in the screen&#x27;s own folder. Which leaves the station&#x27;s folder holding nothing at all.</p>
-<p><strong>The fix takes ten seconds: point the station at the screen&#x27;s own folder</strong>, or at a folder of <em>different</em> music. Either works fine. Copying your Avenger tracks into a second folder is the one arrangement that doesn&#x27;t — and left unsaid it fails in total silence, with the card cheerfully reading <em>&quot;on Avenger&quot;</em> and <em>&quot;43 tracks found&quot;</em> while your own music plays underneath a presenter who never says a word. Somebody lost an hour to that. So the app just tells you.</p>
+<p><strong>The app only ever plays one copy of a song.</strong> If the same filename turns up twice — once in your <code>STATE_AVENGER</code> folder and once in the &quot;DJ music&quot; folder you copied it into — the app keeps one and quietly drops the other, so you don&#x27;t hear that track twice as often as everything else. The one it keeps is the copy in your <code>STATE_AVENGER</code> folder. Which leaves the station&#x27;s folder holding nothing at all.</p>
+<p><strong>The fix takes ten seconds: point the station at your <code>STATE_AVENGER</code> folder</strong>, or at a folder of <em>different</em> music. Either works fine. Copying your Avenger tracks into a second folder is the one arrangement that doesn&#x27;t — and left unsaid it fails in total silence, with the card cheerfully reading <em>&quot;on Avenger&quot;</em> and <em>&quot;43 tracks found&quot;</em> while your own music plays underneath a presenter who never says a word. Somebody lost an hour to that. So the app just tells you.</p>
 <hr>
-<h2 id="empty-states-and-what-they-mean">Empty states, and what they mean</h2>
+<h2 id="what-each-message-means">What each message means</h2>
 <ul>
 <li><strong>&quot;No stations yet.&quot;</strong> — you haven&#x27;t made one and you have no DJ packs</li>
  switched on. Press <strong>Create station</strong>, or install a personality pack from the
  Workshop and switch it on in <strong>Addons</strong>.
-<li><strong>&quot;nothing to play yet&quot;</strong> — a station with a name and no source. Point it at</li>
+<li><strong>&quot;nothing to play yet&quot;</strong> — a station with a name and no music. Point it at</li>
  a folder.
-<li><strong>&quot;no screen yet — pick one&quot;</strong> — it has music and nowhere to play it. Tick a</li>
- screen under <strong>Plays on</strong>.
+<li><strong>&quot;no screen yet — pick one&quot;</strong> — it has music and nowhere to play it. Tick</li>
+ somewhere under <strong>Plays on</strong>.
 <li><strong>&quot;That is not a folder I can find on this machine.&quot;</strong> — what you typed isn&#x27;t</li>
  one, so nothing was stored. It&#x27;s still in the box; fix it or press
  <strong>Browse…</strong>.
@@ -217,8 +218,8 @@ Assign DJ: bluesfm is on avenger and has nothing to play — none of the 43 reco
 </ul>
 <hr>
 <h2 id="want-to-ship-a-dj">Want to <em>ship</em> a DJ?</h2>
-<p>The authoring half — the <code>host</code> and <code>host_note</code> fields, the <code>&quot;yours&quot;: true</code> slots, and the rules the running order follows — lives on <strong><a href="The-format-clock.html#shipping-a-dj-with-no-music">The format clock → Shipping a DJ with no music</a></strong>.</p>
-<p>Short version: two fields on your station, one field on the slots you leave open, and <strong>no music in the pack at all</strong>. Which also means no rights problem, which is rather the point.</p></main>
+<p>The making-one half — the <code>host</code> and <code>host_note</code> settings, the <code>&quot;yours&quot;: true</code> slots, and the rules a running order follows — lives on <strong><a href="The-format-clock.html#shipping-a-dj-with-no-music">The format clock → Shipping a DJ with no music</a></strong>. That page is where running orders are explained; the app calls one a format clock.</p>
+<p>Short version: two settings on your station, one on each slot you leave open for the listener&#x27;s own music, and <strong>no music in the pack at all</strong>. Which also means no rights problem, which is rather the point.</p></main>
 </div>
 <footer><p>Anarchy Music Engine · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3796844123">Steam Workshop</a> · <a href="https://github.com/emzakit/xcom_ame_readme/issues">Report a bug</a> · MIT licensed · <em>Vigilo Confido</em></p></footer>
 </body>

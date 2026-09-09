@@ -4,8 +4,8 @@ Shuffle is not a radio station. A station has a **running order**: an ident, the
 host saying something, a couple of tracks, another ident, an advert if there's
 time, three more tracks, round again.
 
-Broadcasting has a name for that shape — a **format clock** — and Anarchy Music
-Engine lets you write one.
+Radio people call that shape a **format clock**. It just means a written running
+order that repeats. Anarchy Music Engine lets you write one.
 
 ```json
 {
@@ -34,17 +34,17 @@ Read that top to bottom and you can *hear* it. That's the entire idea.
 
 - [Where the file goes](#where-the-file-goes)
 - [Your first station](#your-first-station)
-- [`state`: the screen your station is for](#state-the-screen-your-station-is-for)
+- [`state`: where in the game your station plays](#state-where-in-the-game-your-station-plays)
 - [🗺️ Scoring the battlefield](#-scoring-the-battlefield) — *biome, mission type, Chosen and Rulers*
-- [Pools: the folder tree is the genre tree](#pools-the-folder-tree-is-the-genre-tree)
+- [`pool`: the folder tree is your genre tree](#pool-the-folder-tree-is-your-genre-tree)
 - [Or name your files instead: `role`](#or-name-your-files-instead-role)
-- [Slot reference](#slot-reference)
+- [Every setting a line can take](#every-setting-a-line-can-take)
 - [`one_of`: one line per break, never two](#one_of-one-line-per-break-never-two)
 - [Picking: rotation, in order, or once](#picking-rotation-in-order-or-once)
 - [Events: making the station talk back](#events-making-the-station-talk-back)
 - [The rule that stops it breaking](#the-rule-that-stops-it-breaking)
 - [A station's own sound](#a-stations-own-sound)
-- [How your DJ ends up on a screen](#how-your-dj-ends-up-on-a-screen)
+- [How your DJ ends up in the game](#how-your-dj-ends-up-in-the-game)
 - [Shipping a DJ with no music](#shipping-a-dj-with-no-music) — *the one that changes what a pack can be*
 - [Shipping a station as a pack](#shipping-a-station-as-a-pack)
 - [Troubleshooting](#troubleshooting)
@@ -54,15 +54,14 @@ Read that top to bottom and you can *hear* it. That's the entire idea.
 
 ## Where the file goes
 
-One file, called exactly `xipod_settings.json`, in the root of your music
+One file, called exactly `xipod_settings.json`, in the top level of your music
 folder — the same folder your `STATE_*` folders live in. The app writes a
-starter one there the first time it sets your music folder up; open it and
-add a `stations` block.
+starter one there the first time it sets your music folder up. Open it and add
+a `stations` section.
 
-**There is one file and there always will be.** Everything a folder declares —
-what its stations are called, who hosts them, what they play, the events they
-react to and the sound they make — lives in this one file. Nothing else is
-read.
+**There is one file and there always will be.** Station names, hosts, what they
+play, the events they react to, the sound they make — all of it lives here.
+Nothing else is read.
 
 ```
 music/
@@ -75,8 +74,8 @@ music/
 ```
 
 **Don't have one? Nothing changes.** No file means the app behaves exactly as it
-always has — your `STATE_*` folders play the way they always did. The clock is
-entirely opt-in, and deleting the file puts everything back.
+always has — your `STATE_*` folders play the way they always did. You only get a
+running order if you ask for one, and deleting the file puts everything back.
 
 ---
 
@@ -113,9 +112,10 @@ Then write this:
 That's a working station. Ident, three songs, the host says something, three
 more songs, back to the top. Every trip round the loop draws fresh tracks.
 
-**Paths are relative to your music folder**, so `"pool": "jingles"` really means
-`STATE_RESISTANCE_RADIO/jingles` only if you write it that way — write the path
-you actually want:
+**`pool` is the folder to pick from**, and folder paths start at your music
+folder. So `"pool": "jingles"` looks for a folder called `jingles` sitting right
+next to your `STATE_*` folders. To reach the one inside
+`STATE_RESISTANCE_RADIO`, write the whole way down:
 
 ```json
 { "pool": "STATE_RESISTANCE_RADIO/jingles" }
@@ -128,31 +128,31 @@ music folder is yours; the app won't argue.
 { "pool": "D:/Music/Soundtracks/Ambient" }
 ```
 
-> ⚠️ **Use forward slashes.** `D:/Music` is right, `D:\Music` is broken JSON —
-> the same trap as `xipod_config.json`. A single backslash is an escape
-> character, and the file won't load.
+> ⚠️ **Use forward slashes.** `D:/Music` is right, `D:\Music` breaks the file —
+> the same trap as `xipod_config.json`. A single backslash means something
+> special in this kind of file, and the file won't load.
 
 ---
 
-## `state`: the screen your station is for
+## `state`: where in the game your station plays
 
 **This is the line that makes a station play, and it is easy to leave out.** A
-station names the screen it is tuned to. Without one it is tuned to nothing — it
-loads without a single complaint, warns about nothing, appears in no list, and
-is never heard.
+station names the part of the game it is tuned to. Without one it is tuned to
+nothing — it loads without a single complaint, warns about nothing, appears in
+no list, and is never heard.
 
 ```json
 "My Station": { "state": "state_avenger", "clock": [ … ] }
 ```
 
-The nine screen names, which are the same ones your `STATE_*` folders use:
+The nine names, which are the same ones your `STATE_*` folders use:
 
 `state_shell_menu` · `state_avenger` · `state_geoscape` · `state_squadselect` ·
 `state_mission_explore` · `state_mission_combat` · `state_victory` ·
 `state_defeat` · `state_resistance_radio`
 
-Two stations may claim the same screen. Yours is read before any pack's, so
-yours wins.
+Two stations may claim the same one. Yours is read before any pack's, so yours
+wins.
 
 ---
 
@@ -162,23 +162,22 @@ yours wins.
 
 **This is the one nobody finds on their own, so here it is in full.**
 
-A station may add a **qualifier** — a second condition, on top of `state`, that
-cuts a screen down to *some* of the missions on it. Different music in the
-sewers than downtown. A theme for the Assassin. Something ominous for a
-Retaliation.
+A station can add an **extra condition** on top of `state`. That narrows it from
+"any mission" down to *some* missions. Different music in the sewers than
+downtown. A theme for the Assassin. Something ominous for a Retaliation.
 
 There are six of them, they all work the same way, and there is **no folder
-convention for any of it** — you cannot make a `STATE_MISSION_COMBAT_CHOSEN`
-folder and have it picked up. Qualifiers only exist inside a format clock, which
+trick for any of it** — you cannot make a `STATE_MISSION_COMBAT_CHOSEN` folder
+and have it picked up. These conditions only exist inside a running order, which
 is why this section lives on this page.
 
-### The six qualifiers
+### The six extra conditions
 
 | Field | What it is | Where the value comes from | Example values |
 |---|---|---|---|
-| `biome` | The **kind of map**. Three letters out of the plot name the game loaded — `Plot_TUN_Sewer_Guerilla_02` is `TUN`. | The **engine's own** `LoadMap:` line. Free, no mod needed. | `ABN` `CTY` `TUN` `TWN` — the four that turn up in our real captures. XCOM ships more (`RFT`, `RVS`, `SHN`, `SLM`, `WLD` all appear in logs here) and a plot pack may add its own. |
-| `map` | The **exact plot**, spelled the way the game loads it. Use it where `biome` is too broad — Shen's Last Gift and Lost and Abandoned each load several maps in a row and all the parts share one biome. | The **engine's own** `LoadMap:` line. Free, no mod needed. | `Plot_TUN_Sewer_Guerilla_02` `Plot_ABN_LostAndAbandonedB` `Plot_RFT_LostTowersB_01` |
-| `mission` | The **kind of mission**, by XCOM's own template name. | Our mod's `XIPOD: FACT mission=…` line, written once when the tactical HUD comes up. | `MissionSource_GuerillaOp` `MissionSource_Council` `MissionSource_Retaliation` `MissionSource_SupplyRaid` `MissionSource_AvengerDefense` `MissionSource_BlackSite` `MissionSource_Forge` `MissionSource_PsiGate` `MissionSource_LostAndAbandoned` `MissionSource_ChosenAmbush` `MissionSource_ChosenStronghold` `MissionSource_Final` — and ten more, listed below |
+| `biome` | The **kind of map**. Three letters out of the plot name the game loaded — `Plot_TUN_Sewer_Guerilla_02` is `TUN`. | The **game's own** `LoadMap:` line. Free, no mod needed. | `ABN` `CTY` `TUN` `TWN` — the four that turn up in our real captures. XCOM ships more (`RFT`, `RVS`, `SHN`, `SLM`, `WLD` all appear in logs here) and a plot pack may add its own. |
+| `map` | The **exact plot**, spelled the way the game loads it. Use it where `biome` is too broad — Shen's Last Gift and Lost and Abandoned each load several maps in a row and all the parts share one biome. | The **game's own** `LoadMap:` line. Free, no mod needed. | `Plot_TUN_Sewer_Guerilla_02` `Plot_ABN_LostAndAbandonedB` `Plot_RFT_LostTowersB_01` |
+| `mission` | The **kind of mission**, by XCOM's own name for it. | Our mod's `XIPOD: FACT mission=…` line, written once when the tactical HUD comes up. | `MissionSource_GuerillaOp` `MissionSource_Council` `MissionSource_Retaliation` `MissionSource_SupplyRaid` `MissionSource_AvengerDefense` `MissionSource_BlackSite` `MissionSource_Forge` `MissionSource_PsiGate` `MissionSource_LostAndAbandoned` `MissionSource_ChosenAmbush` `MissionSource_ChosenStronghold` `MissionSource_Final` — and ten more, listed below |
 | `chosen` | **Which Chosen** is on the field. | Our mod's `XIPOD: FACT chosen=…` line. | `ChosenAssassin` `ChosenSniper` `ChosenWarlock` — and their `M2` / `M3` / `M4` upgrades, e.g. `ChosenAssassinM3` |
 | `ruler` | **Which Alien Ruler** is on the field. | Our mod's `XIPOD: FACT ruler=…` line. | `ViperKing` `ArchonKing` `BerserkerQueen` |
 | `boss` | **Which mission boss** is on the field. | Our mod's `XIPOD: FACT boss=…` line. | `Sectopod_Markov` — Julian, at the end of Shen's Last Gift. Not `Julian`: that is the voice on the intercom, not the machine. |
@@ -204,26 +203,25 @@ MissionSource_LostAndAbandoned
 ```
 
 Overhaul mods ship their own, and those work too — nothing checks this list.
-A mission source we've never heard of just becomes a qualifier nothing
-matches, which is the same nothing as a biome you didn't write a station for.
+A mission source we've never heard of just becomes a condition nothing matches,
+which is the same nothing as a biome you didn't write a station for.
 
 ⚠️ **Three game modes report nothing at all**: Tactical Quick Launch,
 Challenge Mode and Skirmish have no mission site behind them, so the mod writes
-no line and the qualifier is simply absent. Whatever `mission` was last set
+no line and the condition is simply absent. Whatever `mission` was last set
 stays set until a mission that does report one comes along.
 
 </details>
 
-**Write the game's own spelling.** We never translate these into friendlier
-words, on purpose — a tidier name invented by us would be a second name for a
-thing XCOM already named, and a mod that adds a 23rd mission source would then
-need *us* to rebuild before you could score it. Whatever the game calls it is
-what you write.
+**Write the game's own spelling.** We never turn these into friendlier words. A
+tidier name invented by us would be a second name for something XCOM already
+named, and a mod adding a 23rd mission source would then need *us* to rebuild
+before you could use it. Whatever the game calls it is what you write.
 
-**Case doesn't matter.** `"biome": "tun"` matches `TUN` and
-`"mission": "missionsource_council"` matches the engine's spelling. A field that
-only matches when you guessed the capitalisation right is the worst kind of
-intermittent.
+**Capital letters don't matter.** `"biome": "tun"` matches `TUN`, and
+`"mission": "missionsource_council"` matches the game's spelling. A field that
+only works when you guessed the capitals right is the worst kind of bug —
+it works sometimes.
 
 ### 🔍 How to find out what yours are called
 
@@ -239,89 +237,89 @@ Play a mission, read those three lines, copy the words. That is the whole
 method, and it beats any list this page could print — including a modded
 Chosen or a plot pack's own biome code, which no list here could know about.
 
-### The rule: declare more, win more
+### The rule: the more you write, the more you win
 
 One sentence, and everything else follows from it:
 
-> **Every qualifier a station declares must match. Among the stations that
-> survive that, the one declaring the most wins.**
+> **Every extra condition a station writes must match. Among the stations that
+> survive that, the one with the most conditions wins.**
 
-Which gives you three behaviours worth naming:
+Three behaviours follow:
 
-- **A station that declares nothing matches everything**, and sits at the
+- **A station with no extra conditions matches everything**, and sits at the
   bottom. That is your general-purpose combat station, and it is what you
   already have.
-- **A station that declares something and doesn't match is invisible** — not a
+- **A station that has a condition and doesn't match is invisible** — not a
   fallback, *gone*. Your sewer station will never play downtown. "My sewer
   station playing on a rooftop" is worse than not having written it.
 - **The most specific one wins.** So you can ship a general station and an
   Assassin-specific one side by side and they don't fight.
 
-If two stations tie on specificity, **yours beats a pack's** — your own clock is
-read first, and first in wins a tie.
+If two stations have the same number of conditions, **yours beats a pack's** —
+your own file is read first, and first in wins a tie.
 
 ### ⏱️ They don't all last the same length of time, and you'll notice
 
 | | When it becomes true | When it stops |
 |---|---|---|
-| `biome` / `map` | The map load, before the mission has even drawn | Overwritten by the next map load |
+| `biome` / `map` | The map load, before the mission has even drawn | Replaced by the next map load |
 | `mission` | The moment the tactical HUD comes up | The next mission that reports one |
 | `chosen` / `ruler` / `boss` | **Mid-mission, when they show up** | The next map load — i.e. "for the rest of this mission" |
 
 The map and the mission type are decided before the first shot and cannot
-change. **An enemy arrives**, minutes in, and once it has arrived it stays
-latched even if the thing retreats. That is deliberate — the Assassin having
-shown up is a fact about this mission from then on.
+change. **An enemy arrives**, minutes in, and once it has arrived it stays set
+even if the thing retreats. That is deliberate — the Assassin having shown up is
+a fact about this mission from then on.
 
 > ### ⚠️ And the catch, stated up front
 >
-> **A Chosen appearing during a firefight will not change the music until the
-> screen changes.** The station is re-picked when the app next *observes a
-> state* — and a mission that goes on being `state_mission_combat` throughout is
-> not a state change. Move to explore and back, or finish the mission, and you
-> will hear it.
+> **A Chosen appearing during a firefight will not change the music until you
+> move somewhere else in the game.** The station is picked again only when the
+> app notices you are somewhere new, and a mission that stays in combat all the
+> way through never gives it that. Move to explore and back, or finish the
+> mission, and you will hear it.
 >
-> Re-picking on the spot would mean the track changing mid-fight on a fact you
-> cannot see arriving, which is a bigger decision than anyone wanted to make
-> quietly. So it is written down instead of hidden.
+> Picking again on the spot would mean the track changing mid-fight because of
+> something you cannot see arriving, which is a bigger decision than anyone
+> wanted to make quietly. So it is written down instead of hidden.
 
 ### 🧪 …and enemy detection is genuinely experimental
 
 Be honest with yourself about this before you spend a weekend on Chosen themes.
 
-`biome` is solid — it comes off a line the **engine** writes for every map it
-loads, and it needs nothing from us. `mission` is nearly as good; it is one line
-from our mod, written once, when the mission starts.
+`biome` is solid — it comes off a line the **game itself** writes for every map
+it loads, and it needs nothing from us. `mission` is nearly as good; it is one
+line from our mod, written once, when the mission starts.
 
 **`chosen` and `ruler` are the shaky ones, and here is exactly why.** We cannot
-plug into XCOM. There is no hook and no callback — everything we know, we know
-because a line appeared in a log file. So the mod **polls the mission's unit
-list twice a second** and matches each unit against a **hardcoded list** of
-Chosen and Ruler names. When it spots one, it writes one line and hopes.
+plug into XCOM — everything we know, we know because a line appeared in a log
+file. So the mod **checks the mission's unit list twice a second** and compares
+each unit against a **fixed list** of Chosen and Ruler names built into it. When
+it spots one, it writes one line and hopes.
 
 Which means:
 
 - **A modded Chosen or a fourth Ruler is invisible.** The list is fifteen fixed
   names baked into the mod.
-- **It fires on presence, not activation** — when a Chosen is *on the map*, not
-  when they switch on and come for you.
+- **It fires when a Chosen is *on the map*** — not when they switch on and come
+  for you.
 - **A detection can simply be missed.** `Launch.log` is shared by every mod you
-  have installed and is buffered unless you've set `-forcelogflush`. A line
-  that doesn't reach us doesn't reach us, and nothing anywhere will tell you it
-  happened.
+  have installed, and Windows holds lines back instead of writing them out
+  straight away unless you've set `-forcelogflush`. A line that doesn't reach us
+  doesn't reach us, and nothing anywhere will tell you it happened.
 
 None of that is fixable by trying harder at the log — it is the price of not
 injecting code into a game we would rather not crash. [There's a longer version
 of this argument on the How it works page](How-it-works#-enemy-type-detection-is-buggy-and-very-experimental).
 
-**So: write the general station first, and treat the qualified ones as a
+**So: write the general station first, and treat the specific ones as a
 delightful extra.** A pack that only makes sense when the Assassin theme fires
 is a pack that mostly doesn't make sense.
 
 ### 📋 A worked example, start to finish
 
-Five stations for one screen. Drop this in `xipod_settings.json` in the root
-of your music folder:
+Five stations for one part of the game. Drop this in `xipod_settings.json` in
+the top level of your music folder:
 
 ```json
 {
@@ -378,21 +376,21 @@ And here is what actually plays, which is the bit worth reading twice:
 
 | The mission you're on | What you hear | Why |
 |---|---|---|
-| A Guerilla Op downtown (`CTY`) | **Combat FM** | Nothing else matches. The four qualified stations are invisible here. |
-| A Guerilla Op in the sewers (`TUN`) | **Sewer FM** | Declares 1, matches. Beats Combat FM's 0. |
+| A Guerilla Op downtown (`CTY`) | **Combat FM** | Nothing else matches. The four specific stations are invisible here. |
+| A Guerilla Op in the sewers (`TUN`) | **Sewer FM** | It has 1 condition and it matches. That beats Combat FM's 0. |
 | A Retaliation downtown | **Retaliation FM** | Same, on the other axis. |
-| A Retaliation **in the sewers** | **Sewer FM** *or* **Retaliation FM** | Both declare 1 and both match — a genuine tie, settled by which you wrote first in the file. Add `"mission"` to Sewer FM if you care which. |
-| The Assassin turns up downtown | **The Assassin** | Declares 1, matches — from the next screen change. |
-| The Assassin turns up **in the sewers** | **Assassin, In The Sewers** | Declares 2, matches both. Most specific wins outright. |
-| The Warlock turns up anywhere | **Combat FM** | You wrote nothing for the Warlock, so nothing qualified matches and the general station takes it. Exactly as if none of this existed. |
+| A Retaliation **in the sewers** | **Sewer FM** *or* **Retaliation FM** | Both have 1 condition and both match — a genuine tie, settled by which you wrote first in the file. Add `"mission"` to Sewer FM if you care which. |
+| The Assassin turns up downtown | **The Assassin** | 1 condition, matches — from the next time you move somewhere else in the game. |
+| The Assassin turns up **in the sewers** | **Assassin, In The Sewers** | 2 conditions, both match. Most specific wins outright. |
+| The Warlock turns up anywhere | **Combat FM** | You wrote nothing for the Warlock, so nothing specific matches and the general station takes it. Exactly as if none of this existed. |
 
 That last row is the property the whole design is built around: **writing one
-qualified station never takes anything away.** Everything you haven't scored
+specific station never takes anything away.** Everything you haven't scored
 carries on exactly as it did.
 
 ---
 
-## Pools: the folder tree is the genre tree
+## `pool`: the folder tree is your genre tree
 
 A `pool` is a folder, **and everything underneath it**. That one rule is what
 makes running orders easy to write:
@@ -419,7 +417,7 @@ music/
 ## Or name your files instead: `role`
 
 You don't have to build a folder per kind of thing. Put a tag on the end of a
-filename and a slot can ask for it by name:
+filename and a line in your running order can ask for it by name:
 
 ```
 anarchy_ident_jingle.mp3        <- a jingle
@@ -451,13 +449,13 @@ The twelve roles, and the other spellings each one answers to:
 | `time` | `timecheck` |
 | `weather` | `forecast` |
 
-> ⚠️ **The right-hand column is for filenames only.** A slot's `role` wants the
-> canonical name — the left column. `{ "role": "sting" }` and
-> `{ "role": "chatter" }` both find nothing and say nothing, because the tracks
-> carry `jingle` and `dj`. Name a file `_sting`; ask a slot for `jingle`.
+> ⚠️ **The right-hand column is for filenames only.** When you write `role` in
+> your running order, use the main name — the left column. `{ "role": "sting" }`
+> and `{ "role": "chatter" }` both find nothing and say nothing, because the
+> tracks carry `jingle` and `dj`. Name a file `_sting`; ask for `jingle`.
 
 > ⚠️ **`loop` used to be a spelling of `bed` and is not one any more.** It
-> collided with the app's own `_LOOP` folders: a file called
+> clashed with the app's own `_LOOP` folders: a file called
 > `STATE_GEOSCAPE_LOOP_01.mp3` was read as background noise and vanished out of
 > track listings. `bed` and `under` both still work, and neither is a folder
 > name.
@@ -465,42 +463,43 @@ The twelve roles, and the other spellings each one answers to:
 Add a number and files play in that order: `morning_show_dj_1.mp3`,
 `_dj_2`, `_dj_10`. `_dj_1`, `_dj_01` and `_dj1` all mean the same thing.
 
-**Only the last two `_`/`-` separated parts of a name are looked at.** That one
-restriction is why `The_DJ_Song.mp3` stays music and doesn't become station
-chatter.
+**The app only reads the last two parts of a filename**, where parts are split
+by `_` or `-`. That one restriction is why `The_DJ_Song.mp3` stays music and
+doesn't become station chatter.
 
 **A role narrows, it doesn't replace.** `{ "role": "ad" }` on its own draws ads
 from the whole station. `{ "role": "ad", "pool": "music/punk" }` draws ads from
 that folder only. Naming both is not naming two sources.
 
-> **You can skip the JSON entirely.** Tag some files, write no clock at all, and
-> the app builds a sensible rotation out of whatever roles it finds — music,
-> host, music, sweeper, ad, jingle, round again. A folder with no tagged files
-> shuffles exactly as it always did, so none of this is in your way if you don't
-> want it.
+> **You can skip the settings file entirely.** Tag some files, write no running
+> order at all, and the app builds a sensible rotation out of whatever roles it
+> finds — music, host, music, sweeper, ad, jingle, round again. A folder with no
+> tagged files shuffles exactly as it always did, so none of this is in your way
+> if you don't want it.
 
 ---
 
-## Slot reference
+## Every setting a line can take
 
-Every line inside `"clock"` is a **slot**. These are the fields it takes:
+Every line inside `"clock"` is one item in the running order. These are the
+settings it takes:
 
 | Field | Default | What it does |
 |---|---|---|
-| `pool` | — | A folder to draw from, including everything under it. |
+| `pool` | — | A folder to pick from, including everything under it. |
 | `track` | — | One exact file, when only one thing will do. |
-| `role` | — | Draw only files carrying this filename tag. Narrows a `pool`, or stands alone. |
-| `one_of` | — | A list of slots. Plays exactly **one** of them. [See below.](#one_of-one-line-per-break-never-two) |
-| `weight` | `1` | How often this branch wins inside a `one_of`. Means nothing outside one. |
+| `role` | — | Pick only files carrying this filename tag. Narrows a `pool`, or stands alone. |
+| `one_of` | — | A list of choices. Plays exactly **one** of them. [See below.](#one_of-one-line-per-break-never-two) |
+| `weight` | `1` | How often this choice wins inside a `one_of`. Means nothing outside one. |
 | `pick` | `random` | `random`, `sequential`, or `once`. See [Picking](#picking-rotation-in-order-or-once). |
-| `count` | `1` | How many to play from this slot before moving on. |
-| `chance` | `1.0` | Play this slot only some of the time. `0.5` is a coin flip. |
-| `optional` | `true` | Leave it `true` and an empty slot is silent. Set it `false` and the comms log tells you, once. |
-| `name` | folder name | What to call this slot in the comms log. Cosmetic. |
+| `count` | `1` | How many to play here before moving on. |
+| `chance` | `1.0` | Play this line only some of the time. `0.5` is a coin flip. |
+| `optional` | `true` | Leave it `true` and an empty line is silent. Set it `false` and the comms log tells you, once. |
+| `name` | folder name | What to call this line in the comms log. Cosmetic. |
 | `yours` | `false` | `true` — **the listener's own records go here.** [See below.](#shipping-a-dj-with-no-music) |
 
-A slot names **one** of `pool`, `track`, `one_of` or `yours`. `role`
-is a filter and doesn't count as a second one.
+Each line names **one** source: `pool`, `track`, `one_of` or `yours`. `role` is
+a filter, so it doesn't count as a second one.
 
 **Anything else is ignored, and says so once.** `{ "role": "dj", "loudness": 3 }`
 gets this in the comms log and then plays normally:
@@ -509,35 +508,35 @@ gets this in the comms log and then plays normally:
 slot 1: ignoring unknown key loudness.
 ```
 
-That's deliberate — a clock written for a later version still runs on an older
-app, minus the parts that app hasn't got.
+That's deliberate — a running order written for a later version still runs on an
+older app, minus the parts that app hasn't got.
 
 ### `chance` is what stops it feeling like a loop
 
-A clock with no `chance` anywhere plays the same *shape* every cycle. Sprinkle a
-few in and the station stops being predictable:
+A running order with no `chance` anywhere plays the same *shape* every cycle.
+Sprinkle a few in and the station stops being predictable:
 
 ```json
 { "pool": "chatter/adverts", "chance": 0.4 },
 { "pool": "jingles", "chance": 0.7 }
 ```
 
-Same clock, different every time round.
+Same running order, different every time round.
 
 ### One cycle is capped at 500 tracks
 
-`{ "count": 100000 }` is clamped, and a cycle that somehow gets past 500 items
+`{ "count": 100000 }` is capped, and a cycle that somehow gets past 500 items
 stops there and says so. Nobody's running order needs more in one pass.
 
 ---
 
 ## `one_of`: one line per break, never two
 
-`chance` asks a question about **one** slot: does this happen? That's the wrong
+`chance` asks a question about **one** line: does this happen? That's the wrong
 shape for a DJ, who says a station ident **or** reminisces **or** reads a story
 — one line per break, never two, never none.
 
-Three separate slots at `chance: 0.3` come out like this:
+Three separate lines at `chance: 0.3` come out like this:
 
 | Lines that break | How often |
 |---|---|
@@ -549,7 +548,7 @@ A third of the breaks that speak at all speak twice. No amount of tuning the
 three numbers fixes it — lower them and the silence grows, raise them and the
 double-talk does.
 
-`one_of` is that choice. A list of ordinary slots, exactly one of which plays:
+`one_of` is that choice. A list of ordinary lines, exactly one of which plays:
 
 ```json
 { "one_of": [
@@ -562,27 +561,27 @@ double-talk does.
 
 **`weight` is a share, so make the column add up to 100 and they read as
 percentages.** They don't have to — `3`/`1` works exactly like `75`/`25` — but a
-column summing to 100 is one you can retune by reading it. Every `one_of` in the
-shipped pack template and in the four Resistance Radio stations is written that
-way.
+column adding up to 100 is one you can retune by reading it. Every `one_of` in
+the shipped pack template and in the four Resistance Radio stations is written
+that way.
 
-**An empty branch is dropped *before* the dice, and the rest re-normalise.**
-That's the whole degradation rule read one level down: a station whose `wisdom`
-folder is empty must not fall silent one break in twenty-five. Driven over
-20,000 cycles on a `20/8/4` probe with the `4` branch's folder emptied — the
-other two came back **71.6% and 28.4%**, against 20/28 and 8/28 shared out
-between them, and **not one cycle of 20,000 was silent**.
+**An empty choice is dropped *before* the dice, and the shares are worked out
+again from the ones left.** That's the same rule as the rest of the page, read
+one level down: a station whose `wisdom` folder is empty must not fall silent
+one break in twenty-five. Tested over 20,000 cycles on a `20/8/4` set-up with
+the `4` folder emptied — the other two came back **71.6% and 28.4%**, against
+20/28 and 8/28 shared out between them, and **not one cycle of 20,000 was
+silent**.
 
-A weight of `0` is a branch written down and switched off, which is how you try
+A weight of `0` is a choice written down and switched off, which is how you try
 a line out without losing the path to it. If *every* weight is 0 they fall back
 to equal shares rather than to silence.
 
-### The branch owns the playback; the slot around it owns only the dice
+### Which settings go where
 
-`count` and `pick` belong on the **branch that wins**. `chance` and
-`optional` belong on the **`one_of` around them**. Put one in the wrong place
-and it does nothing, so the parser refuses it out loud rather than quietly
-ignoring it:
+`count` and `pick` belong on the **choice that wins**. `chance` and `optional`
+belong on the **`one_of` around them**. Put one in the wrong place and it does
+nothing, so the app refuses it out loud rather than quietly ignoring it:
 
 ```
 slot 1: pick, count on a 'one_of' does nothing — put it on the branch it is meant for.
@@ -591,12 +590,12 @@ slot 1: chance on a 'one_of' branch does nothing — `chance` and `optional` bel
 ```
 
 Measured, because the difference is invisible otherwise: `count: 5` on the
-chooser gave **200 tracks over 200 cycles** — one each. The same `5` written on
-the branch gave **1000** — five each.
+`one_of` itself gave **200 tracks over 200 cycles** — one each. The same `5`
+written on the choice gave **1000** — five each.
 
-A `one_of` may not also name a `pool`, `track` or `role`; the
-branches are its source, and it says so if you try. Branches may themselves be
-`one_of` lists, if you want a tree.
+A `one_of` may not also name a `pool`, `track` or `role`; the choices are its
+source, and it says so if you try. A choice may itself be a `one_of` list, if
+you want a tree.
 
 ---
 
@@ -604,28 +603,28 @@ branches are its source, and it says so if you try. Branches may themselves be
 
 | `pick` | Behaviour | Use it for |
 |---|---|---|
-| `random` *(default)* | A **rotation**, not a dice roll — nothing repeats until everything else in the pool has played. | Music, jingles, adverts |
+| `random` *(default)* | A **rotation**, not a dice roll — nothing repeats until everything else in the folder has played. | Music, jingles, adverts |
 | `sequential` | Plays in filename order, and remembers where it got to **for as long as the app is running**. | A serialised story, podcast episodes, a numbered set |
-| `once` | Each file at most once per run. When they're used up, the slot quietly stops happening. | One-off announcements, a plot that unfolds across an evening |
+| `once` | Each file at most once per run. When they're used up, the line quietly stops happening. | One-off announcements, a plot that unfolds across an evening |
 
 Number your files `01_`, `02_`, `03_` and your hosts can tell an actual story
 across a session, picking up where they left off through a Save & Rescan and
-through every screen change.
+every time you move somewhere else in the game.
 
-> ⚠️ **Positions are in memory only.** Close the app and every `sequential` slot
-> starts at the top again, and every `once` slot is refilled. Writing them to
+> ⚠️ **Positions are in memory only.** Close the app and every `sequential` line
+> starts at the top again, and every `once` line is refilled. Writing them to
 > disk is unbuilt rather than broken — it just needs somewhere to go.
 
-Two slots naming the same folder with the same `pick` share a position, which is
-what you meant by writing the folder twice. Two slots naming it with *different*
+Two lines naming the same folder with the same `pick` share a position, which is
+what you meant by writing the folder twice. Two lines naming it with *different*
 picks keep their own.
 
 ---
 
 ## Events: making the station talk back
 
-An **event** is a clock that fires when something happens in the battle rather
-than when the rotation reaches it.
+An **event** is a running order that fires when something happens in the battle
+rather than when the rotation reaches it.
 
 ```json
 {
@@ -645,8 +644,8 @@ than when the rotation reaches it.
 }
 ```
 
-**These are the twelve names that fire.** Anything else in an `events` block is
-read, kept, and never called on:
+**These are the twelve names that fire.** Anything else in an `events` section
+is read, kept, and never called on:
 
 | Event | Carries | Fires when |
 |---|---|---|
@@ -658,32 +657,32 @@ read, kept, and never called on:
 | `last_soldier_standing` | — | The squad is down to one |
 | `squad_wipe` | — | The squad is down to none |
 | `enemies_sighted` | `count` | Enemies become visible where there were none |
-| `enemy_killed` | `count` | Aliens died since the last poll |
+| `enemy_killed` | `count` | Aliens died since the last check |
 | `area_clear` | — | No enemies visible where there were some |
 | `chosen_appeared` | `unit` `hp` `max` | A Chosen is on the field |
 | `ruler_appeared` | `unit` `hp` `max` | An Alien Ruler has noticed you |
 
 > 🚫 **`mission_won`, `mission_failed` and `pre_mission` do nothing.** They were
-> on this page for a long time and no line in the app fires them. If you have
-> written them, they are inert — move the audio to a station with the right
-> `state` instead, or to one of the twelve above.
+> on this page for a long time and nothing in the app fires them. If you have
+> written them, they sit there doing nothing — move the audio to a station with
+> the right `state` instead, or to one of the twelve above.
 
 **The music comes down under every event automatically**, by 12 dB for a
 six-second window. How far to duck is the app's decision, not a per-event one,
-and there is no slot field for it — a `duck` written on an event slot is an
-unknown key and says so.
+and there is no setting for it — a `duck` written on an event line is an unknown
+setting and says so.
 
-**Two events don't talk over each other.** Each name has a cooldown and a
-priority, so a squad wipe cuts across an enemy kill and an enemy kill never cuts
-across a squad wipe. The two appearance cues fire at most once every ten minutes;
-the five soldier cues are on 20–30 seconds.
+**Two events don't talk over each other.** Each name has a cooldown and an
+importance, so a squad wipe cuts across an enemy kill and an enemy kill never
+cuts across a squad wipe. The two appearance cues fire at most once every ten
+minutes; the five soldier cues are on 20–30 seconds.
 
-**One event, several slots.** An events block is a clock like any other, so a
-sting and then the host saying something is two slots, and both play — in that
+**One event, several lines.** An event is a running order like any other, so a
+sting and then the host saying something is two lines, and both play — in that
 order, one after the other.
 
 If two packs both ship the same event, the first one found keeps it — yours
-before any pack's. They are not concatenated: two DJs talking over one dead
+before any pack's. They are not joined together: two DJs talking over one dead
 soldier is worse than either alone.
 
 > 💡 **`pick: "once"` plus a grim chatter folder** is the single most effective
@@ -695,17 +694,17 @@ soldier is worse than either alone.
 
 ## The rule that stops it breaking
 
-> **A slot that resolves to nothing is skipped, and the clock moves on.**
+> **A line that finds nothing is skipped, and the running order moves on.**
 
-Empty folder. Folder you haven't made yet. Typo in a path. A pack that
-references six pools and you only filled two. **None of them stop the station.**
-The slot is quietly passed over and the next one plays.
+Empty folder. Folder you haven't made yet. Typo in a path. A pack that names six
+folders and you only filled two. **None of them stop the station.** The line is
+quietly passed over and the next one plays.
 
 This is deliberate, and it's why you can write your whole running order on day
 one and fill the folders over the following month. Your station works the entire
 time — it just gets richer as you go.
 
-The flip side: **a slot doing nothing is not an error message**, and by default
+The flip side: **a line doing nothing is not an error message**, and by default
 it is not a log line either. If you never hear your adverts, it's almost
 certainly an empty or misspelled folder rather than a broken app.
 
@@ -715,7 +714,7 @@ certainly an empty or misspelled folder rather than a broken app.
 { "pool": "chatter/adverts", "optional": false }
 ```
 
-and the comms log says so, once per slot per station rather than once every
+and the comms log says so, once per line per station rather than once every
 rotation:
 
 ```
@@ -723,55 +722,50 @@ station 'My Station': slot 1 (chatter/adverts) resolved to nothing, and it is no
 ```
 
 Leave `optional` alone on anything you expect to be empty half the time. Put
-`false` on the two or three slots you'd want to hear about.
+`false` on the two or three lines you'd want to hear about.
 
 ---
 
 ## A station's own sound
 
-Beside its `clock`, a station can declare the two noises the app makes over the
-top of music: the **tuning sting** you hear when a track starts mid-song, and a
-**bed** looped quietly underneath — vinyl crackle, room tone, the hum of a
-transmitter that should have been decommissioned years ago.
+A station can also set the noise the app makes over the top of the music: the
+**tuning sting** you hear when a track starts part-way in rather than at 0:00.
 
 ```json
 "Pirate FM": {
   "state": "state_avenger",
   "sfx": {
-    "radio_switch": { "folder": "Content/sfx/shortwave", "max_ms": 1500 },
-    "vinyl_bed":    { "folder": "Content/sfx/shellac", "gain_db": -16 }
+    "radio_switch": { "folder": "Content/sfx/shortwave", "max_ms": 1500 }
   },
   "clock": [ { "role": "jingle" }, { "role": "music", "count": 3 } ]
 }
 ```
 
-Three things worth knowing:
+Two things worth knowing:
 
-- **Per block, not per file.** Declare only a sting and whatever bed was playing
-  keeps playing.
 - **The listener's own switches beat all of it.** A station cannot switch on a
   noise somebody turned off in the app.
-- **A bed starts when the station goes on air** and at no other moment.
-  Switching between two stations that share a bed doesn't restart it.
+- **This replaces rather than layers.** A sting is a one-shot, and two stings
+  playing over each other is not a thing.
 
-Same fields as the pack-wide `sfx` block, read by the same code, so there's no
+Same fields as the pack-wide `sfx` section, read by the same code, so there's no
 second spelling to learn.
 
 ---
 
-## How your DJ ends up on a screen
+## How your DJ ends up in the game
 
-**Your DJ ends up on a screen by being on a station**, and there are three ways
-that happens. All of them work:
+**Your DJ is heard by being on a station**, and there are three ways that
+happens. All of them work:
 
 * **The listener puts you on a station** on the **[Stations](Stations)** tab —
-  a name, a folder, a screen, and you in the **DJ** box. That station's screen
-  is your screen.
-* **They press Default station on it.** Several stations can name one screen,
-  and this is how the listener says which of them the game starts on. Yours
-  plays; the others wait.
-* **They press nothing at all.** A screen with no default falls back to the
-  first station on it, so a listener who made one station and moved on still
+  a name, a folder, a part of the game, and you in the **DJ** box. Wherever that
+  station plays is where you play.
+* **They press Default station on it.** Several stations can claim one part of
+  the game, and this is how the listener says which of them the game starts on.
+  Yours plays; the others wait.
+* **They press nothing at all.** With no default, the first station on that part
+  of the game is used — so a listener who made one station and moved on still
   hears you.
 
 There is a fourth road that isn't about stations at all: **the listener tunes
@@ -790,7 +784,7 @@ records.
 You are not shipping four gigabytes of somebody else's music, so the problem
 that has shaped every music pack until now doesn't apply to yours.
 
-Two fields on the station, and one on the slots:
+Two settings on the station, and one on the lines:
 
 ```json
 {
@@ -814,38 +808,37 @@ Two fields on the station, and one on the slots:
 |---|---|---|
 | `host` | station | The name the listener sees. **Without it your station never appears on the Stations tab.** Called `dj` before 2026-08-27 — packs that still say that keep working. |
 | `host_note` | station | One line of character, under the name. A list of bare names is a list of strangers. |
-| `yours` | slot | The listener's own records play here. |
+| `yours` | a line in the running order | The listener's own records play here. |
 
 `host` is what makes you a presenter at all. Alongside it you need **either** a
-`yours` slot **or** `"type": "host"` on the pack — one of the two, saying that
+`yours` line **or** `"type": "host"` on the pack — one of the two, saying that
 this station wants somebody else's records. A `host` with neither is just an
 ordinary station that happens to name its DJ, and it won't be offered.
 
 **Until somebody gives your DJ a station with music on it, they do nothing —
-and that is deliberate.** They aren't on the overlay's dial, they don't hold a
-screen, and a `type: "host"` pack produces no running order at all. The only
-place they appear is the **[Stations](Stations)** tab, on a card with a
-**Preview** button and one button that makes them a station.
+and that is deliberate.** They aren't on the overlay's dial, they don't claim
+any part of the game, and a `type: "host"` pack produces no running order at
+all. The only place they appear is the **[Stations](Stations)** tab, on a card
+with a **Preview** button and one button that makes them a station.
 
 > **This is the opposite of what this page used to say**, and the old sentence
 > was measured doing real harm. A DJ with nothing assigned used to be offered on
 > the dial and would play their links back to back over silence — a personality
 > talking to itself. Tuning to one announced your presenter by name and then
-> played the screen's own shuffle underneath, so your DJ appeared to be
-> introducing music you had never heard of. Neither happens now.
+> played that part of the game's own shuffle underneath, so your DJ appeared to
+> be introducing music you had never heard of. Neither happens now.
 
-**Two `yours` slots share one position.** They're one record box drawn from
-twice, the same way two slots naming one folder are.
+**Two `yours` lines share one position.** They're one record box drawn from
+twice, the same way two lines naming one folder are.
 
 ### What the listener sees
 
 The **[Stations](Stations)** tab lists the listener's own stations, and your DJ
-is something they put **on** one. A station is a name, a source, a screen and
-optionally a presenter — so what your pack supplies is the presenter, and the
-records come from whatever they pointed that station at.
-
-That source is **one box that takes a folder on their machine**, and your DJ
-hosts whatever is in it without ever being told what it is.
+is something they put **on** one. A station is a name, a source, a part of the
+game, and optionally a presenter. Your pack supplies the presenter; the records
+come from whatever they pointed that station at. That source is **one box that
+takes a folder on their machine**, and your DJ hosts whatever is in it without
+ever being told what it is.
 
 Their card also carries **Preview** — a jingle of yours and a clip of your DJ
 talking, drawn at random — so people audition you before they commit. A pack
@@ -867,7 +860,7 @@ and it's theirs to choose.
 
 A station can live inside a pack, so other people can have yours.
 
-Put the same `stations` block in your pack's `xipod_settings.json`, beside
+Put the same `stations` section in your pack's `xipod_settings.json`, beside
 `name` and `folders`:
 
 ```
@@ -881,11 +874,12 @@ MyStationPack/
 
 Everything else works the same, with three differences:
 
-- **Paths are relative to your pack**, always. `"pool": "Content/jingles"` means
+- **Folder paths start at your pack**, always. `"pool": "Content/jingles"` means
   *your* jingles, never the subscriber's.
-- **No absolute paths, and no `../`.** Your pack may only reference its own
-  folder. This isn't personal — it applies to every pack, including the official
-  one. You get told which slot did it and the rest of the station plays:
+- **No full paths off a drive letter, and no `../`.** Your pack may only point
+  at its own folder. This isn't personal — it applies to every pack, including
+  the official one. You get told which line did it and the rest of the station
+  plays:
   ```
   station '@Some Pack/P': '../../Windows/Media' escapes the pack folder — skipping it.
   ```
@@ -908,7 +902,7 @@ sharing a station easy:
 | **your music folder** | **you, from a zip somebody sent you** |
 
 Zip your pack up, send it to someone, tell them to drop the folder into their
-music folder beside their own state folders, and it plays. No Steam, no
+music folder beside their own `STATE_*` folders, and it plays. No Steam, no
 ModBuddy, no upload.
 
 **Two rules for a pack that lives there**, and both announce themselves in the
@@ -927,46 +921,48 @@ comms log if you get them wrong:
   come back on.
 
 See [Make a music pack](Making-a-music-pack) for the rest — building, testing
-and publishing is identical whether or not there's a clock in it.
+and publishing is identical whether or not there's a running order in it.
 
 ---
 
 ## Troubleshooting
 
 **Nothing happens at all.**
-Check the file is called exactly `xipod_settings.json` and sits in the root
-of your music folder, and that your stations are inside a `stations` block. Then check it has a `state` — a station with no `state` is
-tuned to nothing and never gets a screen. Then check the app's comms log; an
-unreadable file says so plainly there.
+Check the file is called exactly `xipod_settings.json` and sits in the top level
+of your music folder, and that your stations are inside a `stations` section.
+Then check it has a `state` — a station with no `state` is tuned to nothing and
+never plays anywhere. Then check the app's comms log; an unreadable file says so
+plainly there.
 
 **The app says my file isn't valid JSON.**
-Nine times out of ten it's a backslash in a path (`D:\Music`) or a trailing
-comma after the last item in a list. Paste it into any JSON validator; it'll
-point at the line.
+Nine times out of ten it's a backslash in a path (`D:\Music`) or a spare comma
+after the last item in a list. Paste it into any JSON validator; it'll point at
+the line.
 
-**One slot never plays.**
+**One line in my running order never plays.**
 The folder is empty, doesn't exist, or is spelled differently to what you wrote.
 Put `"optional": false` on it and the comms log will tell you which. Remember
-paths are relative to your music folder, so `"jingles"` and
+folder paths start at your music folder, so `"jingles"` and
 `"STATE_RESISTANCE_RADIO/jingles"` are different places.
 
-**A `role` slot never plays.**
-Two causes, and both are silent. Either you used an alias — `{ "role": "sting" }`
-finds nothing, because the file carries `jingle`; write the canonical name. Or
-the tag isn't in the **last two** underscore-separated parts of the filename, so
-it was never read: `sting_thing.mp3` is music, `thing_sting.mp3` is a jingle.
+**A `role` line never plays.**
+Two causes, and both are silent. Either you used one of the other spellings —
+`{ "role": "sting" }` finds nothing, because the file carries `jingle`; write
+the main name. Or the tag isn't in the **last two** underscore-separated parts
+of the filename, so it was never read: `sting_thing.mp3` is music,
+`thing_sting.mp3` is a jingle.
 
 **My chatter always starts from the beginning.**
 That's `pick: "random"`, the default. You want `"pick": "sequential"` — and note
 it starts from the top again after a restart.
 
-**My `once` slot stopped playing.**
+**My `once` line stopped playing.**
 Working as intended — it's used everything in the folder. Add more files, or
 switch to `sequential` if you want it to wrap round. Restarting the app refills
 it.
 
-**My `one_of` branch never comes up.**
-Check its `weight` isn't `0`, and check the folder isn't empty — an empty branch
+**My `one_of` choice never comes up.**
+Check its `weight` isn't `0`, and check the folder isn't empty — an empty choice
 is dropped from the roll entirely.
 
 **My event never fires.**
@@ -994,7 +990,7 @@ STATE_RESISTANCE_RADIO/
             Adagio.mp3
 ```
 
-The clock that drives it:
+The running order that drives it:
 
 ```json
 {
@@ -1034,7 +1030,7 @@ The clock that drives it:
 }
 ```
 
-One tree, addressed at whatever depth you feel like asking for.
+One tree, asked for at whatever depth you feel like.
 
 ---
 

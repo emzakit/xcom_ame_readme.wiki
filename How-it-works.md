@@ -8,7 +8,7 @@ For the curious, and for anyone who wants to run this thing from source instead 
 
 There are two pieces, and they gossip with each other through a log file, like two spies passing notes under a table because neither one trusts a phone line.
 
-**1. The in-game mod** — a tiny Workshop item that makes **zero noise** of its own. All it does is watch your screen and scribble the current state into XCOM's `Launch.log`:
+**1. The in-game mod** — a tiny Workshop item that makes **zero noise** of its own. All it does is watch where you are in the game and scribble the current state into XCOM's `Launch.log`:
 
 ```
 ScriptLog: XIPOD: STATE_AVENGER
@@ -16,7 +16,7 @@ ScriptLog: XIPOD: STATE_AVENGER
 
 It also spots a cinematic coming and shouts about it *before* the thing actually starts — `XIPOD: CINE_ON` on the way in, `XIPOD: CINE_OFF` on the way out. That timing is the whole trick, and there's a section on it below.
 
-**2. The desktop app** — reads that log, and the moment the state changes, it crossfades into a shuffled pick of your tracks for that screen. Effects, crossfades, all of it. It also writes the *silence* instructions into MMS's own settings, so the game hushes its own music on whatever screens you've covered and leaves the rest alone.
+**2. The desktop app** — reads that log, and the moment the state changes, it crossfades into a shuffled pick of your tracks for that part of the game. Effects, crossfades, all of it. It also writes the *silence* instructions into the settings of the **Music Modding System** — the other mod you have to have installed, MMS for short — so the game hushes its own music wherever you've put music of your own, and leaves the rest alone.
 
 > 🛡️ **The nice side effect of keeping this as two separate processes:** one dodgy audio file can't take the game down with it. Worst case, the app shrugs, skips the track, and carries on regardless. Nobody's losing a campaign to a corrupted mp3.
 
@@ -31,20 +31,20 @@ It also reads MMS's own log output as a backup, so one missed signal doesn't mea
 Worth saying plainly, because the answer is not "everywhere, equally".
 
 **The strategy layer is where this design is at its best.** The main menu, the
-Avenger, the Geoscape, squad select, and the two post-mission screens. Three
-things line up there: a screen change is *unambiguous* — you are on the Avenger
-or you are not — you **linger** on those screens for minutes at a time, and a
-few hundred milliseconds of latency between the screen appearing and the
+Avenger, the Geoscape, squad select, and the two post-mission summaries. Three
+things line up there: moving from one of those to another is *unambiguous* —
+you are on the Avenger or you are not — you **linger** in those places for
+minutes at a time, and a few hundred milliseconds between you arriving and the
 crossfade starting costs you absolutely nothing. This is the part the app was
 built for and the part that behaves.
 
 **Combat and the tactical layer work, but you may get results you didn't
-want.** Nothing about a firefight is a clean screen change. The explore/combat
-split is a *judgement about what is happening*, not a fact about which menu is
-open, and it can arrive late, arrive twice, or arrive for a concealment break
-that turned out to be nothing. You will hear it: a combat track starting a beat
-after the shooting did, or explore music coming back while you are still very
-much being shot at.
+want.** Nothing about a firefight is you cleanly walking out of one part of the
+game and into another. The explore/combat split is a *judgement about what is
+happening*, not a fact about which menu is open, and it can arrive late, arrive
+twice, or arrive for a concealment break that turned out to be nothing. You
+will hear it: a combat track starting a beat after the shooting did, or explore
+music coming back while you are still very much being shot at.
 
 There is a specific reason for that, and it's the useful one to know:
 
@@ -56,16 +56,16 @@ There is a specific reason for that, and it's the useful one to know:
 > break by civilians. The Geoscape is the same story: our mod emits no line for
 > it at all, and MMS's is the only signal there is.
 
-**So for combat, we honestly recommend [MMS music packs](https://steamcommunity.com/sharedfiles/filedetails/?id=757398474).**
-MMS is a required dependency anyway, it is already the thing deciding when
+**So for combat, we honestly recommend [Music Modding System music packs](https://steamcommunity.com/sharedfiles/filedetails/?id=757398474).**
+That mod has to be installed anyway, it is already the thing deciding when
 combat starts, and letting it play the music too removes a whole round trip
-through a log file. Leave `STATE_MISSION_COMBAT/` empty — or switch the screen
-off in the state toggles — and MMS takes that screen straight back. [Silence,
-where it happens, is a decision.](Features#-adding-your-music)
+through a log file. Leave `STATE_MISSION_COMBAT/` empty — or switch that part
+of the game off in the state toggles — and MMS takes it straight back.
+[Silence, where it happens, is a decision.](Features#-adding-your-music)
 
-Use us for the ship and the strategy layer, where we're good. Use MMS for the
-shooting, where it's good. That is not a climbdown; it's the two mods doing the
-half each is actually shaped for.
+Use us for the ship and the strategy layer, where we're good. Use the Music
+Modding System for the shooting, where it's good. That is not a climbdown; it's
+the two mods doing the half each is actually shaped for.
 
 <a id="enemy-type-detection"></a>
 
@@ -101,11 +101,11 @@ Every one of those steps is a place a detection can simply be **missed**:
 - **The line has to survive the log.** `Launch.log` is a shared file that every
   mod you have installed writes into, buffered unless you have
   `-forcelogflush` set. A line that doesn't reach us on time doesn't reach us.
-- **And it only takes effect at the next screen change.** This one is
-  guaranteed, not occasional: the app switches station when it next *observes a
-  state*. A Chosen that walks in during a firefight, while the game stays in
-  `state_mission_combat` throughout, **will not change the music until something
-  else changes the screen.**
+- **And it only takes effect the next time you move somewhere else in the
+  game.** This one is guaranteed, not occasional: the app switches station when
+  it next *observes a state*. A Chosen that walks in during a firefight, while
+  the game stays in `state_mission_combat` throughout, **will not change the
+  music until the game moves you somewhere else.**
 
 None of that is going to be fixed by trying harder at the log. Treat it as a
 lovely thing when it fires and a non-event when it doesn't, and don't build a
@@ -246,11 +246,11 @@ Three files, and they don't hold the same kinds of thing. This trips people up, 
 
 | File | Where | What's in it |
 |---|---|---|
-| `xipod_config.json` | Next to the exe | Your **paths**, and how the app behaves — crossfade length, transition style, hotkeys, interface size, shuffle, the vinyl bed, and your VST and impulse response. Git-ignored; `xipod_config.example.json` shows the shape of it. |
-| `XComXiPod.ini` | Your game config folder | Your **per-screen** toggles, volumes and effects — none of these are in the JSON — plus the track manifest the game reads. |
+| `xipod_config.json` | Next to the exe | Your **paths**, and how the app behaves — crossfade length, transition style, hotkeys, interface size, shuffle, and your VST and impulse response. Git-ignored; `xipod_config.example.json` shows the shape of it. |
+| `XComXiPod.ini` | Your game config folder | Your on/off switches, volumes and effects **for each part of the game** — none of these are in the JSON — plus the track manifest the game reads. |
 | `xipod_presets.json` | Next to the exe | Every preset you have saved, by the name you gave it. Empty on a fresh install; the owner's own presets are no longer shipped. |
 
-`XComXiPod.ini` is the odd one out, and it's worth knowing why it's still an `.ini` at all: it is a **contract with the mod's UnrealScript**. The app is the only thing that writes it and reads it back at startup, which is how your per-screen choices survive a restart. The half XCOM reads is the `TrackList` manifest — `XiPodStates`, `XiPodTracks` and `XiPodStations` all walk it, which is how the console can list your tracks by screen or by pack.
+`XComXiPod.ini` is the odd one out, and it's worth knowing why it's still an `.ini` at all: it is a **contract with the mod's UnrealScript**. The app is the only thing that writes it and reads it back at startup, which is how your choices for each part of the game survive a restart. The half XCOM reads is the `TrackList` manifest — `XiPodStates`, `XiPodTracks` and `XiPodStations` all walk it, which is how the console can list your tracks by where they play or by pack.
 
 Two things worth knowing:
 
@@ -273,10 +273,10 @@ A handful of keys are deliberately config-file-only. They're not secret, they're
 | Path | What it is |
 |------|-----------|
 | `src/` | The app — audio engine, log watcher, GUI, overlay, addons, updater, setup, MMS config writer |
-| `helpers/` | Data the app reads, and the reason so little is hardcoded: the screen taxonomy, **every user-facing string in the app**, the cue vocabulary, filename tag roles, every line the station says on air, and six captured `Launch.log`s the Test Bench can replay — those last ones aren't bundled into the exe, so replays are a from-source thing |
-| `audio/` | The tuning sting and the vinyl crackle, plus the descriptor that declares them. They used to ship inside the Steam mod; they live with the app now, because the mod is UnrealScript that never plays a sound and Steam overwrites the Workshop folder on every update |
+| `helpers/` | Data the app reads, and the reason so little is hardcoded: the list of places in the game, **every user-facing string in the app**, the cue vocabulary, filename tag roles, every line the station says on air, and six captured `Launch.log`s the Test Bench can replay — those last ones aren't bundled into the exe, so replays are a from-source thing |
+| `audio/` | The tuning sting, plus the descriptor that declares it. It used to ship inside the Steam mod; it lives with the app now, because the mod is UnrealScript that never plays a sound and Steam overwrites the Workshop folder on every update |
 | `impulses/` | Your own impulse responses for the convolution reverb. Git-ignored on purpose — an empty folder is the ordinary case |
-| `modbuddy/` | The in-game Workshop mod (UnrealScript) — screen listeners, the cinematic watcher, the tactical watcher, and the developer-console commands |
+| `modbuddy/` | The in-game Workshop mod (UnrealScript) — the watchers that spot where you are in the game, the cinematic watcher, the tactical watcher, and the developer-console commands |
 | `modbuddy/Template/` | ModBuddy project template for building your own music packs — a working station, a real ReadMe, and a commented reference descriptor |
 | `addon_projects/` | The music packs built in this repo, and the test pack the suite uses |
 | `tests/` | Unit + integration tests (`python -m unittest discover -s tests`) |

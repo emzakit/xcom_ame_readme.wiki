@@ -14,7 +14,7 @@
 - [Make a music pack](Making-a-music-pack)
 - [Stations](Stations)
 
-**🔧 Under the bonnet**
+**🔧 For the curious**
 - [How it works](How-it-works)
 - [Building the exe](Building-the-exe)
 

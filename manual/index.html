@@ -27,7 +27,7 @@
 <li><a href="Making-a-music-pack.html">Make a music pack</a></li>
 <li><a href="Stations.html">Stations</a></li>
 </ul>
-<p><strong>🔧 Under the bonnet</strong></p>
+<p><strong>🔧 For the curious</strong></p>
 <ul>
 <li><a href="How-it-works.html">How it works</a></li>
 <li><a href="Building-the-exe.html">Building the exe</a></li>
@@ -42,18 +42,18 @@
 <p><strong>Frequency found.</strong> Well done. It&#x27;s coming out of a van somewhere in the Wilderness, run by two people with no business operating broadcast equipment and even less business staying alive this long.</p>
 <p>This wiki covers everything past <em>&quot;download it and run the exe.&quot;</em> Brand new here? Start with the <strong><a href="Features.html">Features</a></strong> page — it&#x27;s the whole tour.</p>
 <p align="center">
-  <img src="assets/img_main_menu.png" alt="The app's window: the transport and screen toggles down the left, the eight-tab settings panel filling the rest" width="720">
+  <img src="assets/img_main_menu.png" alt="The app's window: the playback controls and one on/off switch per part of the game down the left, the eight-tab settings panel filling the rest" width="720">
 </p>
 <hr>
 <h2 id="-the-two-minute-version">⏱️ The two-minute version</h2>
 <p><strong>1.</strong> Subscribe to the <strong><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3796844123">Anarchy Music Engine mod</a></strong> <em>and</em> <strong><a href="https://steamcommunity.com/workshop/filedetails/?id=757398474">Music Modding System</a></strong>.</p>
 <blockquote>
-<p>Both, not one. MMS mutes the game&#x27;s own soundtrack; we fill the silence with yours. Neither does the other&#x27;s job.</p>
+<p>Both, not one. Music Modding System mutes the game&#x27;s own soundtrack; we fill the silence with yours. Neither does the other&#x27;s job.</p>
 </blockquote>
-<p><strong>2.</strong> Add <strong><code>-forcelogflush</code></strong> to XCOM 2&#x27;s launch options.</p>
+<p><strong>2.</strong> Add <strong><code>-forcelogflush</code></strong> to XCOM 2&#x27;s launch options — the box where you type extra options for the game before it starts.</p>
 <blockquote>
 <p><em>Steam → right-click XCOM 2 → Properties → Launch Options.</em> On the <strong><a href="https://github.com/X2CommunityCore/xcom2-launcher">Alternative Mod Launcher</a></strong>? <em>Options → Settings → Active arguments</em>, tacked onto the <strong>end</strong> of what&#x27;s already sitting there. Skip it and your music talks straight over every cinematic — <a href="Troubleshooting.html#-music-plays-over-cinematics">here&#x27;s the why</a>.</p>
-<p><strong>You don&#x27;t have to do it blind any more.</strong> The app reads your launcher and says on the main window whether the flag is there. If it isn&#x27;t, and you&#x27;re on the AML, there&#x27;s a <strong>Fix it</strong> button beside the line — it backs up your <code>settings.json</code> first and changes nothing else.</p>
+<p><strong>You don&#x27;t have to do it blind any more.</strong> The app checks your launcher and says on the main window whether the option is there. If it isn&#x27;t, and you&#x27;re on the AML, there&#x27;s a <strong>Fix it</strong> button beside the line — it backs up your <code>settings.json</code> first and changes nothing else.</p>
 </blockquote>
 <p><strong>3.</strong> <a href="https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA">Download the app</a>, unzip it anywhere, <strong>run the exe.</strong></p>
 <blockquote>
@@ -66,34 +66,34 @@
 <p><strong>1 · Subscribe to both mods and let Steam fetch them.</strong> Tick both in whatever launcher you use — subscribing on its own isn&#x27;t enough, they have to be <em>enabled</em> as well.</p>
 <p><strong>2 · Unzip the app anywhere you like</strong> and run <code>AnarchyME.exe</code>. Its own folder is fine; it doesn&#x27;t want to live next to XCOM and it doesn&#x27;t install anything.</p>
 <blockquote>
-<p>Antivirus stopped you? <a href="Troubleshooting.html#-flagged-as-a-virus">That&#x27;s a false positive and here&#x27;s the honest reason why</a>.</p>
+<p>Antivirus stopped you? <a href="Troubleshooting.html#-flagged-as-a-virus">That&#x27;s a false alarm and here&#x27;s the honest reason why</a>.</p>
 </blockquote>
-<p><strong>3 · The panel opens on the Options tab.</strong> Set <strong>Game Launcher / AML</strong> — <code>XCom2.exe</code>, or your mod launcher — then press <strong>Find my paths</strong>. That one answer gets it the Workshop folder, the log folder, the game config folder and the addon testing folder, and it drops a music folder beside the app to start you off. It never overwrites a box you filled in yourself. A box it couldn&#x27;t work out goes <strong>red</strong>; a good one goes <strong>green</strong>. The title bar carries a red line until none are red.</p>
+<p><strong>3 · The panel opens on the Options tab.</strong> Set <strong>Game Launcher / AML</strong> — <code>XCom2.exe</code>, or your mod launcher — then press <strong>Find my paths</strong>. That one answer gets it the Workshop folder, the log folder, the game settings folder and the addon testing folder, and it drops a music folder beside the app to start you off. It never overwrites a box you filled in yourself. A box it couldn&#x27;t work out goes <strong>red</strong>; a good one goes <strong>green</strong>. The title bar carries a red line until none are red.</p>
 <p><strong>4 · Point Music Library Folder wherever you want your tracks to live</strong> if the one it picked isn&#x27;t where you want it. Then press <strong>Create JSON File</strong> underneath that box: it builds the <code>STATE_</code> folders for you and writes a starter settings file into the folder. Pressing it twice is harmless — it never overwrites.</p>
-<p><strong>5 · Put music in them.</strong> Start with <code>STATE_AVENGER/</code> and <code>STATE_SHELL_MENU/</code>; they&#x27;re the two you&#x27;ll hear first and the two this app is best at. Any of <code>.mp3</code> <code>.ogg</code> <code>.wav</code> <code>.flac</code> <code>.m4a</code> <code>.opus</code> <code>.wma</code>, straight in at the top level — <strong>not in a subfolder</strong>, because nothing looks in one.</p>
+<p><strong>5 · Put music in them.</strong> Start with <code>STATE_AVENGER/</code> and <code>STATE_SHELL_MENU/</code> — the ship and the main menu. They&#x27;re the two you&#x27;ll hear first and the two this app is best at. Any of <code>.mp3</code> <code>.ogg</code> <code>.wav</code> <code>.flac</code> <code>.m4a</code> <code>.opus</code> <code>.wma</code>, sitting directly in the folder — <strong>not inside another folder</strong>, because nothing looks in one.</p>
 <p><strong>6 · Check it worked, before you launch anything.</strong> Open the <strong>Local Files</strong> tab. Every folder the app found is listed with a count, and every track named underneath. Your files are there, or the app never saw them — and that&#x27;s the whole question answered in one look, with no game running.</p>
 <p><strong>7 · Start the app first, then XCOM.</strong> In that order, always: the game reads the app&#x27;s track list once at launch and cannot be made to read it again.</p>
 <p><strong>8 · You should hear your music on the main menu.</strong> If you don&#x27;t, <a href="Troubleshooting.html">Troubleshooting</a> opens with the two faults that account for nearly all of it.</p>
 <hr>
 <h2 id="-where-its-good-and-where-it-isnt">🎯 Where it&#x27;s good, and where it isn&#x27;t</h2>
 <p>Read this before you fill every folder, because it&#x27;ll save you an evening.</p>
-<p><strong>The Avenger and the strategy layer are where this thing sings.</strong> The main menu, the ship, the Geoscape, squad select, the post-mission screens. You linger there, the screen change is unambiguous, and it just works.</p>
-<p><strong>Combat and the tactical layer work too — but you may get results you didn&#x27;t ask for.</strong> A firefight isn&#x27;t a screen change, it&#x27;s a judgement about what&#x27;s happening, and we&#x27;re reading that judgement out of a log file after the fact. It can land late, or twice, or for a concealment break that came to nothing.</p>
+<p><strong>The Avenger and the strategy layer are where this thing sings.</strong> The main menu, the ship, the Geoscape, squad select, the post-mission summaries. You linger there, the app can tell exactly when you arrive, and it just works.</p>
+<p><strong>Combat and the tactical layer work too — but you may get results you didn&#x27;t ask for.</strong> A firefight isn&#x27;t you walking into somewhere new. It&#x27;s a judgement about what&#x27;s happening, and we&#x27;re working that out from a log file after the fact. It can land late, or twice, or for a concealment break that came to nothing.</p>
 <blockquote>
-<p>🎼 <strong>For combat, we honestly recommend using <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=757398474">MMS music packs</a> instead.</strong> You already need MMS installed, it&#x27;s already the thing deciding when combat starts, and it doesn&#x27;t have to go via a log file to say so. Leave <code>STATE_MISSION_COMBAT/</code> empty and it takes that screen straight back.</p>
-<p>Us for the ship, MMS for the shooting. <a href="How-it-works.html#-where-this-works-well-and-where-it-doesnt">The longer version, with the reasons</a>.</p>
+<p>🎼 <strong>For combat, we honestly recommend using <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=757398474">Music Modding System music packs</a> instead.</strong> You already need Music Modding System installed, it&#x27;s already the thing deciding when combat starts, and it doesn&#x27;t have to go via a log file to say so. Leave <code>STATE_MISSION_COMBAT/</code> empty and it takes combat straight back.</p>
+<p>Us for the ship, Music Modding System for the shooting. <a href="How-it-works.html#-where-this-works-well-and-where-it-doesnt">The longer version, with the reasons</a>.</p>
 </blockquote>
-<p>And the <strong>Chosen / Alien Ruler</strong> detection — pointing music at a specific enemy — is <strong>very experimental and genuinely buggy.</strong> It can be missed. <a href="How-it-works.html#-enemy-type-detection-is-buggy-and-very-experimental">Why, and what to expect</a>.</p>
+<p>And <strong>spotting which enemy you&#x27;re facing</strong> — pointing music at a Chosen or an Alien Ruler — is <strong>very experimental and genuinely buggy.</strong> It can be missed. <a href="How-it-works.html#-enemy-type-detection-is-buggy-and-very-experimental">Why, and what to expect</a>.</p>
 <hr>
 <h2 id="-it-reaches-into-the-game">📢 It reaches into the game</h2>
 <p>You don&#x27;t have to alt-tab out to change the record.</p>
-<p><strong>The overlay</strong> — <code>Ctrl+Alt+R</code>, or the little <strong><code>‹</code></strong> tab on the right-hand edge of your screen, or <strong>Show Overlay</strong> on the tray icon. Stations down one side, and four pages: <strong>Tracks</strong> <em>(the chosen station&#x27;s track list)</em>, <strong>Effects</strong> <em>(volume, sound and effects for each of the game&#x27;s screens)</em>, <strong>Addons</strong> <em>(your music packs — tick them on or off the dial)</em> and <strong>Options</strong> <em>(the hotkey, the edge tab and the tuning sting)</em>. It&#x27;s a second window from our own exe, not code injected into XCOM — a separate process can&#x27;t crash the game. Worst case, our window dies and the music stops.</p>
+<p><strong>The overlay</strong> — <code>Ctrl+Alt+R</code>, or the little <strong><code>‹</code></strong> tab on the right-hand edge of your screen, or <strong>Show Overlay</strong> on the tray icon. Stations down one side, and four pages: <strong>Tracks</strong> <em>(the chosen station&#x27;s track list)</em>, <strong>Effects</strong> <em>(volume, sound and effects for each part of the game)</em>, <strong>Addons</strong> <em>(your music packs — tick them on or off the dial)</em> and <strong>Options</strong> <em>(the keyboard shortcut, the edge tab and the tuning sting)</em>. It&#x27;s a second window from our own exe, not code pushed into XCOM — a separate program can&#x27;t crash the game. Worst case, our window dies and the music stops.</p>
 <blockquote>
-<p><strong>⚠️ Borderless-windowed only.</strong> The app&#x27;s own words: <em>&quot;The overlay only shows over XCOM in borderless-windowed mode. In exclusive fullscreen the game covers it.&quot;</em> Nothing windowed draws over exclusive fullscreen — that&#x27;s the operating system, not us being lazy. Borderless costs you nothing in XCOM 2.</p>
+<p><strong>⚠️ Borderless-windowed only.</strong> That&#x27;s one of the choices under display mode in XCOM&#x27;s video options. The app&#x27;s own words: <em>&quot;The overlay only shows over XCOM in borderless-windowed mode. In exclusive fullscreen the game covers it.&quot;</em> Nothing in a window can draw over exclusive fullscreen — that&#x27;s how Windows works, not us being lazy. Borderless costs you nothing in XCOM 2.</p>
 </blockquote>
-<p><strong>The console</strong> — <code>XiPodPlay</code>, <code>XiPodPause</code>, <code>XiPodNext</code>, <code>XiPodPrev</code> and fourteen others, typed straight into XCOM&#x27;s console. These travel by log file, so they don&#x27;t care what your display settings say — which makes them the answer for anyone in <strong>exclusive fullscreen</strong>, where the overlay can&#x27;t draw at all. Full reference: <strong><a href="Console-commands.html">Console commands</a></strong>. You&#x27;ll need <code>-allowconsole</code> in your launch options first, and the mod build you&#x27;ve actually got installed decides which of them exist.</p>
+<p><strong>The console</strong> — <code>XiPodPlay</code>, <code>XiPodPause</code>, <code>XiPodNext</code>, <code>XiPodPrev</code> and fourteen others, typed straight into XCOM&#x27;s console — the box you can type commands into while the game is running. These travel by log file, so they don&#x27;t care what your display settings say — which makes them the answer for anyone in <strong>exclusive fullscreen</strong>, where the overlay can&#x27;t draw at all. Full reference: <strong><a href="Console-commands.html">Console commands</a></strong>. You&#x27;ll need <code>-allowconsole</code> in your launch options first, and the version of the mod you&#x27;ve actually got installed decides which of them exist.</p>
 <blockquote>
-<p><strong>Start the app first, then XCOM.</strong> The commands that <em>print</em> things — the track list, the screens, the station dial — read a manifest the app writes. Straight from the mod&#x27;s own mouth: <em>&quot;The game reads that list once, when it launches, and cannot be made to re-read it.&quot;</em> Add a pack mid-session and you won&#x27;t see it listed until next time you load in.</p>
+<p><strong>Start the app first, then XCOM.</strong> The commands that <em>print</em> things — the track list, the places in the game, the station dial — read a file the app writes. Straight from the mod&#x27;s own mouth: <em>&quot;The game reads that list once, when it launches, and cannot be made to re-read it.&quot;</em> Add a pack mid-session and you won&#x27;t see it listed until next time you load in.</p>
 </blockquote>
 <hr>
 <h2 id="-actually-using-it">🎧 Actually using it</h2>
@@ -107,7 +107,7 @@
 <tbody>
 <tr>
 <td style="text-align:left"><strong><a href="Features.html">Features</a></strong></td>
-<td style="text-align:left">The full tour — Radio Mode, the overlay, effects, addons, per-screen settings</td>
+<td style="text-align:left">The full tour — Radio Mode, the overlay, effects, addons, settings for each part of the game</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><a href="Troubleshooting.html">Troubleshooting</a></strong></td>
@@ -115,7 +115,7 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong><a href="Console-commands.html">Console commands</a></strong></td>
-<td style="text-align:left">All eighteen, every argument, every legal value — the fallback for exclusive fullscreen</td>
+<td style="text-align:left">All eighteen, every option, every value they take — the fallback for exclusive fullscreen</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><a href="The-format-clock.html">Programme a station</a></strong></td>
@@ -127,7 +127,7 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong><a href="Stations.html">Stations</a></strong></td>
-<td style="text-align:left">Build your own dial — a name, your music, a screen, and a DJ if you want one</td>
+<td style="text-align:left">Build your own dial — a name, your music, a place in the game, and a DJ if you want one</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><a href="FAQ.html">FAQ</a></strong></td>
@@ -135,7 +135,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="-under-the-bonnet">🔧 Under the bonnet</h2>
+<h2 id="-for-the-curious">🔧 For the curious</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -146,7 +146,7 @@
 <tbody>
 <tr>
 <td style="text-align:left"><strong><a href="How-it-works.html">How it works</a></strong></td>
-<td style="text-align:left">The two halves, running from source, repo layout</td>
+<td style="text-align:left">The two halves, running from source, how the code is laid out</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><a href="Building-the-exe.html">Building the exe</a></strong></td>
@@ -156,7 +156,7 @@
 </table></div>
 <h2 id="-elsewhere">🔗 Elsewhere</h2>
 <ul>
-<li>📂 Which folder scores which screen — <code>music_readme.md</code>, in your music folder</li>
+<li>📂 Which folder plays where — <code>music_readme.md</code>, in your music folder</li>
 <li>⬇️ <a href="https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA">Latest release</a></li>
 <li>🎮 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3796844123">Steam Workshop</a></li>
 <li>🐛 <a href="https://github.com/emzakit/xcom_ame_readme/issues">Report a bug</a></li>
@@ -189,7 +189,7 @@
 </table></div>
 <p>JAX and SILO have <strong>no idea anyone from XCOM is tuned in.</strong> As far as they know, it&#x27;s just the two of them and an audience of nobody. If the log reads like they&#x27;re bickering with each other, that&#x27;s the intended broadcast, not a bug.</p>
 <blockquote>
-<p>Fancy a different crew entirely? Every line lives in one editable file inside the app folder. Sack the lot and write your own. Go on, we won&#x27;t stop you.</p>
+<p>Fancy a different crew entirely? Every line lives in one file you can edit inside the app folder. Sack the lot and write your own. Go on, we won&#x27;t stop you.</p>
 </blockquote></main>
 </div>
 <footer><p>Anarchy Music Engine · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3796844123">Steam Workshop</a> · <a href="https://github.com/emzakit/xcom_ame_readme/issues">Report a bug</a> · MIT licensed · <em>Vigilo Confido</em></p></footer>

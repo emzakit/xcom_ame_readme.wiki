@@ -27,7 +27,7 @@
 <li><a href="Making-a-music-pack.html" class="current">Make a music pack</a></li>
 <li><a href="Stations.html">Stations</a></li>
 </ul>
-<p><strong>🔧 Under the bonnet</strong></p>
+<p><strong>🔧 For the curious</strong></p>
 <ul>
 <li><a href="How-it-works.html">How it works</a></li>
 <li><a href="Building-the-exe.html">Building the exe</a></li>
@@ -40,7 +40,7 @@
 </ul></nav>
 <main><h1 id="-start-your-own-station">📦 Start your own station</h1>
 <p>A music pack is a folder carrying audio files and one small settings file. Anyone who gets hold of it has your tracks turned up in their library alongside their own, with a simple on/off switch in the <strong>Addons</strong> tab.</p>
-<p><strong>No UnrealScript. No coding.</strong> It&#x27;s a content-only mod, and the template handles every fiddly part for you. Realistically: <em>name it, drop your music in, fill in a few lines, build.</em></p>
+<p><strong>No UnrealScript. No coding.</strong> A pack is made of music files, not code, and the template handles every fiddly part for you. Realistically: <em>name it, drop your music in, fill in a few lines, build.</em></p>
 <p>Think of it as handing someone else a copy of your tape.</p>
 <blockquote>
 <p><strong>The Workshop is no longer the only route.</strong> The app looks for packs in three places: the Steam Workshop folder, your <strong>Addon Testing / Offline Mod Folder</strong>, and the listener&#x27;s own music folder. That last one means a pack you zip up and send a friend has somewhere legitimate to go without either of you touching Steam — see <a href="#handing-a-pack-to-a-friend">Handing a pack to a friend</a>.</p>
@@ -64,7 +64,7 @@
 <li><a href="#the-optional-bits">The optional bits</a></li>
 <li><a href="#handing-a-pack-to-a-friend">Handing a pack to a friend</a></li>
 <li><a href="#troubleshooting">Troubleshooting</a></li>
-<li><a href="#reference-the-state-folders">Reference: the state folders</a></li>
+<li><a href="#reference-the-folder-names">Reference: the folder names</a></li>
 </ul>
 <hr>
 <h2 id="-before-you-start-what-youre-allowed-to-upload">⚖️ Before you start: what you&#x27;re allowed to upload</h2>
@@ -145,7 +145,7 @@
 </p>
 <p>ModBuddy picks it up the next time it starts.</p>
 <blockquote>
-<p><strong>The <code>xipod_settings.json</code> the template creates is the plain one</strong>, with none of the optional blocks this page describes. That is deliberate — a starter file you add to rather than one you cut down. Everything below explains what each key does and what happens if you leave it out.</p>
+<p><strong>The <code>xipod_settings.json</code> the template creates is the plain one</strong>, with none of the optional extras this page describes. That is deliberate — a starter file you add to rather than one you cut down. Everything below explains what each line does and what happens if you leave it out.</p>
 </blockquote>
 <hr>
 <h2 id="3-create-your-mod">3. Create your mod</h2>
@@ -177,12 +177,12 @@
 <hr>
 <h2 id="5-fill-in-xipod_settingsjson">5. Fill in xipod_settings.json</h2>
 <p>This is the file that turns your mod into a music pack. <strong>Don&#x27;t rename it</strong> — that exact filename is how Anarchy Music Engine recognises one, and it&#x27;s identical for every pack anyone&#x27;s ever made.</p>
-<p>Fill in the top four lines: <code>name</code>, <code>author</code>, <code>description</code> and <code>genres</code> are what people see in the Addons tab, and <code>genres</code> drives the genre filter there.</p>
-<p>Then <strong><code>folders</code></strong>, which is the only part that actually matters. Each key is a screen name; each value is a folder <strong>path relative to this file</strong>. Point them wherever your audio ended up, and delete every screen you aren&#x27;t scoring — a screen you leave out is a screen your pack doesn&#x27;t claim.</p>
+<p>Fill in the top four lines. <code>name</code>, <code>author</code>, <code>description</code> and <code>genres</code> are what people see in the Addons tab, and <code>genres</code> is what the genre filter there sorts by.</p>
+<p>Then <strong><code>folders</code></strong>, which is the only part that really matters. Each line has two halves. On the left is the name of a part of the game. On the right is the folder your music for it lives in, written <strong>starting from where this settings file sits</strong>. Point them at wherever your audio ended up, and delete the lines for parts of the game you aren&#x27;t writing music for — a line you leave out is a part of the game your pack doesn&#x27;t touch.</p>
 <p align="center">
-  <img src="assets/addon_instructions/img_addon_05.png" alt="Editing xipod_settings.json down to the screens you're using" width="720">
+  <img src="assets/addon_instructions/img_addon_05.png" alt="Editing xipod_settings.json down to the parts of the game you're using" width="720">
 </p>
-<p align="center"><em>One way of laying it out — a folder per screen. Pointing several screens at one folder works just as well.</em></p>
+<p align="center"><em>One way of laying it out — one folder per part of the game. Pointing several lines at the same folder works just as well.</em></p>
 <p>A complete, working file, in case you need to start fresh:</p>
 <pre><code class="language-json">{
     &quot;name&quot;: &quot;Name of your addon&quot;,
@@ -195,15 +195,15 @@
         &quot;STATE_RESISTANCE_RADIO&quot;: &quot;Content/&quot;
     }
 }</code></pre>
-<p>Several screens can share a single folder, exactly as above — that&#x27;s the whole of it for most packs. The full list of screen names is in <a href="#reference-the-state-folders">the reference</a> at the bottom of this page. A name that isn&#x27;t on that list is skipped with a note in the app&#x27;s comms log.</p>
+<p>Several parts of the game can share one folder, exactly as above — that&#x27;s the whole of it for most packs. The full list of names you can use on the left is in <a href="#reference-the-folder-names">the reference</a> at the bottom of this page. Type a name that isn&#x27;t on that list and the app skips it and says so in the comms log.</p>
 <blockquote>
-<p><strong>⚠️ A screen folder is read ONE LEVEL DEEP.</strong> Point <code>STATE_AVENGER</code> at <code>Content/</code> and it plays everything sitting directly in <code>Content/</code>. It does <strong>not</strong> go into <code>Content/somesubfolder/</code>. If you want your audio organised in subfolders, either give each subfolder its own line in <code>folders</code>, or write a <a href="The-format-clock.html">format clock</a> — a station&#x27;s <code>pool</code> <em>does</em> search all the way down, which is the difference people trip over.</p>
+<p><strong>⚠️ The app reads the folder you name, and no folders inside it.</strong> Point <code>STATE_AVENGER</code> at <code>Content/</code> and it plays everything sitting directly in <code>Content/</code>. It does <strong>not</strong> go on into <code>Content/somesubfolder/</code>. If you want your music sorted into subfolders, either give each subfolder its own line in <code>folders</code>, or write a running order — see <a href="The-format-clock.html">The format clock</a>, which is the app&#x27;s name for one. A running order&#x27;s <code>pool</code> <em>does</em> go all the way down, and that difference is what trips people up.</p>
 </blockquote>
 <blockquote>
-<p><strong>Use forward slashes.</strong> A single backslash is a JSON escape character and makes the whole file unreadable.</p>
+<p><strong>Use forward slashes.</strong> A single backslash means something special inside this kind of file, and one in a path breaks the whole thing.</p>
 </blockquote>
 <blockquote>
-<p>Lost the file entirely? Open Notepad, paste the block above in, and save it in your mod&#x27;s root folder as <code>xipod_settings.json</code>. Watch that Notepad doesn&#x27;t quietly tack <code>.txt</code> onto the end without asking.</p>
+<p>Lost the file entirely? Open Notepad, paste the example above in, and save it in your mod&#x27;s main folder as <code>xipod_settings.json</code>. Watch that Notepad doesn&#x27;t quietly tack <code>.txt</code> onto the end without asking.</p>
 </blockquote>
 <hr>
 <h2 id="6-make-your-music-folder">6. Make your music folder</h2>
@@ -211,17 +211,17 @@
 <p align="center">
   <img src="assets/addon_instructions/img_addon_04a.png" alt="Adding a new folder under Content" width="720">
 </p>
-<p><strong>Easiest option:</strong> don&#x27;t make one at all. Drop your audio straight into <code>Content/</code> and leave every line in <code>folders</code> pointing at <code>&quot;Content/&quot;</code>. One pile of music, every screen you named playing from it, nothing to keep in step.</p>
-<p><strong>Or name a folder to match the screen</strong> — <code>STATE_RESISTANCE_RADIO</code> here, for example — and point that screen&#x27;s line at it.</p>
+<p><strong>Easiest option:</strong> don&#x27;t make one at all. Drop your audio straight into <code>Content/</code> and leave every line in <code>folders</code> pointing at <code>&quot;Content/&quot;</code>. One pile of music, every part of the game you named playing from it, nothing to keep in step.</p>
+<p><strong>Or name a folder to match the line</strong> — <code>STATE_RESISTANCE_RADIO</code> here, for example — and point that line at it.</p>
 <p align="center">
-  <img src="assets/addon_instructions/img_addon_04b.png" alt="Folder named to match the state" width="720">
+  <img src="assets/addon_instructions/img_addon_04b.png" alt="Folder named to match the STATE_ name" width="720">
 </p>
 <p><strong>Or name it whatever you like</strong> — <code>podcast</code>, <code>bangers</code>, anything at all — as long as you point <code>xipod_settings.json</code> at it in return:</p>
 <pre><code class="language-json">&quot;STATE_RESISTANCE_RADIO&quot;: &quot;Content/podcast/&quot;</code></pre>
 <p align="center">
   <img src="assets/addon_instructions/img_addon_04c.png" alt="Folder with a custom name, with the settings file pointing at it" width="720">
 </p>
-<p>Whichever you pick, remember the one-level rule from step 5: the folder you name is the folder that&#x27;s read, and nothing below it.</p>
+<p>Whichever you pick, remember the rule from step 5: the folder you name is the folder that&#x27;s read, and nothing below it.</p>
 <hr>
 <h2 id="7-add-your-audio">7. Add your audio</h2>
 <p>Drop your files into the folder, then — and <strong>this is the step people skip</strong> — right-click that folder → <strong>Add → Existing Item</strong>, and select your tracks.</p>
@@ -243,9 +243,9 @@
 <hr>
 <h2 id="9-test-it">9. Test it</h2>
 <p>If you left the paths at their defaults back in <a href="#1-set-up-the-sdk">step 1</a>, it&#x27;s already sitting exactly where Anarchy Music Engine is looking. Nothing to copy anywhere.</p>
-<p>Open the app and go to the <strong>Addons</strong> tab, down the right-hand side of the main window. Your pack should be listed and ticked, with its track count showing. Click the card header to unfold it and see the author, description and which screens it scores.</p>
+<p>Open the app and go to the <strong>Addons</strong> tab, down the right-hand side of the main window. Your pack should be listed and ticked, with its track count showing. Click the card header to unfold it and see the author, description and which parts of the game it plays in.</p>
 <p><strong>There&#x27;s no Save button any more.</strong> Ticking or unticking a pack writes the setting and rescans the library on its own, a beat after your last click — so the change is audible without restarting anything.</p>
-<p><strong>Not there?</strong> Hit <strong>Refresh</strong>. The list is built when the panel is, so a pack you&#x27;ve only just subscribed to or dropped in is invisible until something goes and looks again — that&#x27;s what Refresh is. It re-reads the descriptors <em>and</em> rescans the audio behind them.</p>
+<p><strong>Not there?</strong> Hit <strong>Refresh</strong>. The list is built when the panel is, so a pack you&#x27;ve only just subscribed to or dropped in is invisible until something goes and looks again — that&#x27;s what Refresh is. It re-reads every pack&#x27;s settings file <em>and</em> rescans the music behind it.</p>
 <p>Every card carries a badge saying which folder its pack came out of, so you can always tell your in-progress build from a subscribed one:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -290,22 +290,22 @@ Synthwave Avenger Pack (XIPOD)</code></pre>
 <p>Worth putting in the Workshop description itself:</p>
 <ul>
 <li>That it needs <strong>Anarchy Music Engine</strong> — the pack alone makes no sound whatsoever.</li>
-<li>Which screens it scores, so people know exactly what they&#x27;re subscribing to.</li>
+<li>Which parts of the game it covers, so people know what they&#x27;re subscribing to.</li>
 <li>Where the music came from and under what licence, especially if it&#x27;s your own work.</li>
 </ul>
 <p>Then tell me about it — I&#x27;d genuinely like to see what people build with this.</p>
 <hr>
 <h2 id="soundtrack-or-station">Soundtrack or station?</h2>
 <p>Your pack is one of two things, and by default it&#x27;s the first.</p>
-<p><strong>A soundtrack</strong> plays in the background and changes with whatever screen the player is on — the Avenger, the Geoscape, a firefight. The player never picks it and never sees it listed. This is what you get by doing nothing, and for most packs it&#x27;s the right answer: you wrote music for the game, and the game plays it at the right moments.</p>
-<p><strong>A station</strong> sits on the dial in the in-game overlay. The player can flick through the stations, tune to yours on purpose, and the app remembers the one they chose. You have to ask for this.</p>
+<p><strong>A soundtrack</strong> plays in the background and changes with where the player is in the game — on the Avenger, on the Geoscape, in a firefight. The player never picks it and never sees it in a list. This is what you get by doing nothing, and for most packs it&#x27;s the right answer: you wrote music for the game, and the game plays it at the right moments.</p>
+<p><strong>A station</strong> sits on the dial in the in-game overlay. The player can flick through the stations, tune to yours on purpose, and it stays on as they move around the game. You have to ask for this one.</p>
 <p>Ask for it in one of two ways.</p>
 <p><strong>The whole pack is one station</strong> — the common case. One line:</p>
 <pre><code class="language-json">{
   &quot;name&quot;: &quot;The Sundown Frequency 89.3&quot;,
   &quot;type&quot;: &quot;radio&quot;
 }</code></pre>
-<p><strong>Or some of it is</strong> — for a pack that ships background music <em>and</em> a station. Name the stations under <code>dial</code>, and everything you don&#x27;t name stays soundtrack:</p>
+<p><strong>Or only part of it is</strong> — for a pack that carries background music <em>and</em> a station. List the stations under <code>dial</code>. Anything you don&#x27;t list there stays background music:</p>
 <pre><code class="language-json">{
   &quot;name&quot;: &quot;Big Pack&quot;,
   &quot;folders&quot;: {
@@ -318,30 +318,30 @@ Synthwave Avenger Pack (XIPOD)</code></pre>
     }
   }
 }</code></pre>
-<p><code>folders</code> is your soundtrack half — screens to folders, exactly as before. <code>dial</code> is your station half. They&#x27;re independent; a pack can have either, both, or neither.</p>
-<p>Leave <code>&quot;name&quot;</code> off a <code>dial</code> entry and the station takes the pack&#x27;s own name. That&#x27;s fine for one station and confusing for four, so name them if you have more than one.</p>
+<p><code>folders</code> is your soundtrack half — parts of the game pointed at folders, exactly as before. <code>dial</code> is your station half. The two don&#x27;t affect each other, and a pack can have either, both, or neither.</p>
+<p>Leave <code>&quot;name&quot;</code> off a <code>dial</code> entry and the station borrows the pack&#x27;s own name. That&#x27;s fine for one station and confusing for four, so name them if you have more than one.</p>
 <blockquote>
-<p><strong>Why you have to ask.</strong> Every pack used to land on the dial automatically, which meant a pack of forty combat cues showed up as forty things to tune to. Nobody tunes to Combat Music on purpose. Declaring keeps the dial to the things somebody actually built as stations.</p>
+<p><strong>Why you have to ask.</strong> Every pack used to land on the dial automatically, which meant a pack of forty combat tracks showed up as forty things to tune to. Nobody tunes to Combat Music on purpose. Asking keeps the dial down to the things somebody actually built as stations.</p>
 </blockquote>
 <hr>
 <h2 id="the-optional-bits">The optional bits</h2>
 <p>Everything above is a complete pack. These are the extras, and every one of them is optional — leave them out and nothing changes.</p>
-<h3 id="more-keys-in-xipod_settingsjson">More keys in <code>xipod_settings.json</code></h3>
+<h3 id="more-you-can-put-in-xipod_settingsjson">More you can put in <code>xipod_settings.json</code></h3>
 <div class="tablewrap"><table>
 <thead>
 <tr>
-<th style="text-align:left">Key</th>
+<th style="text-align:left">Add this line</th>
 <th style="text-align:left">What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><code>&quot;id&quot;: &quot;my-radio&quot;</code></td>
-<td style="text-align:left">A name your pack calls itself, so its on/off setting survives the folder being renamed. <strong>Only read for a pack in the listener&#x27;s music folder</strong> — Workshop and testing packs get a stable id for free. 1–64 letters, digits, <code>-</code> or <code>_</code>; anything else is refused outright with a line in the comms log.</td>
+<td style="text-align:left">A name your pack gives itself, so the listener&#x27;s on/off switch still finds it after the folder gets renamed. <strong>Only used for a pack sitting in the listener&#x27;s music folder</strong> — Workshop and testing packs already have a name that doesn&#x27;t move. 1–64 letters, digits, <code>-</code> or <code>_</code>; anything else is turned down flat, with a line in the comms log saying so.</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>&quot;track_names&quot;: { … }</code></td>
-<td style="text-align:left">What your files are called <strong>on air</strong>, as opposed to on disk. Key is the bare filename, matched case-insensitively; the value is what shows on screen. Ship nothing here and your filenames show, which is what every published pack does today.</td>
+<td style="text-align:left">What your files are called <strong>on air</strong>, rather than what they&#x27;re called on disk. On the left, just the filename — capital letters don&#x27;t matter. On the right, the name you want people to see. Write nothing here and your filenames show, which is what every published pack does today.</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>&quot;fx&quot;: &quot;none&quot;</code></td>
@@ -349,7 +349,7 @@ Synthwave Avenger Pack (XIPOD)</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><code>&quot;fx&quot;: { … }</code></td>
-<td style="text-align:left">These exact values, for everything in this pack. Same vocabulary as the app&#x27;s own presets.</td>
+<td style="text-align:left">These exact settings, for everything in this pack. Same words the app&#x27;s own presets use.</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>&quot;fx&quot;: { &quot;folders&quot;: { … }, … }</code></td>
@@ -357,8 +357,8 @@ Synthwave Avenger Pack (XIPOD)</code></pre>
 </tr>
 </tbody>
 </table></div>
-<p><strong>About <code>fx</code>, because it&#x27;s the one worth understanding.</strong> Normally the <em>listener</em> owns the sound: they pick a preset per screen and everything plays through it. That&#x27;s right when your pack is ordinary music. It&#x27;s wrong when you&#x27;ve already dressed it — if you mastered your tracks to sound like a radio, their radio filter goes on top of yours, and two radios stacked is not a stronger one.</p>
-<p>Anything you don&#x27;t name goes to its <strong>default</strong>, not to the listener&#x27;s sliders, so your pack sounds the same for everyone. That&#x27;s the whole point of writing the block.</p>
+<p><strong>About <code>fx</code>, because it&#x27;s the one worth understanding.</strong> Normally the <em>listener</em> owns the sound: they pick a preset for each part of the game and everything plays through it. That&#x27;s right when your pack is ordinary music. It&#x27;s wrong when you&#x27;ve already dressed it up — if you mastered your tracks to sound like a radio, their radio filter goes on top of yours, and two radios stacked is not a stronger one.</p>
+<p>Anything you don&#x27;t mention falls back to the app&#x27;s own starting value, not to the listener&#x27;s sliders, so your pack sounds the same for everyone. That&#x27;s the whole point of writing <code>fx</code> at all.</p>
 <p><code>fx.folders</code> exists because a pack can be both. Resistance Radio Redux is what it was built for: its songs were mastered with the radio sound already on them, and its DJ was voiced dry.</p>
 <pre><code class="language-json">&quot;fx&quot;: {
     &quot;folders&quot;: {
@@ -366,30 +366,33 @@ Synthwave Avenger Pack (XIPOD)</code></pre>
         &quot;RRM_Rock/music_rock&quot;: &quot;none&quot;
     }
 }</code></pre>
-<p>The songs play untouched. <strong>A folder you leave out is not touched either</strong> — the DJ&#x27;s folders aren&#x27;t listed, so his lines go through whatever the listener has set for the screen they&#x27;re on, which is what makes him sound like he&#x27;s on the same radio as the music instead of standing in the room next to it. A path that climbs out of your pack is refused, and the rest of your block still applies.</p>
-<p><strong><code>fx.roles</code> says the same thing by what a file <em>is</em>, not where it sits.</strong> If your music is spread across a dozen folders — or mixed in beside the DJ — one line covers all of it:</p>
+<p>The songs play untouched. <strong>A folder you leave out is left alone too</strong> — the DJ&#x27;s folders aren&#x27;t listed, so his lines go through whatever the listener has set for wherever they are in the game. That&#x27;s what makes him sound like he&#x27;s on the same radio as the music instead of standing in the room next to it. A path that points outside your pack is ignored, and the rest of your <code>fx</code> settings still apply.</p>
+<p><strong><code>fx.roles</code> says the same thing by what a file <em>is</em>, rather than where it sits.</strong> If your music is spread across a dozen folders — or mixed in beside the DJ — one line covers all of it:</p>
 <pre><code class="language-json">&quot;fx&quot;: {
     &quot;roles&quot;: { &quot;music&quot;: &quot;none&quot; }
 }</code></pre>
-<p>Every music track plays untouched, tagged <code>_music</code> or untagged (untagged <em>is</em> music), whatever folder it&#x27;s in; the jingles and the DJ keep the listener&#x27;s chain. When rules overlap, the most specific wins: a <strong>folder</strong> rule beats a <strong>role</strong> rule beats the pack-wide setting.</p>
-<p><strong>Naming your stations.</strong> Each entry in your <code>stations</code> block takes a <code>&quot;name&quot;</code>, and that name is what the listener tunes to. An entry with no <code>name</code> falls back to the pack&#x27;s own name, which is why four stations in one pack all reading &quot;Test Pack&quot; is a sign you&#x27;ve forgotten one.</p>
+<p>Every music track plays untouched — files ending <code>_music</code>, and files with no tag at all, since an untagged file counts as music — whatever folder it&#x27;s in. The jingles and the DJ still go through the listener&#x27;s settings. When two of your rules cover the same file, the narrower one wins: a <strong>folder</strong> rule beats a <strong>role</strong> rule, and a <strong>role</strong> rule beats the setting you gave the whole pack.</p>
+<p><strong>Naming your stations.</strong> Each entry under <code>stations</code> takes a <code>&quot;name&quot;</code>, and that name is what the listener sees. Leave <code>name</code> off and the entry borrows the pack&#x27;s own name — which is why four stations in one pack all reading &quot;Test Pack&quot; means you&#x27;ve forgotten one.</p>
 <blockquote>
-<p><code>&quot;station_names&quot;</code> is <strong>not</strong> yours. It&#x27;s a key in the <em>listener&#x27;s</em> own <code>xipod_settings.json</code>, sitting beside their music, and it renames <em>their</em> <code>STATE_</code> folders on the dial. A pack that writes it changes nothing at all — we drove that and confirmed it. Use <code>name</code> on your station entries.</p>
+<p><strong>Naming one doesn&#x27;t put it on the dial.</strong> The <code>name</code> is only what it&#x27;s <em>called</em>. Whether a listener can tune to it at all is a separate question, answered by <code>type</code> or <code>dial</code> — see <a href="#soundtrack-or-station">Soundtrack or station?</a>. Name a station and skip that step and you&#x27;ve named something nobody can pick.</p>
+</blockquote>
+<blockquote>
+<p><code>&quot;station_names&quot;</code> is <strong>not</strong> for you. It&#x27;s a setting in the <em>listener&#x27;s</em> own <code>xipod_settings.json</code>, sitting beside their music, and it renames <em>their</em> <code>STATE_</code> folders on the dial. Put it in a pack and nothing happens at all — we tried it in the real app and confirmed that. Use <code>name</code> on your station entries instead.</p>
 </blockquote>
 <h3 id="naming-your-files">Naming your files</h3>
-<p>You don&#x27;t have to name files anything in particular. An untagged file is music, which is what most files are. But put a <strong>role</strong> in the last part of the name and the app knows what it&#x27;s holding:</p>
+<p>You don&#x27;t have to name files anything in particular. A file with no tag on it counts as music, which is what most files are. But end the name with a word saying what the file is — a <strong>role</strong> — and the app knows what it&#x27;s holding:</p>
 <pre><code>blues_jingle_01.mp3        -&gt;  jingle
 blues_stationid_id_04.mp3  -&gt;  id
 blues_daytoday_dj_12.mp3   -&gt;  dj</code></pre>
 <p>The roles are <code>music</code>, <code>jingle</code>, <code>dj</code>, <code>transition</code>, <code>ad</code>, <code>news</code>, <code>id</code>, <code>intro</code>, <code>outro</code>, <code>bed</code>, <code>time</code> and <code>weather</code>, and most have synonyms — <code>sweeper</code> is a <code>transition</code>, <code>host</code> is a <code>dj</code>, <code>advert</code> is an <code>ad</code>.</p>
-<p><strong>Only the last two parts of a name are read</strong>, which is deliberate: it&#x27;s what stops a song called <code>The_DJ_Song.mp3</code> becoming host chatter. Tag a folder and you get a sensible rotation for free, with no format clock at all.</p>
+<p><strong>Only the last two parts of a name are read</strong>, and that&#x27;s on purpose: it&#x27;s what stops a song called <code>The_DJ_Song.mp3</code> being treated as host chatter. Tag a folder this way and you get a sensible rotation for free, without writing a running order at all.</p>
 <h3 id="a-running-order-and-its-own-sound-effects">A running order, and its own sound effects</h3>
 <blockquote>
-<p>The block below is called <code>stations</code>, and it is <strong>not</strong> what puts your pack on the in-game dial. It is a running order. The dial is the <code>dial</code> block, described in <a href="#soundtrack-or-station">Soundtrack or station?</a> above. Two different jobs that both got called &quot;station&quot; for a long time.</p>
+<p>The setting below is called <code>stations</code>, and it is <strong>not</strong> what puts your pack on the in-game dial. It sets a running order. The dial is <code>dial</code>, described in <a href="#soundtrack-or-station">Soundtrack or station?</a> above. Two different jobs that both got called &quot;station&quot; for a long time.</p>
 </blockquote>
-<p>Add a <code>stations</code> block to your <code>xipod_settings.json</code> and your pack stops being a folder to shuffle and becomes a <strong>running order</strong> — jingle, the host says one line, four songs, round again. That has <a href="The-format-clock.html">a page of its own</a>; everything on it applies to a pack unchanged.</p>
-<p>That includes <strong><a href="The-format-clock.html#-scoring-the-battlefield">scoring the battlefield</a></strong> — different music in the sewers than downtown, a theme for the Assassin, something ominous for a Retaliation. There is <strong>no folder convention for any of that</strong>: a <code>STATE_MISSION_COMBAT_CHOSEN</code> folder is a folder the app ignores. Qualifiers only exist inside a format clock, so if you want them, this is the block. (Read the honesty section on that page before you build a pack around a Chosen theme — the enemy detection is very experimental and can be missed.)</p>
-<p>An <code>sfx</code> block in the same file replaces the tuning sting and the vinyl crackle for your pack. Precedence, in the app&#x27;s own words: <em>&quot;Nearest the listener wins: a station&#x27;s own <code>sfx</code> block, then the <code>sfx</code> block in the music folder&#x27;s <code>xipod_settings.json</code>, then an enabled addon&#x27;s, then the installed mod&#x27;s.&quot;</em></p>
+<p>Add <code>stations</code> to your <code>xipod_settings.json</code> and your pack stops being a folder to shuffle and becomes a <strong>running order</strong> — jingle, the host says one line, four songs, round again. That has <a href="The-format-clock.html">a page of its own</a>, where it&#x27;s called a format clock; everything on it applies to a pack unchanged.</p>
+<p>That includes <strong><a href="The-format-clock.html#-scoring-the-battlefield">scoring the battlefield</a></strong> — different music in the sewers than downtown, a theme for the Assassin, something ominous for a Retaliation. There is <strong>no folder naming trick for any of that</strong>: a <code>STATE_MISSION_COMBAT_CHOSEN</code> folder is a folder the app ignores. Those extra conditions only exist inside a running order, so if you want them, this is the setting to write. (Read the honesty section on that page before you build a pack around a Chosen theme — spotting which enemy you&#x27;re facing is very experimental and can be missed.)</p>
+<p>An <code>sfx</code> setting in the same file swaps out the tuning sting for your pack. Which one wins, in the app&#x27;s own words: <em>&quot;Nearest the listener wins: a station&#x27;s own <code>sfx</code> block, then the <code>sfx</code> block in the music folder&#x27;s <code>xipod_settings.json</code>, then an enabled addon&#x27;s, then the installed mod&#x27;s.&quot;</em></p>
 <hr>
 <h2 id="handing-a-pack-to-a-friend">Handing a pack to a friend</h2>
 <p>The Workshop isn&#x27;t the only way out. Zip your <strong>built</strong> folder up, send it, and they unzip it into their music folder — whichever one their <strong>Music Library Folder</strong> setting points at. It&#x27;ll show up in the Addons tab with a <strong>Music Library Folder</strong> badge, and it plays exactly as a subscribed pack does.</p>
@@ -413,12 +416,13 @@ blues_daytoday_dj_12.mp3   -&gt;  dj</code></pre>
 <ul>
 <li>Press <strong>Refresh</strong> first. The list doesn&#x27;t poll on its own, and a pack that</li>
  arrived after the app started isn&#x27;t in it.
-<li>Is the file named exactly <code>xipod_settings.json</code>? That filename is the entire</li>
- identifier. Check Notepad hasn&#x27;t saved it as <code>xipod_settings.json.txt</code> — turn
- file extensions on in Explorer if you can&#x27;t tell at a glance.
-<li>Is it valid JSON? A stray trailing comma is enough to break the whole thing.</li>
- The app names the file and the problem in the comms log when it can&#x27;t read
- one, so look there before you look anywhere else.
+<li>Is the file named exactly <code>xipod_settings.json</code>? That filename is the only</li>
+ thing marking a folder as a pack. Check Notepad hasn&#x27;t saved it as
+ <code>xipod_settings.json.txt</code> — turn file extensions on in Explorer if you can&#x27;t
+ tell at a glance.
+<li>Can the app still read the file? One comma in the wrong place is enough to</li>
+ break the whole thing. When the app can&#x27;t read one it names the file and the
+ problem in the comms log, so look there before you look anywhere else.
 <li>Did you point at the <strong>built</strong> folder, not the project folder?</li>
 <li>Is it buried? A pack placed by hand is searched <strong>three folders deep</strong> and no</li>
  further. In the Workshop folder, a folder Steam made (the numeric one) is
@@ -429,23 +433,23 @@ blues_daytoday_dj_12.mp3   -&gt;  dj</code></pre>
 <p><strong>Pack appears but shows 0 tracks.</strong> Almost always <a href="#7-add-your-audio">step 7</a>: the audio&#x27;s in the folder but was never added to the project, so the build never copied it. Open the built folder and check your files are actually in there.</p>
 <p><strong>Pack appears with tracks but nothing plays.</strong></p>
 <ul>
-<li>Does the screen you filled match the screen you&#x27;re actually testing on? A</li>
- pack scoring <code>STATE_AVENGER</code> will stay dead quiet on the Geoscape.
+<li>Does the part of the game you filled in match where you&#x27;re actually testing? A</li>
+ pack that only covers <code>STATE_AVENGER</code> will stay dead quiet on the Geoscape.
 <li>Does the path in <code>xipod_settings.json</code> match the folder you actually made?</li>
-<li><strong>Is your audio in a subfolder of the folder you named?</strong> A screen folder is</li>
- read one level deep. That&#x27;s the most common version of this.
-<li>Is that screen switched off in the app? State toggles take effect immediately,</li>
- so flip it and listen — no restart needed.
-<li>Is your own music folder also scoring that same screen? Yours always wins a</li>
- filename clash.
+<li><strong>Is your audio in a subfolder of the folder you named?</strong> Only the folder you</li>
+ name is read. That&#x27;s the most common version of this.
+<li>Have you switched that part of the game off in the app? Those switches take</li>
+ effect immediately, so flip it and listen — no restart needed.
+<li>Is your own music folder covering the same part of the game? Yours always wins</li>
+ when two files share a filename.
 </ul>
-<p><strong>Two packs, one screen.</strong> Their tracks are folded into one pile for that screen and shuffled together, so airtime is roughly proportional to how many tracks each one brought — a forty-track pack will be heard more than a four-track one, and that&#x27;s arithmetic rather than a bug. Untick one in the Addons tab if you&#x27;d rather hear the other.</p>
+<p><strong>Two packs, one part of the game.</strong> Their tracks go into one pile and get shuffled together, so airtime works out roughly in proportion to how many tracks each one brought — a forty-track pack will be heard more than a four-track one, and that&#x27;s arithmetic rather than a bug. Untick one in the Addons tab if you&#x27;d rather hear the other.</p>
 <hr>
-<h2 id="reference-the-state-folders">Reference: the state folders</h2>
+<h2 id="reference-the-folder-names">Reference: the folder names</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
-<th style="text-align:left">State</th>
+<th style="text-align:left">Name</th>
 <th style="text-align:left">When it plays</th>
 </tr>
 </thead>
@@ -484,12 +488,12 @@ blues_daytoday_dj_12.mp3   -&gt;  dj</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><code>STATE_RESISTANCE_RADIO</code></td>
-<td style="text-align:left">Radio Mode&#x27;s station pool</td>
+<td style="text-align:left">Whatever Radio Mode plays</td>
 </tr>
 </tbody>
 </table></div>
-<p>Each of the first six also has a <code>_LOOP</code> variant — <code>STATE_AVENGER_LOOP</code> and so on. A <code>_LOOP</code> folder is used when the player has looping switched on for that screen: one track, repeated, instead of cycling through the lot. The fallback runs both ways, so a pack that fills only the <code>_LOOP</code> folders still plays with looping off, and one that fills only the plain folders still plays with it on.</p>
-<p><code>STATE_RESISTANCE_RADIO</code> is the interesting one: it feeds <strong>Radio Mode</strong>, where every track starts at a random point, as though you&#x27;d tuned into a broadcast that was already well underway. Long-form content — DJ banter, fake adverts, hour-long station rips — is precisely what it&#x27;s built for.</p>
+<p>Each of the first six also comes in a <code>_LOOP</code> version — <code>STATE_AVENGER_LOOP</code> and so on. The app uses the <code>_LOOP</code> folder when the player has turned looping on for that part of the game: one track, repeated, instead of cycling through the lot. It borrows from the other folder in either direction, so a pack that fills only the <code>_LOOP</code> folders still plays with looping off, and one that fills only the plain folders still plays with it on.</p>
+<p><code>STATE_RESISTANCE_RADIO</code> is the interesting one: it feeds <strong>Radio Mode</strong>, where every track starts at a random point, as though you&#x27;d tuned into a broadcast that was already well underway. Long stuff — DJ banter, fake adverts, hour-long station rips — is precisely what it&#x27;s built for.</p>
 <hr>
 <h2 id="getting-help">Getting help</h2>
 <p>Stuck? Get in touch through the Steam Workshop page and say which step you&#x27;re on. Include the build output if it&#x27;s a build problem — the whole thing, not just the last line that happens to say <code>FAILED</code>.</p></main>

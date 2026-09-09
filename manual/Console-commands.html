@@ -27,7 +27,7 @@
 <li><a href="Making-a-music-pack.html">Make a music pack</a></li>
 <li><a href="Stations.html">Stations</a></li>
 </ul>
-<p><strong>🔧 Under the bonnet</strong></p>
+<p><strong>🔧 For the curious</strong></p>
 <ul>
 <li><a href="How-it-works.html">How it works</a></li>
 <li><a href="Building-the-exe.html">Building the exe</a></li>
@@ -40,15 +40,15 @@
 </ul></nav>
 <main><h1 id="-driving-it-from-the-game-console">🎛️ Driving it from the game console</h1>
 <p>The overlay needs a window. <strong>These don&#x27;t.</strong></p>
-<p>Everything here travels the same way the mod does: you type into XCOM&#x27;s own developer console, the mod scribbles one line into <code>Launch.log</code>, and the desktop app reads it off disk a moment later. Nothing in that round trip has an opinion about your display mode — which makes the console the answer for anyone playing in <strong>exclusive fullscreen</strong>, where the game paints over the overlay and there is nothing to be done about it.</p>
-<p>It is also just quicker, if you are the sort of person who already has the console open.</p>
+<p>Everything here works the same way the mod does: you type into XCOM&#x27;s own developer console, the mod scribbles one line into <code>Launch.log</code>, and the desktop app reads it off disk a moment later. None of that cares what display mode you&#x27;re in — which makes the console the answer for anyone playing in <strong>exclusive fullscreen</strong>, where the game paints over the overlay and there is nothing to be done about it.</p>
+<p>It&#x27;s also just quicker, if you&#x27;re the sort of person who already has the console open.</p>
 <hr>
 <h2 id="contents">Contents</h2>
 <ul>
 <li><a href="#turning-the-console-on">Turning the console on</a></li>
 <li><a href="#the-only-command-you-have-to-remember">The only command you have to remember</a></li>
 <li><a href="#-nothing-answers-you-back">⚠️ Nothing answers you back</a></li>
-<li><a href="#transport-the-six-that-just-do-a-thing">Transport: the six that just do a thing</a></li>
+<li><a href="#play-pause-skip-the-six-that-just-do-a-thing">Play, pause, skip: the six that just do a thing</a></li>
 <li><a href="#listing-what-have-i-actually-got">Listing: what have I actually got</a></li>
 <li><a href="#the-dial-playing-off-one-pack">The dial: playing off one pack</a></li>
 <li><a href="#settings-xipodset-and-xipodconfig">Settings: <code>XiPodSet</code> and <code>XiPodConfig</code></a></li>
@@ -61,12 +61,12 @@
 <ol>
 <li>Add <strong><code>-allowconsole</code></strong> to the game&#x27;s launch options — the same place</li>
  <code>-forcelogflush</code> goes. Steam: right-click XCOM 2 → Properties → Launch
- Options. A mod launcher: its own arguments box.
+ Options. A mod launcher: its own box of launch settings.
 <li>In game, open it with <strong><code>~</code></strong>, <strong><code>&#x27;</code></strong> or <strong><code>\</code></strong> depending on your keyboard.</li>
 <li>Type <code>XiPod</code> and press enter.</li>
 </ol>
 <blockquote>
-<p>🧯 If step 3 prints nothing, the mod isn&#x27;t loaded — none of these commands exist without it. That is a Workshop subscription problem, not a console one.</p>
+<p>🧯 If step 3 prints nothing, the mod isn&#x27;t loaded — none of these commands exist without it. That&#x27;s a Workshop subscription problem, not a console one.</p>
 </blockquote>
 <hr>
 <h2 id="the-only-command-you-have-to-remember">The only command you have to remember</h2>
@@ -76,11 +76,11 @@
   <img src="assets/img_v3_console.jpg" alt="XCOM's console open over the main menu, printing the XiPod command listing in three blocks with explanatory paragraphs underneath" width="760">
 </p>
 <p align="center"><em>What <code>XiPod</code> prints. Three blocks — the ones that just do a thing, the ones that list, and the ones that change a setting — then the paragraph that matters most: nothing comes back, and the desktop app has to be running for any of it to land.</em></p>
-<p>The rest of this page is that listing with the reasoning attached.</p>
+<p>The rest of this page is that list with the reasoning attached.</p>
 <hr>
 <h2 id="-nothing-answers-you-back">⚠️ Nothing answers you back</h2>
-<p>This is the one thing worth understanding before you start, because it explains every confusing moment you will have.</p>
-<p>The commands split into two kinds, and they are not the same shape:</p>
+<p>This is the one thing worth understanding before you start, because it explains every confusing moment you&#x27;re going to have.</p>
+<p>The commands come in two kinds, and they don&#x27;t work the same way:</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -90,19 +90,19 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong>Commands that act</strong></td>
-<td style="text-align:left">Write one line into XCOM&#x27;s log and stop. The desktop app tails the log and does the work.</td>
+<td style="text-align:left"><strong>Commands that do something</strong></td>
+<td style="text-align:left">Write one line into XCOM&#x27;s log and stop. The desktop app is watching the log, and does the work.</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Commands that ask</strong></td>
-<td style="text-align:left">Print, then and there, out of the copy of your track list the game already holds.</td>
+<td style="text-align:left"><strong>Commands that ask something</strong></td>
+<td style="text-align:left">Print an answer there and then, out of the track list the game already has a copy of.</td>
 </tr>
 </tbody>
 </table></div>
-<p>The acting half is <strong>fire and forget</strong>. The mod cannot see whether the desktop app is even running, so it never pretends to confirm anything — and if the app <em>isn&#x27;t</em> running, you type, nothing happens, and the console has no way to tell you. There is no line coming back.</p>
-<p>That is also where a <strong>rejected value</strong> goes. Type <code>XiPodSet fx bitcrush banana</code> and the refusal is written into the app&#x27;s <strong>Comms Log</strong> tab, not into the game. <code>XiPodOptions</code> exists so that being refused is the unusual case rather than the normal one.</p>
+<p>The first kind is <strong>send it and hope</strong>. The mod can&#x27;t see whether the desktop app is even running, so it never pretends to confirm anything — and if the app <em>isn&#x27;t</em> running, you type, nothing happens, and the console has no way to tell you. Nothing comes back.</p>
+<p>That&#x27;s also where a <strong>rejected value</strong> goes. Type <code>XiPodSet fx bitcrush banana</code> and the refusal is written into the app&#x27;s <strong>Comms Log</strong> tab, not into the game. <code>XiPodOptions</code> exists so that being refused is the unusual case rather than the normal one.</p>
 <hr>
-<h2 id="transport-the-six-that-just-do-a-thing">Transport: the six that just do a thing</h2>
+<h2 id="play-pause-skip-the-six-that-just-do-a-thing">Play, pause, skip: the six that just do a thing</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -133,12 +133,12 @@
 </tr>
 <tr>
 <td style="text-align:left"><code>XiPodRelease</code></td>
-<td style="text-align:left">Stop overriding, back to the programme.</td>
+<td style="text-align:left">Stop forcing a track, back to what the app would have played.</td>
 </tr>
 </tbody>
 </table></div>
-<p><code>XiPodRelease</code> is the console&#x27;s version of the overlay&#x27;s little override indicator: if you&#x27;ve forced one track or one station and want the schedule back, that&#x27;s the button. It&#x27;s sent unconditionally — the app knows whether anything is actually holding, and stands down nothing if not.</p>
-<p>The first four reach exactly what your global hotkeys reach (<code>Ctrl+Alt+P</code> play/pause, <code>Ctrl+Alt+N</code> next, <code>Ctrl+Alt+B</code> previous) — same commands on the bus, arriving by a different road.</p>
+<p><code>XiPodRelease</code> is the console&#x27;s version of the little OVERRIDE flag on the overlay: if you&#x27;ve pinned one track or one station and want the app choosing again, that&#x27;s the button. It&#x27;s sent whether or not anything is pinned — the app knows, and does nothing if there&#x27;s nothing to release.</p>
+<p>The first four do exactly what your hotkeys do (<code>Ctrl+Alt+P</code> play/pause, <code>Ctrl+Alt+N</code> next, <code>Ctrl+Alt+B</code> previous), just arriving by a different road.</p>
 <hr>
 <h2 id="listing-what-have-i-actually-got">Listing: what have I actually got</h2>
 <p>Two commands, one letter apart, answering <strong>two different questions</strong>. This catches everybody once.</p>
@@ -152,7 +152,7 @@
 <tbody>
 <tr>
 <td style="text-align:left"><code>XiPodStates</code></td>
-<td style="text-align:left"><strong>SCREENS.</strong> What is my music filed under?</td>
+<td style="text-align:left"><strong>WHERE IT PLAYS.</strong> What is my music filed under?</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>XiPodStations</code></td>
@@ -169,16 +169,16 @@
   ...</code></pre>
 <p>Then pull one apart:</p>
 <pre><code>XiPodTracks avenger</code></pre>
-<p>The filter is a <strong>substring and case doesn&#x27;t matter</strong>, so <code>avenger</code> finds <code>state_avenger</code> and you never have to know the <code>state_</code> prefix is there. Each row prints an id on the left and the track name on the right, and:</p>
+<p>You only need <strong>part of the name, and capital letters don&#x27;t matter</strong>, so <code>avenger</code> finds <code>state_avenger</code> and you never have to know the <code>state_</code> bit is there. Each row prints a number on the left and the track name on the right, and:</p>
 <pre><code>XiPodTrack 42</code></pre>
-<p>...plays the one with that id.</p>
+<p>...plays the one with that number.</p>
 <blockquote>
-<p>📜 <strong>The console holds about a thousand lines, so a big library printed whole would bury the command you just typed.</strong> <code>XiPodTracks</code> with no filter refuses above <strong>200 tracks</strong> and tells you to narrow it. That is not a bug and there is no flag to override it.</p>
+<p>📜 <strong>The console only holds about a thousand lines, so a big library printed whole would bury the command you just typed.</strong> <code>XiPodTracks</code> with nothing after it refuses above <strong>200 tracks</strong> and tells you to narrow it down. That&#x27;s not a bug, and there&#x27;s no way to override it.</p>
 </blockquote>
 <hr>
 <h2 id="the-dial-playing-off-one-pack">The dial: playing off one pack</h2>
-<p><code>XiPodStations</code> has three forms and is the only command here that both prints <em>and</em> acts.</p>
-<pre><code>XiPodStations                     the dial: every pack, numbered, with track counts
+<p><code>XiPodStations</code> has three forms, and it&#x27;s the only command here that both prints <em>and</em> does something.</p>
+<pre><code>XiPodStations                     every pack, numbered, with track counts
 XiPodStations 3                   what&#x27;s on number 3
 XiPodStations Play 3              play something off number 3, at random</code></pre>
 <pre><code>--- ON THE DIAL: 4 stations ---
@@ -190,23 +190,23 @@ XiPodStations Play 3              play something off number 3, at random</code><
 
 96 tracks are on no pack -- your own
 folders. XiPodStates and XiPodTracks reach those.</code></pre>
-<p><strong>Use the number.</strong> Names work — <code>XiPodStations Play Wilderness Radio</code> is fine — but XCOM&#x27;s console splits your line on spaces before the mod ever sees it, so a pack called <em>GTA Hip Hop Radio Stations (XIPOD)</em> arrives as six separate arguments and gets stitched back together on the other side. It handles up to eight words and it works whether or not your console honours quotes, but the number never needs quoting and never gets misread.</p>
+<p><strong>Use the number.</strong> Names work — <code>XiPodStations Play Wilderness Radio</code> is fine — but XCOM&#x27;s console chops your line up at every space before the mod ever sees it, so a pack called <em>GTA Hip Hop Radio Stations (XIPOD)</em> arrives as six separate pieces and has to be stitched back together on the other side. It handles up to eight words and it works whether or not your console honours quote marks, but the number never needs quoting and never gets misread.</p>
 <p>Two more things worth knowing:</p>
 <ul>
-<li><strong>Station names match exactly</strong> — unlike <code>XiPodTracks</code>, there is no substring</li>
- matching here. Deliberate: two packs with &quot;Radio&quot; in the name, one of them
- silently chosen, and a track playing off the wrong one with nothing coming back
- to say which, is the one failure this command can&#x27;t afford.
+<li><strong>Station names have to match exactly</strong> — unlike <code>XiPodTracks</code>, part of the</li>
+ name won&#x27;t do. That&#x27;s deliberate: two packs with &quot;Radio&quot; in the name, one of
+ them silently chosen, and a track playing off the wrong one with nothing
+ coming back to say which, is the one failure this command can&#x27;t afford.
 <li><strong>Your own music folders are not a station.</strong> They&#x27;re the &quot;on no pack&quot; line at</li>
- the bottom of the listing. <code>XiPodStates</code> and <code>XiPodTracks</code> reach those.
+ the bottom of the list. <code>XiPodStates</code> and <code>XiPodTracks</code> reach those.
 </ul>
 <p><code>XiPodStations Play</code> is the same thing the overlay&#x27;s station list does, without the overlay.</p>
 <hr>
 <h2 id="settings-xipodset-and-xipodconfig">Settings: <code>XiPodSet</code> and <code>XiPodConfig</code></h2>
-<p>Two commands cover the overlay&#x27;s entire control surface, because the group and the key travel as <strong>arguments</strong> rather than as spelling. <code>XiPodSet fx bitcrush 8</code> and <code>XiPodSet toggle avenger off</code> are the same command reaching two different halves of the app.</p>
+<p>Two commands cover the overlay&#x27;s entire set of controls, because you say which group and which setting <strong>in the words after the command</strong> rather than needing a different command for each. <code>XiPodSet fx bitcrush 8</code> and <code>XiPodSet toggle avenger off</code> are the same command reaching two different halves of the app.</p>
 <pre><code>XiPodOptions</code></pre>
-<p>...prints every group, key and legal value in full. Here is what it says today:</p>
-<h3 id="xipodset-----per-screen"><code>XiPodSet &lt;group&gt; &lt;key&gt; &lt;value&gt;</code> — per-screen</h3>
+<p>...prints every group, setting and legal value in full. Here&#x27;s what it says today:</p>
+<h3 id="xipodset-----one-part-of-the-game-at-a-time"><code>XiPodSet &lt;group&gt; &lt;key&gt; &lt;value&gt;</code> — one part of the game at a time</h3>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -249,7 +249,7 @@ folders. XiPodStates and XiPodTracks reach those.</code></pre>
 <tr>
 <td style="text-align:left"><code>fx_enabled</code></td>
 <td style="text-align:left">same five</td>
-<td style="text-align:left"><code>on</code> / <code>off</code> — the screen&#x27;s whole effects chain. Off is the music exactly as recorded, and it leaves every slider where you left it</td>
+<td style="text-align:left"><code>on</code> / <code>off</code> — all of that one&#x27;s effects at once. Off is the music exactly as recorded, and it leaves every slider where you left it</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>loop</code></td>
@@ -264,20 +264,20 @@ folders. XiPodStates and XiPodTracks reach those.</code></pre>
 <tr>
 <td style="text-align:left"><code>preset</code></td>
 <td style="text-align:left"><code>shell_menu</code> <code>avenger</code> <code>geoscape</code> <code>battle</code> <code>squadselect</code></td>
-<td style="text-align:left">a preset name, one per screen</td>
+<td style="text-align:left">a preset name, one each</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>fx</code></td>
 <td style="text-align:left"><code>radiohighpass</code> <code>radiolowpass</code> <code>reverbroomsize</code> <code>reverbwet</code> <code>bassboost</code> <code>chorusdepth</code> <code>chorusrate</code> <code>bitcrush</code> <code>echodelay</code> <code>echomix</code> <code>distortion</code> <code>mp3crush</code> <code>gsm</code> <code>convolution</code></td>
-<td style="text-align:left">a whole number — the app clamps it and says so</td>
+<td style="text-align:left">a whole number — if it&#x27;s out of range the app pulls it back in and says so</td>
 </tr>
 </tbody>
 </table></div>
 <blockquote>
-<p>🎚️ <strong><code>radio</code> and <code>radio_fx</code> are one word apart and are two different settings.</strong> <code>radio</code> is the <em>source</em> switch for that screen; <code>radio_fx</code> is the lo-fi radio <em>filter</em>. Getting them the wrong way round is the single easiest mistake on this page.</p>
+<p>🎚️ <strong><code>radio</code> and <code>radio_fx</code> are one word apart and are two different settings.</strong> <code>radio</code> decides <em>where the music comes from</em>; <code>radio_fx</code> is the crackly-radio <em>sound</em>. Getting them the wrong way round is the single easiest mistake on this page.</p>
 </blockquote>
 <h3 id="xipodconfig----the-apps-own"><code>XiPodConfig &lt;option&gt; &lt;value&gt;</code> — the app&#x27;s own</h3>
-<p>Thirteen options, and the list is a rule rather than a hand-written table: it is <strong>every setting whose value is a number or a switch</strong>.</p>
+<p>Eleven options, and there&#x27;s a rule behind the list rather than someone&#x27;s hand-picked choice: it&#x27;s <strong>every setting whose value is a number or an on/off switch</strong>.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -287,29 +287,29 @@ folders. XiPodStates and XiPodTracks reach those.</code></pre>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><code>auto_close_with_game</code> · <code>debug_log_flush</code> · <code>overlay_edge_tab</code> · <code>override_switch_back</code> · <code>radio_switch_sfx</code> · <code>retune_cover</code> · <code>shuffle</code> · <code>show_all_stations</code> · <code>vinyl_bed</code></td>
-<td style="text-align:left"><code>crossfade_ms</code> · <code>default_volume</code> · <code>ui_scale</code> · <code>vinyl_bed_volume</code></td>
+<td style="text-align:left"><code>auto_close_with_game</code> · <code>debug_log_flush</code> · <code>overlay_edge_tab</code> · <code>override_switch_back</code> · <code>radio_switch_sfx</code> · <code>retune_cover</code> · <code>shuffle</code> · <code>show_all_stations</code></td>
+<td style="text-align:left"><code>crossfade_ms</code> · <code>default_volume</code> · <code>ui_scale</code></td>
 </tr>
 </tbody>
 </table></div>
 <pre><code>XiPodConfig crossfade_ms 2500</code></pre>
-<p><strong>Folders, the game path and the hotkeys are deliberately missing</strong>, and that is a security decision rather than an oversight. <code>Launch.log</code> is a <em>shared</em> file — every mod you have installed writes to it — so a line reading <code>XIPOD: CONFIG game_exe C:\anything.exe</code> would be some other mod choosing what this app launches. Repointing your music folder is the same argument one step quieter. Those live in the app, where there is a file picker and you can see what landed.</p>
+<p><strong>Folders, the game path and the hotkeys are deliberately missing</strong>, and that&#x27;s a safety decision rather than an oversight. <code>Launch.log</code> is a <em>shared</em> file — every mod you have installed writes to it — so a line reading <code>XIPOD: CONFIG game_exe C:\anything.exe</code> would be some other mod choosing what this app launches. Repointing your music folder is the same argument one step quieter. Those live in the app, where there&#x27;s a file picker and you can see what landed.</p>
 <hr>
 <h2 id="presets">Presets</h2>
 <pre><code>XiPodPresetSave Dusty AM
 XiPodPresetDelete Dusty AM</code></pre>
-<p><strong>The rest of the line is the name, spaces and all</strong> — up to five words. <code>XiPodPresetSave Dusty AM</code> is one preset called <em>Dusty AM</em>, not two arguments.</p>
-<p>Save copies the sound of the screen you are currently on into a preset with that name. Delete forgets one of yours; the presets that ship with the app can&#x27;t be deleted and the app will say so in the comms log.</p>
+<p><strong>The rest of the line is the name, spaces and all</strong> — up to five words. <code>XiPodPresetSave Dusty AM</code> is one preset called <em>Dusty AM</em>, not two separate words.</p>
+<p>Save copies the sound of wherever you are in the game right now into a preset with that name. Delete forgets one of yours; the presets that ship with the app can&#x27;t be deleted, and the app says so in the comms log.</p>
 <p>There are no numbered slots any more. Name them whatever you like, have as many as you want.</p>
 <hr>
 <h2 id="when-nothing-happens">When nothing happens</h2>
-<p><strong>&quot;No track list here.&quot;</strong> The game reads your track list <strong>once, when it launches</strong>, and cannot be made to re-read it. Start the desktop app <em>first</em>, then XCOM. Either the app has never run, or it wrote the list after this session of XCOM had already started.</p>
+<p><strong>&quot;No track list here.&quot;</strong> The game reads your track list <strong>once, when it launches</strong>, and can&#x27;t be made to read it again. Start the desktop app <em>first</em>, then XCOM. Either the app has never run, or it wrote the list after this session of XCOM had already started.</p>
 <p><strong>&quot;No stations on this list.&quot;</strong> Same cause, or you genuinely have no add-on packs — only your own music folders. Both look identical from inside the game, so the message says both. <code>XiPodStates</code> and <code>XiPodTracks</code> reach your music either way.</p>
-<p><strong>You typed something and nothing happened at all.</strong> The most likely answer is that the desktop app isn&#x27;t running. Check the app&#x27;s <strong>Comms Log</strong> tab: every line the app reads off the wire lands there, and so does every refusal.</p>
-<p><strong>A value was refused.</strong> Also the comms log. The mod deliberately validates nothing except how many arguments you gave it — the tables that own the vocabulary live in the app, on the other side of a boundary nothing compiles, and a stale copy inside a help command is worse than no help at all.</p>
+<p><strong>You typed something and nothing happened at all.</strong> The most likely answer is that the desktop app isn&#x27;t running. Check the app&#x27;s <strong>Comms Log</strong> tab: every line the app receives lands there, and so does every refusal.</p>
+<p><strong>A value was refused.</strong> Also the comms log. The mod deliberately checks nothing except how many words you gave it. The lists of what&#x27;s legal live in the app, on the other side of a gap where nothing gets checked automatically — and a help command holding an out-of-date copy of those lists is worse than no help at all.</p>
 <hr>
 <blockquote>
-<p>🕰️ <strong><code>OpenXiPod</code></strong> also exists and will turn up in the console&#x27;s completion. It opens the old in-game screen this project retired in favour of the overlay. It still works; nothing here needs it.</p>
+<p>🕰️ <strong><code>OpenXiPod</code></strong> also exists and will turn up when the console suggests commands. It opens the old in-game page this project retired in favour of the overlay. It still works; nothing here needs it.</p>
 </blockquote></main>
 </div>
 <footer><p>Anarchy Music Engine · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3796844123">Steam Workshop</a> · <a href="https://github.com/emzakit/xcom_ame_readme/issues">Report a bug</a> · MIT licensed · <em>Vigilo Confido</em></p></footer>
