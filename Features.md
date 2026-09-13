@@ -175,7 +175,7 @@ That red line deliberately doesn't say *what's* wrong. The Options tab says that
 
 The panel opens on **Options**, so a broken setup is the first thing you see.
 
-> 🔎 **"Find my paths"** is the old wizard's whole job as a button. Set your Game Launcher / AML, press it, and it works out the rest — Workshop folder, game settings folder, ModBuddy output. It never overwrites a folder you set yourself.
+> 🔎 **"Find my paths"** is the old wizard's whole job as a button. Set your Game Launcher / AML, press it, and it works out the rest — Workshop folder, game settings folder, and the addon testing folder. That last one lands on ModBuddy's output directory if you happen to have the XCOM 2 SDK installed for other modding, and on a folder beside the app if you don't; making a music pack needs neither. It never overwrites a folder you set yourself.
 
 It tucks into the **system tray** while you're playing. **Close XCOM and the music cuts out immediately**, then it lingers briefly in case you're relaunching through a mod launcher, and shuts itself down once that's gone too. Don't want that? Untick **Close me when XCOM closes**.
 
@@ -411,13 +411,13 @@ For this to work the pack needs an `"id"` line in its own settings file. A folde
 
 ### 📻 Hear what it's for
 
-<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3775888357">
-  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_covers/mod_resistance_podcast.jpg" align="left" width="120" hspace="14">
+<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3798401376">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_covers/mod_resistance_radio.jpg" align="left" width="120" hspace="14">
 </a>
 
-**[Resistance Podcast](https://steamcommunity.com/sharedfiles/filedetails/?id=3775888357)** — two hosts talking about life under ADVENT.
+**[Resistance Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=3798401376)** — seven stations on the dial, including the Resistance Podcast: two hosts talking about life under ADVENT.
 
-Long-form chatter written for the Avenger, and the pack [Radio Mode](#-radio-mode) was built around. Switch Radio Mode on with it and you tune in mid-sentence rather than at the top of an episode, which is the entire effect in one subscribe.
+Radio mixes from well-known games, chat shows and long-form talk, all written for the Avenger, and the pack [Radio Mode](#-radio-mode) was built around. Switch Radio Mode on with it and you tune in mid-sentence rather than at the top of an episode, which is the entire effect in one subscribe.
 
 [**Full collection of addons -->**](https://steamcommunity.com/workshop/filedetails/?id=3785517540)
 
@@ -429,7 +429,7 @@ More packs are linked from the [Workshop page](https://steamcommunity.com/shared
 
 **Make a Pack** (on this tab) opens the walkthrough: **[Making a music pack](Making-a-music-pack)**.
 
-It's a manual job through the XCOM 2 SDK. The app doesn't stamp a project out for you in one click — doing that is flaky and fights the SDK at every turn. Easier to just not.
+**No SDK, no ModBuddy, nothing to compile.** A pack is a folder you copy. `Music Pack Template` sits in the folder you unzipped the app into: rename it, drop your music in, fill in a few lines of JSON. Uploading is the [Alternative Mod Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=1134322341)'s job, and a pack needs no enabling in any mod launcher — players switch it on right here in the Addons tab.
 
 > ⚠️ Publishing a pack means uploading audio to Steam **under your own account**, so what's in it is on you. Your own music, or something you've been explicitly allowed to share. The guide leads with this for a reason.
 

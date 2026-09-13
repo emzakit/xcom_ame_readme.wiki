@@ -903,7 +903,7 @@ sharing a station easy:
 
 Zip your pack up, send it to someone, tell them to drop the folder into their
 music folder beside their own `STATE_*` folders, and it plays. No Steam, no
-ModBuddy, no upload.
+upload, nothing to build.
 
 **Two rules for a pack that lives there**, and both announce themselves in the
 comms log if you get them wrong:

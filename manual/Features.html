@@ -269,7 +269,7 @@ xipod_settings.json and call it whatever you like.</code></pre>
 </table></div>
 <p>The panel opens on <strong>Options</strong>, so a broken setup is the first thing you see.</p>
 <blockquote>
-<p>🔎 <strong>&quot;Find my paths&quot;</strong> is the old wizard&#x27;s whole job as a button. Set your Game Launcher / AML, press it, and it works out the rest — Workshop folder, game settings folder, ModBuddy output. It never overwrites a folder you set yourself.</p>
+<p>🔎 <strong>&quot;Find my paths&quot;</strong> is the old wizard&#x27;s whole job as a button. Set your Game Launcher / AML, press it, and it works out the rest — Workshop folder, game settings folder, and the addon testing folder. That last one lands on ModBuddy&#x27;s output directory if you happen to have the XCOM 2 SDK installed for other modding, and on a folder beside the app if you don&#x27;t; making a music pack needs neither. It never overwrites a folder you set yourself.</p>
 </blockquote>
 <p>It tucks into the <strong>system tray</strong> while you&#x27;re playing. <strong>Close XCOM and the music cuts out immediately</strong>, then it lingers briefly in case you&#x27;re relaunching through a mod launcher, and shuts itself down once that&#x27;s gone too. Don&#x27;t want that? Untick <strong>Close me when XCOM closes</strong>.</p>
 <h3 id="the-test-bench">The Test Bench</h3>
@@ -569,17 +569,17 @@ xipod_settings.json and call it whatever you like.</code></pre>
 <p>For this to work the pack needs an <code>&quot;id&quot;</code> line in its own settings file. A folder name isn&#x27;t good enough: unzip it as <em>RadioPack (1)</em> because there was already one, or rename it to something readable, and a name-based id would change under you — so a pack you&#x27;d switched <em>off</em> would come back on. An id written into the pack travels with it.</p>
 <p><strong>Every card says where its pack came from</strong>, so three places never leave you guessing: <em>Workshop Folder</em> in muted grey for the ordinary case, and <em>Music Library Folder</em> or <strong>TEST</strong> in amber for the two that didn&#x27;t come from Steam and might need something doing about them.</p>
 <h3 id="-hear-what-its-for">📻 Hear what it&#x27;s for</h3>
-<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3775888357">
-  <img src="assets/mod_covers/mod_resistance_podcast.jpg" align="left" width="120" hspace="14">
+<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3798401376">
+  <img src="assets/mod_covers/mod_resistance_radio.jpg" align="left" width="120" hspace="14">
 </a>
-<p><strong><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3775888357">Resistance Podcast</a></strong> — two hosts talking about life under ADVENT.</p>
-<p>Long-form chatter written for the Avenger, and the pack <a href="#-radio-mode">Radio Mode</a> was built around. Switch Radio Mode on with it and you tune in mid-sentence rather than at the top of an episode, which is the entire effect in one subscribe.</p>
+<p><strong><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3798401376">Resistance Radio</a></strong> — seven stations on the dial, including the Resistance Podcast: two hosts talking about life under ADVENT.</p>
+<p>Radio mixes from well-known games, chat shows and long-form talk, all written for the Avenger, and the pack <a href="#-radio-mode">Radio Mode</a> was built around. Switch Radio Mode on with it and you tune in mid-sentence rather than at the top of an episode, which is the entire effect in one subscribe.</p>
 <p><a href="https://steamcommunity.com/workshop/filedetails/?id=3785517540"><strong>Full collection of addons --&gt;</strong></a></p>
 <br clear="left">
 <p>More packs are linked from the <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3796844123">Workshop page</a>.</p>
 <h3 id="making-your-own">Making your own</h3>
 <p><strong>Make a Pack</strong> (on this tab) opens the walkthrough: <strong><a href="Making-a-music-pack.html">Making a music pack</a></strong>.</p>
-<p>It&#x27;s a manual job through the XCOM 2 SDK. The app doesn&#x27;t stamp a project out for you in one click — doing that is flaky and fights the SDK at every turn. Easier to just not.</p>
+<p><strong>No SDK, no ModBuddy, nothing to compile.</strong> A pack is a folder you copy. <code>Music Pack Template</code> sits in the folder you unzipped the app into: rename it, drop your music in, fill in a few lines of JSON. Uploading is the <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1134322341">Alternative Mod Uploader</a>&#x27;s job, and a pack needs no enabling in any mod launcher — players switch it on right here in the Addons tab.</p>
 <blockquote>
 <p>⚠️ Publishing a pack means uploading audio to Steam <strong>under your own account</strong>, so what&#x27;s in it is on you. Your own music, or something you&#x27;ve been explicitly allowed to share. The guide leads with this for a reason.</p>
 </blockquote>

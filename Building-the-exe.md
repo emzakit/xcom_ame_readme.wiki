@@ -2,7 +2,9 @@
 
 Trust nobody's binary if you don't have to. Here's how to make your own.
 
-This turns the Python app into a standalone Windows program that runs on a machine with no Python installed. The in-game Workshop mod is built separately in ModBuddy from the source in `modbuddy/`, and isn't covered here.
+This turns the Python app into a standalone Windows program that runs on a machine with no Python installed. The in-game Workshop **mod** is built separately in ModBuddy from the source in `modbuddy/`, and isn't covered here.
+
+> 🎵 **Making a music pack needs none of this.** No SDK, no ModBuddy, no build at all — you copy a folder. See [Making a music pack](Making-a-music-pack).
 
 ---
 
@@ -104,7 +106,7 @@ Nuitka builds in `--standalone` mode — an exe plus everything it needs, in one
 | `helpers/ui_text.json` | every word the interface shows; missing, it falls back to printing internal names |
 | `helpers/dialogue.json` | everything the station says |
 | `audio/` + `audio/xipod_sfx.json` | the tuning sting, and the file that says which clip it is, **2.3 MB** |
-| `assets/banner.png` | the banner, 512 px |
+| `assets/xipod_icon.png` | the window and tray icon, 512 px square |
 | `assets/check_x.svg`, `assets/combo_arrow.svg` | loaded by `url()` from the stylesheet, so they have to be real files on disk — a missing tick is a tick box that looks identical ticked and unticked, with no error anywhere |
 | `manual/` | the whole manual, built from `wiki/`. Without it the Docs button has nothing to open |
 
@@ -133,7 +135,7 @@ Rules for keeping it that way:
   > *Careful:* `pip uninstall PySide6-Addons` deletes shared Qt DLLs that Essentials still needs. Reinstall with `--force-reinstall --no-deps` afterwards, or QtWidgets stops importing entirely.
 
 - ✂️ **`--noinclude-qt-translations`** drops Qt's `.qm` translation files; the app never calls `QTranslator`. This replaces a hand-written trimming step the old build file ran, which also dropped `opengl32sw.dll` (~20 MB, a software graphics fallback that was only ever a WebEngine concern). **Worth checking on your first Nuitka build** whether that DLL comes back — the trimming step went with the old build file, and nothing replaces that half of it.
-- 🖼️ The bundled banner is **`assets/banner.png`** — 512×512, 1.00 MB. Image files are named **one at a time** rather than by grabbing the whole folder, which is what keeps the rest of `assets/` out: the banners in there are 1.9–2.7 MB each and no build has any use for them.
+- 🖼️ The bundled icon is **`assets/xipod_icon.png`** — 512×512, 0.44 MB, downscaled from the 2048 px original. Image files are named **one at a time** rather than by grabbing the whole folder, and that is what keeps `assets/artwork/` out: the two full-size PNGs are 4.4 and 6.2 MB and the layered PSDs beside them are 16 and 50 MB. None of it is any use to a build, and an icon is never drawn anywhere near 2048 px.
 
 **The largest remaining block is `av.libs` — 62.6 MB across 25 files — and it genuinely can't be trimmed further.** `avcodec` hard-wires the video codec DLLs, so deleting any of them breaks `import av` outright. This is what an audio-only app is carrying:
 

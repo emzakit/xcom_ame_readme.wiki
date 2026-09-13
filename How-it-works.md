@@ -277,8 +277,9 @@ A handful of keys are deliberately config-file-only. They're not secret, they're
 | `audio/` | The tuning sting, plus the descriptor that declares it. It used to ship inside the Steam mod; it lives with the app now, because the mod is UnrealScript that never plays a sound and Steam overwrites the Workshop folder on every update |
 | `impulses/` | Your own impulse responses for the convolution reverb. Git-ignored on purpose — an empty folder is the ordinary case |
 | `modbuddy/` | The in-game Workshop mod (UnrealScript) — the watchers that spot where you are in the game, the cinematic watcher, the tactical watcher, and the developer-console commands |
-| `modbuddy/Template/` | ModBuddy project template for building your own music packs — a working station, a real ReadMe, and a commented reference descriptor |
-| `addon_projects/` | The music packs built in this repo, and the test pack the suite uses |
+| `modbuddy/Template/` | The old ModBuddy project template for music packs. Still on disk for the packs already built from it; **not** how you make one now — see the row below |
+| `releases/_addon_template/` | The music pack template, shipped in the download as `Music Pack Template/`. A folder you copy: no SDK, no ModBuddy, nothing to compile |
+| `addon_projects/` | The music packs authored in this repo, and the test packs the suite uses. Folders, not projects — there is nothing here to build |
 | `tests/` | Unit + integration tests (`python -m unittest discover -s tests`) |
 | `tools/` | Log-wrangling scripts — build a test log, scrub a real one, spool it back at the app, dry-run it |
 | `music/` | Your library — ships as a set of empty `STATE_*` folders, waiting to be filled |

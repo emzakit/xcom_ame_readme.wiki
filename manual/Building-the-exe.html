@@ -40,7 +40,10 @@
 </ul></nav>
 <main><h1 id="-build-it-yourself">🔨 Build it yourself</h1>
 <p>Trust nobody&#x27;s binary if you don&#x27;t have to. Here&#x27;s how to make your own.</p>
-<p>This turns the Python app into a standalone Windows program that runs on a machine with no Python installed. The in-game Workshop mod is built separately in ModBuddy from the source in <code>modbuddy/</code>, and isn&#x27;t covered here.</p>
+<p>This turns the Python app into a standalone Windows program that runs on a machine with no Python installed. The in-game Workshop <strong>mod</strong> is built separately in ModBuddy from the source in <code>modbuddy/</code>, and isn&#x27;t covered here.</p>
+<blockquote>
+<p>🎵 <strong>Making a music pack needs none of this.</strong> No SDK, no ModBuddy, no build at all — you copy a folder. See <a href="Making-a-music-pack.html">Making a music pack</a>.</p>
+</blockquote>
 <hr>
 <h2 id="-one-time-setup">🧰 One-time setup</h2>
 <p><strong>Python 3.13</strong>, and one clone.</p>
@@ -133,8 +136,8 @@ dist/AnarchyME_v&lt;version&gt;.zip</code></pre>
 <td style="text-align:left">the tuning sting, and the file that says which clip it is, <strong>2.3 MB</strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>assets/banner.png</code></td>
-<td style="text-align:left">the banner, 512 px</td>
+<td style="text-align:left"><code>assets/xipod_icon.png</code></td>
+<td style="text-align:left">the window and tray icon, 512 px square</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>assets/check_x.svg</code>, <code>assets/combo_arrow.svg</code></td>
@@ -170,7 +173,7 @@ dist/AnarchyME_v&lt;version&gt;.zip</code></pre>
 </blockquote>
 <ul>
 <li>✂️ <strong><code>--noinclude-qt-translations</code></strong> drops Qt&#x27;s <code>.qm</code> translation files; the app never calls <code>QTranslator</code>. This replaces a hand-written trimming step the old build file ran, which also dropped <code>opengl32sw.dll</code> (~20 MB, a software graphics fallback that was only ever a WebEngine concern). <strong>Worth checking on your first Nuitka build</strong> whether that DLL comes back — the trimming step went with the old build file, and nothing replaces that half of it.</li>
-<li>🖼️ The bundled banner is <strong><code>assets/banner.png</code></strong> — 512×512, 1.00 MB. Image files are named <strong>one at a time</strong> rather than by grabbing the whole folder, which is what keeps the rest of <code>assets/</code> out: the banners in there are 1.9–2.7 MB each and no build has any use for them.</li>
+<li>🖼️ The bundled icon is <strong><code>assets/xipod_icon.png</code></strong> — 512×512, 0.44 MB, downscaled from the 2048 px original. Image files are named <strong>one at a time</strong> rather than by grabbing the whole folder, and that is what keeps <code>assets/artwork/</code> out: the two full-size PNGs are 4.4 and 6.2 MB and the layered PSDs beside them are 16 and 50 MB. None of it is any use to a build, and an icon is never drawn anywhere near 2048 px.</li>
 </ul>
 <p><strong>The largest remaining block is <code>av.libs</code> — 62.6 MB across 25 files — and it genuinely can&#x27;t be trimmed further.</strong> <code>avcodec</code> hard-wires the video codec DLLs, so deleting any of them breaks <code>import av</code> outright. This is what an audio-only app is carrying:</p>
 <div class="tablewrap"><table>

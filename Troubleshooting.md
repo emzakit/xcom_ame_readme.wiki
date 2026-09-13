@@ -70,7 +70,7 @@ The snag: XCOM doesn't write that log as it goes. It saves the lines up and writ
 
 Two DJs, one microphone, neither backing down. Easy to fix.
 
-1. **Look in the comms log for "Can't find the installed Anarchy Music Engine mod folder".** That means the app doesn't know where the mod lives, so it can't quieten anything. Open the **Options** tab and set the **Workshop Folder** — that's where it looks. If you didn't install from the Workshop (you built it in ModBuddy, or copied it in by hand), set **XiPod Folder Override** to point straight at the mod folder instead.
+1. **Look in the comms log for "Can't find the installed Anarchy Music Engine mod folder".** That means the app doesn't know where the mod lives, so it can't quieten anything. Open the **Options** tab and set the **Workshop Folder** — that's where it looks. If you didn't install the mod from the Workshop (you built it yourself in ModBuddy, or copied it in by hand), set **XiPod Folder Override** to point straight at the mod folder instead. This is about the *mod*, not a music pack — packs need none of that.
 2. **Switching a part of the game on or off needs a game restart.** XCOM reads its settings once, when it starts, and won't be told otherwise — like a briefing that flatly refuses to update mid-mission. Somewhere you just switched on won't go quiet until the next session.
 3. **Running a music pack alongside this?** See [Known issues](#-known-issues) — you and the pack can still clash somewhere you've both got switched on.
 
