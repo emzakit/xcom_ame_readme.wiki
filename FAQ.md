@@ -1,80 +1,56 @@
 # ❓ Questions that keep coming in
 
-Same handful of questions, on repeat. Here they all are in one place, so I stop retyping the same answer.
+**Questions I've been asked more than once, answered properly in one place.** If yours isn't here, [Troubleshooting](Troubleshooting) covers the things that go wrong, and [Features](Features) covers what the buttons do.
+
+Right now there's one question on this page. It's the technical one people keep asking, so it gets a full answer rather than a shrug.
 
 ---
 
-## 🎛️ How does this compare with Wwise for resource efficiency?
+## 🎛️ Is this heavy on my PC compared with Wwise?
 
-**Short version: they aren't doing the same job, and the answer flips depending
-on whose money you're counting.**
+**Short answer: it costs the game almost nothing, and your desktop a bit of memory.** If that's all you wanted, you can stop here.
 
-**Wwise is a professional sound engine** that a game is built around. It runs
-*inside* the game and owns every noise the game makes. It's built for thousands
-of sounds a second: footsteps, gunfire tails, an alien snarling from behind you,
-music that changes in a split second.
+The longer answer is worth having, because the two things aren't really doing the same job — and the honest answer flips depending on whose money you're counting.
 
-Anarchy Music Engine is a radio station that happens to be listening to your game.
-It's a separate program that sits outside XCOM and plays records. Comparing the
-two is a bit like comparing a mixing desk with a bloke in a van, which — fair.
+**Wwise is a professional sound engine** that a game is built around. It runs *inside* the game and owns every noise the game makes. It's built for thousands of sounds a second: footsteps, gunfire tails, an alien snarling from behind you, music that changes in a split second.
+
+Anarchy Music Engine is a radio station that happens to be listening to your game. It's a separate program that sits outside XCOM and plays records. Comparing the two is a bit like comparing a mixing desk with a bloke in a van, which — fair.
+
+---
+
+## If you want to go deeper
 
 ### What the *game* pays: almost nothing
 
 This is the one where our design wins, and it wins by a mile.
 
-Our half inside XCOM is **thirteen small scripts** whose entire job is noticing
-where you are in the game and saying so out loud. Here is everything that
-happens when you move somewhere new, copied straight out of the mod
-(`XiPod_UISL_Shell.uc`, if you want to go and look):
+Our half inside XCOM is **thirteen small scripts** whose entire job is noticing where you are in the game and saying so out loud. Here is everything that happens when you move somewhere new, copied straight out of the mod (`XiPod_UISL_Shell.uc`, if you want to go and look):
 
 ```unrealscript
 class'XiPod_Settings'.static.SetCurrentScreen("SHELL_MENU");
 `log("XIPOD: STATE_SHELL_MENU");
 ```
 
-Setting one value, and printing one line of text. That's it. **XCOM holds none
-of our music in memory, sets nothing aside to play it with, runs no effects for
-us, and never reads a file on our behalf.** We can't be eating into the game's
-sound budget, because we never go near it.
+Setting one value, and printing one line of text. That's it.
 
-Wwise is the exact opposite, on purpose. Its sound files sit loaded and waiting,
-it sets aside room for however many noises might play at once, its effects run
-alongside the game's own sound work every few thousandths of a second, and big
-files are read off your disk by the game itself as they play. Every bit of that
-is money well spent when you're mixing a firefight — and every bit of it comes
-out of the game's pocket.
+**XCOM holds none of our music in memory, sets nothing aside to play it with, runs no effects for us, and never reads a file on our behalf.** We can't be eating into the game's sound budget, because we never go near it.
+
+Wwise is the exact opposite, on purpose. Its sound files sit loaded and waiting, it sets aside room for however many noises might play at once, its effects run alongside the game's own sound work every few thousandths of a second, and big files are read off your disk by the game itself as they play. Every bit of that is money well spent when you're mixing a firefight — and every bit of it comes out of the game's pocket.
 
 ### What the *machine* pays: Wwise would win comfortably
 
 We should be straight about this rather than flattering ourselves.
 
-Before we play a track we unpack it into raw sound, which takes roughly
-**10 MB of memory per minute of music**. An hour-long station rip would be about
-**657 MB** if we swallowed the lot in one go — which is exactly why we don't, and
-why Radio Mode works five minutes at a time. On top of that we're a whole
-separate program, with a window and everything needed to play and shape audio in
-it.
+Before we play a track we unpack it into raw sound, which takes roughly **10 MB of memory per minute of music**. An hour-long station rip would be about **657 MB** if we swallowed the lot in one go — which is exactly why we don't, and why Radio Mode works five minutes at a time. On top of that we're a whole separate program, with a window and everything needed to play and shape audio in it.
 
-Wwise would use a fraction of that for the same result. It keeps its audio
-squashed down and unpacks it in small pieces as it goes, it manages its memory
-properly, and its effects are hand-tuned by people who do this for a living. If
-your question is *how much of my RAM does this cost*, Wwise wins and it isn't
-close.
+Wwise would use a fraction of that for the same result. It keeps its audio squashed down and unpacks it in small pieces as it goes, it manages its memory properly, and its effects are hand-tuned by people who do this for a living. If your question is *how much of my RAM does this cost*, Wwise wins and it isn't close.
 
-The trade is deliberate. We spend the **desktop's** memory — which in 2026 is
-plentiful and sitting idle while a turn-based game thinks about its next move —
-so that we can spend none of the **game's**.
+**The trade is deliberate.** We spend the **desktop's** memory — which in 2026 is plentiful and sitting idle while a turn-based game thinks about its next move — so that we can spend none of the **game's**.
 
 ### Reaction time: Wwise wins, and we built around it
 
-Wwise reacts instantly. We react to a line turning up in a log file, so the
-fastest we can ever be is a few tenths of a second rather than a few
-thousandths.
+Wwise reacts instantly. We react to a line turning up in a log file, so the fastest we can ever be is a few tenths of a second rather than a few thousandths.
 
-For a radio station that mostly doesn't matter — you're picking a record for the
-next four minutes, not ducking a gunshot. Where it *does* bite is the thing we've
-documented rather than buried: a cinematic starts, XCOM stops writing to its log
-until the film's over, and the news of it arrives far too late to be any use.
-That's a real limit of listening to a log and no amount of cleverness fixes it.
-It's why the mod shouts *before* a cinematic starts instead of reacting when one
-does.
+For a radio station that mostly doesn't matter — you're picking a record for the next four minutes, not ducking a gunshot.
+
+Where it *does* bite is the thing we've documented rather than buried: a cinematic starts, XCOM stops writing to its log until the film's over, and the news of it arrives far too late to be any use. That's a real limit of listening to a log, and no amount of cleverness fixes it. It's why the mod shouts *before* a cinematic starts instead of reacting when one does.

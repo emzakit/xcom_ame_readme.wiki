@@ -1,6 +1,8 @@
 # 🎛️ Everything this thing does
 
-The full tour. Just want it working? [Home](Home) is four steps and you're done — this page is for everyone who wants to know what all the other buttons are for.
+**The full tour of every button in the app.** Read this when you've got it working and you want to know what the rest of it is for.
+
+Just want it playing? [Home](Home) is four steps and you're done.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_main_menu.png" alt="The whole window: title bar across the top, a fixed left rail of controls, and the tabbed settings panel filling the rest — here showing the Local Files tab" width="720">
@@ -38,13 +40,15 @@ Files. In folders. That's the whole thing — there's no clever bit hiding under
 
 Takes `.mp3`, `.ogg`, `.wav`, `.flac`, `.m4a`, `.opus`, `.wma`. **No converting, no renaming, no ffmpeg, no `.upk` file the size of a small moon.**
 
-**Six of those nine have a `_LOOP` twin** (`STATE_AVENGER_LOOP/` and so on) for one track you want repeating instead of a shuffle: shell menu, Avenger, Geoscape, squad select, explore and combat. Victory and Defeat don't get one — they're one-off jingles, they play once and stop, and there's nothing there to loop. Resistance Radio is what Radio Mode draws from and has no twin either.
+**Six of those nine have a `_LOOP` twin** (`STATE_AVENGER_LOOP/` and so on) for one track you want repeating instead of a shuffle: main menu, Avenger, Geoscape, squad select, explore and combat.
 
-> 🕳️ **Leave a folder empty and we get out of the way.** The **Music Modding System** — the other mod you need installed, MMS for short — or the game's own music takes it back over. Silence, where it happens, is a decision, not a bug we haven't caught yet.
+Victory and Defeat don't get one — they're one-off jingles, they play once and stop, and there's nothing there to loop. Resistance Radio is what Radio Mode draws from, and has no twin either.
+
+> 🕳️ **Leave a folder empty and we get out of the way.** **Music Modding System** — the other mod you need installed — or the game's own music takes it back over. Silence, where it happens, is a decision, not a bug we haven't caught yet.
 
 > ### 📁 Only these folders play on their own — and only at the top level
 >
-> Drop four tracks straight into `STATE_MISSION_COMBAT/` and all four play. Put one in `STATE_MISSION_COMBAT/` and three in `STATE_MISSION_COMBAT/heavy/`, and **only the one plays.** The other three aren't hidden or broken; nothing is looking in that subfolder.
+> Drop four tracks straight into `STATE_MISSION_COMBAT/` and all four play. Put one in `STATE_MISSION_COMBAT/` and three in `STATE_MISSION_COMBAT/heavy/`, and **only the one plays.** The other three aren't hidden or broken; nothing is looking in that inner folder.
 >
 > **The app tells you when that has happened**, once per scan, in the comms log:
 >
@@ -55,15 +59,15 @@ Takes `.mp3`, `.ogg`, `.wav`, `.flac`, `.m4a`, `.opus`, `.wma`. **No converting,
 > xipod_settings.json and call it whatever you like.
 > ```
 >
-> Two ways out, both perfectly good: **move the tracks up a level**, or **make a station of your own that points at your subfolder** and call it whatever you like — that's [how you'd build a station](The-format-clock), and it's how you'd get a "heavy combat" one in the first place.
+> Two ways out, both perfectly good: **move the tracks up a level**, or **make a station of your own that points at your inner folder** and call it whatever you like — that's [how you'd build a station](The-format-clock), and it's how you'd get a "heavy combat" one in the first place.
 >
 > Folders the app already knows about are never mentioned: the `STATE_` folders themselves, anything one of your own stations points at, an installed pack, and any folder you've handed to a DJ. Empty folders are ignored too — a warning you learn to scroll past is worth less than no warning.
 
 > ### 🎯 Fill the Avenger folders first. Think twice about the combat ones.
 >
-> **The strategy layer is where this design is at its best** — shell menu, Avenger, Geoscape, squad select, victory, defeat. Unambiguous places you sit in for minutes. It just works.
+> **The strategy layer is where this design is at its best** — main menu, Avenger, Geoscape, squad select, victory, defeat. Unambiguous places you sit in for minutes. It just works.
 >
-> **Combat and explore work too, but you may get results you didn't ask for.** A firefight isn't you walking into a new part of the game, and the sneaking/shooting switch isn't even ours — the app reads it out of **MMS's own log lines**, after the fact, off a disk. It can arrive late, twice, or for a moment of being spotted that came to nothing.
+> **Combat and explore work too, but you may get results you didn't ask for.** A firefight isn't you walking into a new part of the game, and the sneaking/shooting switch isn't even ours — the app reads it out of **Music Modding System's own log lines**, after the fact, off a disk. It can arrive late, twice, or for a moment of being spotted that came to nothing.
 >
 > So for the two mission folders, we honestly suggest **leaving them empty and using [Music Modding System music packs](https://steamcommunity.com/sharedfiles/filedetails/?id=757398474) instead.** That mod is required anyway, it's already the thing deciding when combat starts, and it doesn't have to tell us through a log file. [The reasoning in full](How-it-works#-where-this-works-well-and-where-it-doesnt).
 
@@ -75,11 +79,15 @@ Full breakdown in `music_readme.md`, in your music folder.
 
 **If you only try one thing on this page, make it this one.**
 
-Hit **Radio Mode** and the Avenger tunes into a station, with one twist that changes everything: **every track drops you in at a random point.** Nothing starts at the top, ever. It stops feeling like a playlist doing laps and starts feeling like a broadcast that's been running the whole time, whether you were in the room or not.
+Hit **Radio Mode** and the Avenger tunes into a station, with one twist that changes everything: **every track drops you in at a random point.** Nothing starts at the top, ever.
+
+It stops feeling like a playlist doing laps and starts feeling like a broadcast that's been running the whole time, whether you were in the room or not.
 
 ### 🍔 The thirty-second pitch
 
-Go find a **GTA radio station rip**. Long, unbroken, full of DJ banter and fake adverts. Drop it into `STATE_RESISTANCE_RADIO/`, flip Radio Mode on.
+1. Go find a **GTA radio station rip**. Long, unbroken, full of DJ banter and fake adverts.
+2. Drop it into `STATE_RESISTANCE_RADIO/`.
+3. Flip Radio Mode on.
 
 Now every trip back to the Avenger lands you somewhere new — mid-song, mid-ad-break, mid-rant about an energy drink that is absolutely, definitely not a real brand. It's ridiculous. It's the best thing on this list.
 
@@ -116,7 +124,7 @@ Three buttons decide what the Avenger actually pulls from:
 
 No menu to dig through. **Dip in and out of the Geoscape** — exactly like the original Resistance Radio worked. Every round trip reshuffles and drops you somewhere fresh.
 
-Prefer buttons? There are three other ways in, and none of them needs the desktop window: the [in-game overlay](#-the-in-game-overlay), the [global hotkeys](#-driving-it-without-the-window), and `XiPodNext` / `XiPodPrev` / `XiPodPlay` / `XiPodPause` typed into XCOM's own console.
+Prefer buttons? There are three other ways in, and none of them needs the desktop window: the [in-game overlay](#-the-in-game-overlay), the [keyboard shortcuts](#-driving-it-without-the-window), and `XiPodNext` / `XiPodPrev` / `XiPodPlay` / `XiPodPause` typed into XCOM's own console.
 
 ---
 
@@ -134,7 +142,9 @@ Measured the way Windows measures it, by poking the app every 20 milliseconds to
 
 ### The title bar
 
-It draws its own, so it doesn't look like a stray Windows dialog. Left to right: the name **ANARCHYME (XIPOD)**, the version, a red line saying **"Settings incomplete, app won't work"** when something's missing, then four buttons — **?**, **↻**, minimise, maximise, close. Drag it, snap it, resize it from any edge — it behaves like a normal window because it tells Windows which pixel is which.
+It draws its own, so it doesn't look like a stray Windows dialog. Left to right: the name **ANARCHYME (XIPOD)**, the version, a red line saying **"Settings incomplete, app won't work"** when something's missing, then four buttons — **?**, **↻**, minimise, maximise, close.
+
+Drag it, snap it, resize it from any edge — it behaves like a normal window because it tells Windows which pixel is which.
 
 | Button | Does |
 |---|---|
@@ -146,12 +156,12 @@ That red line deliberately doesn't say *what's* wrong. The Options tab says that
 ### Down the left
 
 - **The `-forcelogflush` readout**, checked every time you launch. Green means you're covered. Red means your music is about to talk over the next cinematic — and there's a **Fix it** button sitting right there for exactly that.
-- **▶ Launch Game** — starts XCOM. If it's pointed at XCOM's own exe, it slips in `-forcelogflush` for you.
+- **▶ Launch Game** — starts XCOM. If it's pointed at XCOM's own exe, it slips `-forcelogflush` in for you.
 - **Get Mod Launcher** — opens the Alternative Mod Launcher's download page. It's the better way to run a modded XCOM 2, because it keeps its own list of launch settings, so `-forcelogflush` gets set once and stays set.
 - **Radio Mode** and its Radio Source row — [the good bit](#-radio-mode).
 - **Tuning FX** — a short sweep across the band whenever a track starts part-way in rather than at its beginning. Landing mid-track is what tuning across a radio band sounds like, so that's what it marks. A track starting at 0:00 gets nothing. Click to switch it off.
 - **The player controls** — play/pause, next/previous, and the main volume.
-- **The on/off switches, one for each part of the game.** Switch one off and MMS hands that music straight back to the game. *(The switch itself works immediately; quietening the game's own music waits for the next launch, because XCOM reads its settings once at startup and refuses to be told otherwise mid-session.)*
+- **The on/off switches, one for each part of the game.** Switch one off and Music Modding System hands that music straight back to the game. *(The switch itself works immediately; quietening the game's own music waits for the next launch, because XCOM reads its settings once at startup and refuses to be told otherwise mid-session.)*
 - **App behaviour** — close-with-XCOM, shuffle your own music, and **Interface size**, a slider from **80% to 125%**. The app ships at 80% deliberately: it's a music player, not a cockpit. Restart to apply, and the label says so rather than hiding it in a tooltip.
 
   > Both ends of that slider were measured, not guessed — 125% is where the Effects tab starts pushing controls out of reach, and 80% is the smallest the overlay stays readable at. If you edit `ui_scale` in `xipod_config.json` by hand and go past either end, the app pulls it back inside a wider set of limits, so you can go further, you just can't break the window doing it.
@@ -165,7 +175,7 @@ That red line deliberately doesn't say *what's* wrong. The Options tab says that
 | Tab | What's on it |
 |---|---|
 | **Options** | Folder locations, and nothing else. Bad ones go red, good ones go green, right there in the box |
-| **Local Files** | Everything the app found, folder by folder — [the "did my drag-and-drop work?" tab](#-did-it-find-my-music) |
+| **Local Files** | Everything the app found, screen by screen — [the "did my drag-and-drop work?" tab](#-did-it-find-my-music) |
 | **Effects** | [Below](#-effects) |
 | **Addons** | [Music packs](#-music-addons) |
 | **Stations** | [Your own station — a name, your music, where it plays, and a DJ if you want one](Stations) |
@@ -175,7 +185,7 @@ That red line deliberately doesn't say *what's* wrong. The Options tab says that
 
 The panel opens on **Options**, so a broken setup is the first thing you see.
 
-> 🔎 **"Find my paths"** is the old wizard's whole job as a button. Set your Game Launcher / AML, press it, and it works out the rest — Workshop folder, game settings folder, and the addon testing folder. That last one lands on ModBuddy's output directory if you happen to have the XCOM 2 SDK installed for other modding, and on a folder beside the app if you don't; making a music pack needs neither. It never overwrites a folder you set yourself.
+> 🔎 **"Find my paths"** is the old wizard's whole job as a button. Set your Game Launcher / AML, press it, and it works out the rest — Workshop folder, game settings folder, and the addon testing folder. That last one lands on ModBuddy's output folder if you happen to have the XCOM 2 SDK installed for other modding, and on a folder beside the app if you don't; making a music pack needs neither. It never overwrites a folder you set yourself.
 
 It tucks into the **system tray** while you're playing. **Close XCOM and the music cuts out immediately**, then it lingers briefly in case you're relaunching through a mod launcher, and shuts itself down once that's gone too. Don't want that? Untick **Close me when XCOM closes**.
 
@@ -192,14 +202,14 @@ Nine cards, top to bottom:
 | **Arm** | **Arm test mode** / **Disarm**, a banner saying which file is being read, a live readout of where you are, what's playing and how it will change, and **Release the hold** for when a cinematic hold is stuck on |
 | **Transitions** | **From** and **To** dropdowns covering everywhere the app knows about, **Run**, and **Bounce** — back and forth ×2, ×4 or ×8, for shaking out a crossfade |
 | **Screens** | One button per place in the game and per `_LOOP` folder, plus the mission marker |
-| **What the game and MMS write** | The lines the game and MMS write themselves — engine startup, map loads, MMS's own sneaking/shooting/quiet chatter, a soldier being spotted — plus **Write 8 lines of noise**, for checking nothing matches when nothing should |
+| **What the game and MMS write** | The lines the game and Music Modding System write themselves — engine startup, map loads, its own sneaking/shooting/quiet chatter, a soldier being spotted — plus **Write 8 lines of noise**, for checking nothing matches when nothing should |
 | **Specific missions** | A handful of named missions and a named boss, for [pointing music at one mission or one enemy](The-format-clock#-scoring-the-battlefield) |
 | **Cinematics** | Mod cinematic on and off, a film starting and finishing, a film nobody has heard of, and **a whole film in one read** — the exact case `-forcelogflush` exists to prevent |
 | **Cues** | One button per event the mod can report: a soldier bleeding out, stabilised, down, unconscious, critical; a Chosen or Ruler arriving; last soldier standing; squad wipe; a kill; enemies sighted; area clear |
 | **Console verbs** | Every console command that can be sent, one button each — then **Verbs that take a value**, where `SET`, `CONFIG` and `STATION` get a row with dropdowns for the group, the key and the value, so a legal line is picked rather than typed |
 | **Scenarios** | Whole sessions, replayed line by line at 1×, 5×, 10×, 25× or 50×, with a **Stop** and a progress count |
 
-Under **Scenarios** sits **Replay a real session** — genuine captured `Launch.log`s. Those live in `helpers/test_logs/` and aren't packed into the exe, so in a release build that half is empty and says so. It's a from-source thing.
+Under **Scenarios** sits **Replay a real session** — genuine captured `Launch.log`s. Those live in `helpers/test_logs/` and aren't packed into the download, so in a release build that half is empty and says so. It's a from-source thing.
 
 It's always visible and always starts disarmed. Nothing is hidden behind a setting — while it's disarmed it writes nothing at all, so there's nothing to hide it from.
 
@@ -209,7 +219,7 @@ It's always visible and always starts disarmed. Nothing is hidden behind a setti
 
 ## 📋 Did it find my music?
 
-That is the entire question the **Local Files** tab answers, and it answers it by listing what the app actually holds — folder by folder, with a count on each and every track named underneath. A total sits at the top: *"30 tracks across 15 folders."*
+That is the entire question the **Local Files** tab answers, and it answers it by listing what the app actually holds — grouped by screen, with a track count on each and every track named underneath. A total sits at the top: *"30 tracks across 15 folders."*
 
 You drag files into a folder. You have no idea whether the app noticed. This is where you look.
 
@@ -217,13 +227,17 @@ You drag files into a folder. You have no idea whether the app noticed. This is 
 
 Folders show under plain-English names rather than their `STATE_` spelling — *Main Menu Music*, *Avenger Music Loop*, *Victory Sting*. Rename one in the `xipod_settings.json` beside your music and it's that name here too, because both are reading the same file. Fold a folder open to read the tracks in it.
 
+**A screen and its `_LOOP` twin sit together**, in one folding section named after the screen with that screen's whole track count on it. They're two halves of the same thing — one folder shuffles, the other repeats — and in a flat list they'd sit at opposite ends of a long scroll, so the one question you came to ask ("what have I got for the Avenger?") took two finds instead of one. Sections start open and the folder cards inside them start closed.
+
+**A screen where you're only using one of the two is still a single plain card.** A heading over one card is a box round a box: it costs you a click to reach something that was already on screen, and most of this page is screens with one folder in use.
+
 **Tracks from a pack are named as such.** Inside a folder, your own files sit under **Yours** and each pack's under that pack's own name, each with its own count. Two kinds and not three, and here's the rule that decides it: a heading is earned by a kind of track you can do something *different* with. Your own files you can move. A pack's files you switch off on the [Addons](#-music-addons) tab. There is no third kind.
 
 Folders you haven't put anything in yet don't get a card each — they're named on one line at the bottom, *"Nothing in these yet: …"*, which is a list you can read rather than fifteen empty boxes you have to scroll past.
 
 > 🔎 **The one-line diagnosis.** Music missing from somewhere in the game? Open this tab.
 >
-> **Not listed** → the app never saw the files. Check the music folder on **Options**, check the tracks are sitting directly in a `STATE_` folder rather than in a subfolder of one, then rescan — **Refresh** on the [Addons](#-music-addons) tab does one, so does `XiPodRescan` on the game console, and so does restarting.
+> **Not listed** → the app never saw the files. Check the music folder on **Options**, check the tracks are sitting directly in a `STATE_` folder rather than in a folder inside one, then rescan — **Refresh** on the [Addons](#-music-addons) tab does one, so does `XiPodRescan` on the game console, and so does restarting.
 >
 > **Listed but silent** → the files are fine and the fault is further along: that folder's on/off switch, its volume, or the game never telling the app where you are.
 
@@ -235,9 +249,9 @@ Folders you haven't put anything in yet don't get a card each — they're named 
   <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_effects.png" alt="The Effects tab: seven sub-tabs across the top, then What-plays and How-it-sounds boxes above ten groups of sliders" width="720">
 </p>
 
-<p align="center"><em>Shell Menu's page. Every control you can see belongs to this one tab — the Avenger's page is the same shape with its own numbers, and the two can sound nothing alike.</em></p>
+<p align="center"><em>Main Menu's page. Every control you can see belongs to this one tab — the Avenger's page is the same shape with its own numbers, and the two can sound nothing alike.</em></p>
 
-**Seven sub-tabs: one for each part of the game** — Shell Menu, Avenger, Geoscape, Battle, Squad Select — then **Presets** and **Extras**.
+**Seven sub-tabs: one for each part of the game** — Main Menu, Avenger, Geoscape, Battle, Squad Select — then **Presets** and **Extras**.
 
 That is new. There used to be a Per-State tab and a Global FX Sliders tab, and the sliders on the second one only did anything when the sound was set to Custom — so you could set the Avenger to Clean, drag every slider, and hear nothing change. Nothing said so.
 
@@ -253,7 +267,7 @@ Everything about one part of the game, on one page. Nothing on it belongs anywhe
 | **How it sounds here** | **Apply effects** tick box, **Sound:** dropdown, a line saying what that sound is, and **Save as…** |
 | The effects | Ten groups, fourteen sliders between them — [the rack](#the-rack) |
 
-**Geoscape, Squad Select and Shell Menu also get "No music here? Use my Avenger music instead."** It only does anything if that folder is empty — drop one track in and it plays that instead, straight away. Volume and sound stay that tab's own.
+**Geoscape, Squad Select and Main Menu also get "No music here? Use my Avenger music instead."** It only does anything if that folder is empty — drop one track in and it plays that instead, straight away. Volume and sound stay that tab's own.
 
 **Battle also carries the two halves of a mission and the two jingles**, because that is where they belong: sneaking and shooting are two halves of the same thing, and Victory and Defeat are how it ends.
 
@@ -295,9 +309,11 @@ Two of the groups have a tick box above them — **Make it sound like a radio** 
 
 ### Real room
 
-**Fuzzy**, **Crunch** and the rest are fakes. **Real room** isn't — it plays your music inside a recording of a real building.
+**Fuzzy**, **Crunch** and the rest are fakes. **Real room** isn't — it plays your music inside a recording made in a real building.
 
-You supply the buildings. Drop room recordings into an `impulses/` folder beside the app and they turn up in the **Which room** dropdown next to the slider, named from your own filenames — `irconv_cathedral.wav` reads as *Cathedral*. Takes `.wav`, `.aiff`, `.aif` and `.flac`. **No files, no rooms:** none ship with the app, and until you put one there the slider does nothing.
+You supply the buildings. Drop room recordings into an `impulses/` folder beside the app and they turn up in the **Which room** dropdown next to the slider, named from your own filenames — `irconv_cathedral.wav` reads as *Cathedral*. Takes `.wav`, `.aiff`, `.aif` and `.flac`.
+
+**No files, no rooms:** none ship with the app, and until you put one there the slider does nothing.
 
 The dropdown starts on **Off**, and Off means off — nothing happens until you pick a room yourself. Pick one per tab; go back to Off whenever you like. If a room you picked later disappears out of the folder, that music plays without one and the comms log says which file went missing, rather than quietly swapping you into a room you never chose.
 
@@ -319,9 +335,9 @@ The other thing on Extras gets a heading of its own below: [your own plugin](#yo
 
 ### Your own plugin
 
-On the **Extras** tab. There's a VST3 slot at the very end, after the echo — every slider above shapes the sound before your plugin ever hears it. **Load VST…** points it at a file, **Clear** empties the slot.
+On the **Extras** tab. There's a slot for an audio plugin — a VST3 — at the very end, after the echo. Every slider above shapes the sound before your plugin ever hears it. **Load VST…** points it at a file, **Clear** empties the slot.
 
-> ⚠️ **A VST3 is a program, not a settings file** — loading one runs somebody else's code inside this app. Use plugins from the people who made them, and expect your antivirus to take more interest in this app once you do.
+> ⚠️ **A plugin is a program, not a settings file** — loading one runs somebody else's code inside this app. Use plugins from the people who made them, and expect your antivirus to take more interest in this app once you do.
 
 A plugin that won't load is skipped, the music carries on without it, and the comms log says what the plugin complained about.
 
@@ -360,8 +376,8 @@ Four pages:
 |---|---|
 | **Tracks** | The chosen station's track list |
 | **Effects** | Volume, sound and effects for each part of the game |
-| **Addons** | Your music packs — tick them on or off the list |
-| **Options** | The hotkey, the edge tab and the tuning sting |
+| **Addons** | Your music packs, under the same three headings the desktop tab uses — **Soundtracks**, **Stations**, **DJs** — with a tick box on each |
+| **Options** | The keyboard shortcut, the edge tab and the tuning sound |
 
 **One thing isn't on that list: a DJ pack that hasn't got a station yet.** A presenter with no records used to sit in the list like any other station, and tuning to one announced them by name and then played a shuffle underneath — somebody else's music wearing their name. Give them a station with something to play, over on [Stations](Stations), and they appear straight away.
 
@@ -387,15 +403,26 @@ Someone builds a music pack, you subscribe on the Workshop, **it just appears.**
 
 The tab lists everything you're subscribed to — author, genre tags, description, track count, and which parts of the game the pack actually has music for — with a switch beside each one.
 
+**There are three kinds of pack, and the list is sorted into a section for each:**
+
+| | |
+|---|---|
+| **Soundtracks** | Plays in the background and follows the screen you're on. You never tune to one, and most packs are this by default |
+| **Stations** | Sits on the dial. You tune to it by name and it stays put while you move around the game |
+| **DJs** | A presenter and no music at all — they do their show over *your* records. You don't tune to a DJ; you pick one as the DJ on a station of your own, over on [Stations](Stations) |
+
+**Each heading folds, and carries its own count** — *3/5 enabled*, being how many of that section's packs are switched on out of how many it holds. It keeps up as you flick switches, without the list rebuilding underneath you and scrolling you back to the top. Sections start open and the pack cards inside them start closed, so you land on three headings rather than a wall of descriptions. A heading with nothing under it isn't drawn at all: with no DJ packs installed you see two sections, not three with one of them apologising.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/img_addons.png" alt="The Addons tab: sort and genre dropdowns, Enable all and Disable all, then one folding row per pack with a tick box, a badge saying where it came from, and its track count" width="720">
 </p>
 
 <p align="center"><em>One row per pack, folded up. The badge to the right of the name says where it came from — grey <strong>Workshop Folder</strong> for the ordinary case, amber <strong>TEST</strong> for one out of your addon testing folder. The count at the bottom left is how many are switched on.</em></p>
 
-> 🚚 **Nothing gets copied to your drive.** Tracks play straight out of the workshop folder Steam already put them in. That's deliberate: a station-rip pack can run to gigabytes, and once its files are sitting in your own music folder there's no telling them apart from yours — which means no way to switch the pack back **off** again.
+> 🚚 **Nothing gets copied to your drive.** Tracks play straight out of the Workshop folder Steam already put them in. That's deliberate: a station-rip pack can run to gigabytes, and once its files are sitting in your own music folder there's no telling them apart from yours — which means no way to switch the pack back **off** again.
 
 - Sort by name, genre or track count; narrow it down to one genre.
+- **A Show box — All, On or Off — sits beside those two.** The headings already say what kind each pack is, so the question left over is what you've actually got running.
 - **Enable all / Disable all** for quickly comparing a new pack against your own music.
 - **There's no Save button.** Flick a switch and it's saved, and your music rechecked, about half a second later — one save and one check however many you flick, so "Enable all" doesn't cost you a check per pack.
 - **Refresh** goes and looks for packs that weren't there when the tab was built — a subscription you just made, a folder you just dropped in — and rechecks your music so anything it finds actually plays. No restart, no reopening anything.
@@ -405,31 +432,29 @@ The tab lists everything you're subscribed to — author, genre tags, descriptio
 
 The Workshop isn't the only way in any more. **Unzip a pack folder straight into your music folder** and it's listed alongside the subscribed ones, with its own switch, exactly as though you'd subscribed to it.
 
-For this to work the pack needs an `"id"` line in its own settings file. A folder name isn't good enough: unzip it as *RadioPack (1)* because there was already one, or rename it to something readable, and a name-based id would change under you — so a pack you'd switched *off* would come back on. An id written into the pack travels with it.
+For this to work the pack needs an `"id"` line in its own settings file. A folder name isn't good enough: unzip it as *RadioPack (1)* because there was already one, or rename it to something readable, and an id based on the name would change under you — so a pack you'd switched *off* would come back on. An id written into the pack travels with it.
 
 **Every card says where its pack came from**, so three places never leave you guessing: *Workshop Folder* in muted grey for the ordinary case, and *Music Library Folder* or **TEST** in amber for the two that didn't come from Steam and might need something doing about them.
 
 ### 📻 Hear what it's for
 
-<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3798401376">
-  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_covers/mod_resistance_radio.jpg" align="left" width="120" hspace="14">
+<a href="https://steamcommunity.com/workshop/filedetails/?id=3785517540">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/xipod_artwork.png" align="left" width="120" hspace="14">
 </a>
 
-**[Resistance Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=3798401376)** — seven stations on the dial, including the Resistance Podcast: two hosts talking about life under ADVENT.
+**[The addon collection](https://steamcommunity.com/workshop/filedetails/?id=3785517540)** — soundtracks, stations and DJs, all free, all built with this app.
 
-Radio mixes from well-known games, chat shows and long-form talk, all written for the Avenger, and the pack [Radio Mode](#-radio-mode) was built around. Switch Radio Mode on with it and you tune in mid-sentence rather than at the top of an episode, which is the entire effect in one subscribe.
+Subscribe to whatever sounds good and it turns up in the **Addons** tab on its own — nothing to unzip, nothing copied onto your drive.
 
-[**Full collection of addons -->**](https://steamcommunity.com/workshop/filedetails/?id=3785517540)
+**Want one thing to start with? Take Resistance Radio.** Seven stations on the dial, and it's the pack [Radio Mode](#-radio-mode) was built around: switch Radio Mode on with it and you tune in mid-sentence rather than at the top of an episode, which is the entire effect in one subscribe.
 
 <br clear="left">
-
-More packs are linked from the [Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3796844123).
 
 ### Making your own
 
 **Make a Pack** (on this tab) opens the walkthrough: **[Making a music pack](Making-a-music-pack)**.
 
-**No SDK, no ModBuddy, nothing to compile.** A pack is a folder you copy. `Music Pack Template` sits in the folder you unzipped the app into: rename it, drop your music in, fill in a few lines of JSON. Uploading is the [Alternative Mod Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=1134322341)'s job, and a pack needs no enabling in any mod launcher — players switch it on right here in the Addons tab.
+**No SDK, no ModBuddy, nothing to compile.** A pack is a folder you copy. `Music Pack Template` sits in the folder you unzipped the app into: rename it, drop your music in, fill in a few lines of settings. Uploading is the [Alternative Mod Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=1134322341)'s job, and a pack needs no enabling in any mod launcher — players switch it on right here in the Addons tab.
 
 > ⚠️ Publishing a pack means uploading audio to Steam **under your own account**, so what's in it is on you. Your own music, or something you've been explicitly allowed to share. The guide leads with this for a reason.
 
@@ -441,9 +466,9 @@ Only want an album scoring your own campaign, nothing more? **You don't need a p
 
 Two ways to work it while the game is in front of you — three, counting the [overlay](#-the-in-game-overlay).
 
-### Global hotkeys
+### Keyboard shortcuts
 
-Registered with Windows when the app starts, so they work whatever the game is doing — exclusive fullscreen included, which is the one place the overlay can't help you.
+Claimed from Windows when the app starts, so they work whatever the game is doing — exclusive fullscreen included, which is the one place the overlay can't help you.
 
 | Key | Does |
 |---|---|
@@ -454,7 +479,7 @@ Registered with Windows when the app starts, so they work whatever the game is d
 
 Media keys work too — write `MediaPlayPause`, `MediaNext` or `MediaPrev` — but they're deliberately **not** the defaults. Claiming a media key takes it from your entire desktop, and that includes every other music player you own — press Next expecting one of those and you'll be skipping a track in here instead.
 
-There's no button for recording a new one, because the overlay is built never to take focus and so can never receive the keystroke you'd be typing at it. Edit `xipod_config.json` beside the exe instead. Leave one blank and the app doesn't claim it at all. If something else already owns a key, the comms log says so and names what still works.
+There's no button for recording a new one, because the overlay is built never to take focus and so can never receive the keystroke you'd be typing at it. Edit `xipod_config.json` beside the app instead. Leave one blank and the app doesn't claim it at all. If something else already owns a key, the comms log says so and names what still works.
 
 ### The game's own console
 
@@ -473,7 +498,7 @@ Eighteen commands. Type **`XiPod`** (or `XiPodHelp`) in XCOM's console and it pr
 
 Presets are named, not numbered. `XiPodPresetSave Dusty AM` is one preset called *Dusty AM* — the rest of the line is the name, spaces and all.
 
-Folders, the game path, the hotkeys and your VST choice are deliberately **not** reachable from the console. A game console is not the place to be repointing an app at a file.
+Folders, the game path, the keyboard shortcuts and your plugin choice are deliberately **not** reachable from the console. A game console is not the place to be repointing an app at a file.
 
 **[Full reference, with every option and every legal value →](Console-commands)**
 
@@ -485,7 +510,23 @@ Folders, the game path, the hotkeys and your VST choice are deliberately **not**
 
 The app checks for a newer build when it starts, and can install it itself. There's also a **↻** button on the title bar, and an **Updater** tab, for whenever you'd rather ask than wait.
 
-**The check happens in the background and it never interrupts you.** No pop-up, no "an update is available" box stealing your click. What you get is a red dot on the **Updater** tab and a line in the status list; the offer sits there until you deal with it. If the check fails — no network, a page it couldn't read — the startup check says nothing at all, and the **↻** button is the one that reports it, because you asked.
+### Steam brings you the zip
+
+**The app is a Workshop item of its own now** — **[Anarchy Music Engine (XIPOD: Binaries)](https://steamcommunity.com/sharedfiles/filedetails/?id=3801304028)**, which is where a new build goes up first. Subscribe and Steam downloads it the way it downloads a mod: no browser warnings, nothing to click past. It adds nothing to the game on its own — it's a folder with a zip in it, and there's nothing to enable in any mod launcher.
+
+**That's delivery, not updating, and the difference matters.** Steam puts the zip on your drive and stops there. Everything below this — the startup check, the **↻** button, **Install**, **Go back to v…** — is the app's own updater, which reads the shared Drive folder it always has and knows nothing about Steam. Take whichever route suits you.
+
+> ⚠️ **Unzip it somewhere of your own and run it from there.** Documents, your desktop, a games folder — anywhere but where Steam put it. **Steam owns the Workshop folder and replaces everything in it every time the item updates**, so an app living there would have its settings and saved sounds wiped out by the next version going up. Copy it out first and that can't happen.
+>
+> To find the zip: right-click **XCOM 2** in Steam → **Manage** → **Browse local files**, which opens `steamapps\common\XCOM 2`. Go **up two folders** to `steamapps`, then into `workshop\content\268500\3801304028`.
+
+> 🕐 **Just published and you can't see it?** Steam only refreshes Workshop items for games you have installed, and it usually does it when the game launches. Start XCOM once, then look again.
+
+### The app's own updater
+
+**The check happens in the background and it never interrupts you.** No pop-up, no "an update is available" box stealing your click. What you get is a red dot on the **Updater** tab and a line in the status list; the offer sits there until you deal with it.
+
+If the check fails — no network, a page it couldn't read — the startup check says nothing at all, and the **↻** button is the one that reports it, because you asked.
 
 When you do open it, it names the version you're on and the version on offer, and gives you three buttons:
 
@@ -501,7 +542,7 @@ When you do open it, it names the version you're on and the version on offer, an
 
 - 🛡️ **Nothing is ever overwritten.** The old failure isn't patched, it's impossible now.
 - ↩️ **The old version stays**, complete and working, with a `HOW_TO_REVERT.txt` inside. Delete the folder whenever you want the space back — nothing needs it hanging around.
-- ⏮️ **There's a button for it now too.** The Updater tab carries **Go back to v…**, named after whatever's actually in the backup folder rather than a bare "Revert". It asks first, then restarts you on the old version. Settings, presets and music are left alone, and the version you were on is kept, so you can come forward again without downloading anything.
+- ⏮️ **There's a button for it now too.** The Updater tab carries **Go back to v…**, named after whatever's actually in the backup folder rather than a bare "Revert". It asks first, then restarts you on the old version. Settings, saved sounds and music are left alone, and the version you were on is kept, so you can come forward again without downloading anything.
 - 📦 **Your settings and music never move.** They sit beside the app and work fine with either version.
 - 🔍 **Downloads get checked before anything's touched** — every build ships a fingerprint for each file.
 - 🛟 **A failed update puts everything back** the way it was, and tells you so.
@@ -509,6 +550,10 @@ When you do open it, it names the version you're on and the version on offer, an
 
 Don't want any part of it? Untick **Check for updates when Anarchy Music Engine starts**.
 
-> 🤨 **Updated and nothing looks different?** Right-click `AnarchyME.exe` → Properties → Details and check the version. If it hasn't moved, [grab the zip](https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA) and unzip it by hand — that always works. There's an `update_manually.bat` in the app folder that opens the right page for you. It's also the one to reach for if a bad update stops the app starting at all, because a button inside the app is no use then.
+> 🤨 **Updated and nothing looks different?** Right-click `AnarchyME.exe` → Properties → Details and check the version. If it hasn't moved, grab the zip and unzip it by hand — that always works.
+>
+> It's in the [Workshop Binaries item](https://steamcommunity.com/sharedfiles/filedetails/?id=3801304028) if you're subscribed, sitting in `steamapps\workshop\content\268500\3801304028`, and in the [Drive folder](https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA) if you'd rather not go near Steam for it. Same zip either way. Unzip it somewhere of your own rather than running it out of the Workshop folder, for the reason [above](#steam-brings-you-the-zip).
+>
+> There's an `update_manually.bat` in the app folder that opens the Drive folder for you. It's the one to reach for if a bad update stops the app starting at all, because a button inside the app is no use then — and because a plain batch file still works when nothing else in the folder does.
 
 Running from source? It'll just mention the new version and leave the rest to `git pull`.

@@ -1,1 +1,1 @@
-Anarchy Music Engine · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3796844123) · [Report a bug](https://github.com/emzakit/xcom_ame_readme/issues) · MIT licensed · *Vigilo Confido*
+Anarchy Music Engine · [Get it on Steam](https://steamcommunity.com/workshop/filedetails/?id=3801328303) · [Report a bug](https://github.com/emzakit/xcom_ame_readme/issues) · MIT licensed · *Vigilo Confido*
