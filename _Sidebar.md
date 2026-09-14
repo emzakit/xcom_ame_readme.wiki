@@ -13,8 +13,7 @@
 - [Programme a station](The-format-clock)
 - [Make a music pack](Making-a-music-pack)
 - [Stations](Stations)
-
-- [What's new](Changelog) — *every release, and its checksums*
+- [Changelog](Changelog) — *every release, and its checksums*
 
 **🔧 For the curious**
 - [How it works](How-it-works)
