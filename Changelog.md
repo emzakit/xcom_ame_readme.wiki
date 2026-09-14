@@ -25,6 +25,120 @@ doesn't matter.
 
 <!-- releases below, newest first -->
 
+## v2.0.3
+
+Radio stations play again, the music stops jumping, and there is an update
+button that does the looking for you.
+
+
+**RADIO STATIONS WIRED TO A SCREEN NOW ACTUALLY PLAY**
+If you made a station pack the way the guide describes -- your music in
+folders named after your STATIONS rather than after parts of the game, and
+each station told which screen it belongs to -- it played nothing at all.
+Not on the screen it named, not anywhere.
+
+It would still play if you pressed Play and forced it, which made it look
+like a problem with the buttons. It was not. Arriving at a screen, and
+tuning by name, both checked whether that screen had any loose music files
+on it first -- and a station pack deliberately has none, because its music
+is organised by station. So the app gave up before it ever looked at your
+stations.
+
+Both halves of the rule work now: put your files in the state folders, OR
+name the screen in your settings file. Either is enough.
+
+This also means the app correctly tells Music Modding System that it has
+those screens covered, so you will not get two soundtracks playing over each
+other on them.
+
+
+**A SCREEN YOU SWITCHED OFF NOW SAYS SO**
+Switching a part of the game off means "leave this one alone" -- the app
+stands down and XCOM's own music plays there. That is on purpose, and it is
+very easy to do by accident and then wonder why one screen is silent.
+
+The log now says which screen is switched off and where to turn it back on,
+once, instead of only the in-character line that never named either.
+
+
+**THE MUSIC NO LONGER JUMPS AFTER A DJ TALKS**
+When a station's DJ or a cue played over the music, the music ducked under
+it -- correct -- and then came back at FULL volume instead of at yours. If
+your volume was set to anything less than maximum, and it is by default, the
+music surged every time a cue finished and sat there until the next screen
+change put it right.
+
+It reads like the rest of the game ducking away, because that is what a
+sudden jump in one sound does to everything around it. Several people
+described it as gunshots and dialogue dipping in and out. Nothing was ever
+being done to the game's audio -- the app has never had any way to touch it --
+it was our own music getting louder.
+
+It now comes back exactly where it was, and it follows your per-screen
+volume too, which it never did before.
+
+
+**VICTORY AND DEFEAT HAVE THEIR OWN EFFECTS, AND THEY ARE CLEAN**
+The two little stings that play when a mission ends had no slot of their own
+under Effects, so they borrowed the Avenger's -- radio crackle, big-room
+reverb and all. A one-second fanfare wearing the hangar's sound is not what
+anyone picked, and it stood out badly.
+
+They each have their own slot now, and out of the box they sound like Squad
+Select does: clean, no effects. That is the setting you were almost certainly
+expecting the whole time. If you want them dirty, they are yours to dirty --
+Effects > Victory and Effects > Defeat.
+
+Loop and Random Start are not offered on them. A sting plays once, start to
+finish, so neither ever meant anything there.
+
+
+**THE GEOSCAPE IS CLEAN OUT OF THE BOX TOO**
+It was carrying a preset nobody chose. Same correction, same reason: the
+world map is not the inside of the Avenger, and it should not sound like it.
+
+Only the defaults moved. Anything you set yourself is untouched.
+
+
+**AN UPDATE BUTTON, AT THE BOTTOM LEFT**
+Under Music Folder. It says "Check for Updates" until there is one, and then
+it says so and names the version. Press it and you are taken straight to it.
+
+It looks in two places, in this order:
+
+* The Steam Workshop item that carries the app. Steam has already downloaded
+  it, so there is nothing to fetch, it works with the connection down, and
+  the app can check the file against the checksum published beside it before
+  installing anything.
+* The Google Drive folder, exactly as before, for anyone not subscribed --
+  people who downloaded the zip by hand, or unsubscribed, or run from source.
+
+If the first one has nothing to say, for any reason at all, the second one
+answers. Neither depends on the other.
+
+
+**ALSO**
+* The instructions on both Workshop pages have been rewritten from scratch to
+  be much easier to follow, with numbered steps and plainer words.
+* The manual and the wiki have had the same treatment, including a new
+  section for "only one part of the game has music".
+* Every release's notes and checksums now live on one page on the wiki, and
+  everything else links to it.
+* A station name written in the wrong half of a settings file used to be
+  ignored without a word. The app now says so and names the station.
+
+### Checksums for this build
+
+**[Scan report for this build's exe](https://www.virustotal.com/gui/file/28be628579a944bb4263876431273d70385481c918ecf9b01b99a7ac1fda35db)**
+
+| | |
+|---|---|
+| Download | `AnarchyME_v2.0.3.zip` |
+| Size | 80,597,972 bytes (77 MB) |
+| Zip checksum (SHA-256) | `26c102e030fcedc8c9d1e1a44dd7e3082a2eb980aab726e35c21615269eae87d` |
+| `AnarchyME.exe` checksum (SHA-256) | `28be628579a944bb4263876431273d70385481c918ecf9b01b99a7ac1fda35db` |
+
+
 ## v2.0.2
 
 The big one: a station you tune to stays where it belongs.
