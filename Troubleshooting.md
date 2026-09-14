@@ -8,6 +8,7 @@ Find your problem below and jump straight to it.
 - [Two soundtracks at once](#-two-soundtracks-at-once)
 - [The app says "Waiting for XCOM..."](#-the-app-says-waiting-for-xcom-while-youre-clearly-playing)
 - [No music at all](#-no-music-at-all)
+- [Only ONE part of the game has music](#-only-one-part-of-the-game-has-music--everything-else-is-silent)
 - [Some of my music never plays, and the rest is fine](#-some-of-my-music-never-plays-and-the-rest-is-fine)
 - [My DJ is on air and playing nothing](#-my-dj-is-on-air-and-playing-nothing)
 - [The room effect doesn't do anything](#-the-room-effect-doesnt-do-anything)
@@ -177,6 +178,47 @@ Work down this list. It's nearly always number 1 or number 4.
 > ⚠️ **Start the app first, then XCOM.** That track list is handed over once, when the game launches, and can't be handed over again. If `XiPodStates` says there's no list, that's usually all this is — and it says so itself.
 
 Still nothing? **The comms log will usually tell you exactly why.** JAX is remarkably vocal about having nothing queued to play.
+
+---
+
+## 🔕 Only ONE part of the game has music — everything else is silent
+
+If the Avenger plays and the Geoscape doesn't, or one screen works and six
+don't, this is almost certainly it, and it is not a fault:
+
+**That part of the game is switched off.**
+
+Each of the seven parts has its own on/off switch. Switched off means *"leave
+this one alone"* — the app deliberately stands down and lets XCOM's own music
+play there. That is a feature, and it is easy to turn on by accident while
+you're trying things out.
+
+> 🧑‍🔧 **This caught the person who wrote the app.** He had six of seven
+> switched off, heard nothing but the Avenger, and spent an evening convinced a
+> music pack was broken. The pack was fine. If it can happen to him it can
+> happen to anyone, which is why this section exists.
+
+**How to tell in five seconds.** Look at the comms log when you arrive on a
+silent screen. A switched-off screen says so twice:
+
+```
+JAX: Faders down on state_geoscape. Not our shift.
+'state_geoscape' is switched OFF, so XCOM's own music plays there and
+nothing of yours will. Turn it back on with the screen's tick box in
+Effects, or in the mod's settings in-game.
+```
+
+That second line names the screen and the cure. If you see it, you've found
+your answer.
+
+**How to fix it.** Tick the screen back on — the seven switches are down the
+left of the main window, and the same switches are in the mod's settings
+in-game. Then restart XCOM, because the list is handed over at launch.
+
+> **This is not the same as an empty folder.** An empty folder says *"I have
+> nothing for this screen"* and the log says `No tape for state_geoscape`. A
+> switched-off screen says *"don't play here at all"* — and it stays silent
+> even when the folder is full, which is what makes it so confusing.
 
 ---
 
