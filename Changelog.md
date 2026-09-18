@@ -25,6 +25,43 @@ doesn't matter.
 
 <!-- releases below, newest first -->
 
+## v2.1.1
+
+The Resistance Radio stations bring their own DJs.
+
+
+**THE DJS ASSIGN THEMSELVES**
+The Resistance Radio Remade pack has four stations and no voices. The four DJ
+packs -- Roy Hollis, Boom-Bap Steele, Roxy and Valentine Sable -- have voices
+and no music. They were written for each other, so they now find each other:
+subscribe to the pack and to any of the DJs, and each one turns up already
+hosting the station they were written for.
+
+Nothing else in the app works this way, and nothing else needs to. Every other
+pack still leaves it to you -- make a station in the Stations tab, point it at
+a folder, pick a DJ -- because every other pairing is yours to choose. This one
+has a right answer.
+
+A DJ you are not subscribed to is skipped, and that station simply plays with
+nobody talking over it. Anything you change afterwards stays changed: the app
+only ever fills in a station that is not there, and never touches one you have
+renamed, re-pointed or given to somebody else.
+
+They are on out of the box. Turn them off in the Stations tab if you would
+rather do the pairing yourself.
+
+### Checksums for this build
+
+**[Scan report for this build's exe](https://www.virustotal.com/gui/file/ef63f4fdd06828065fcfe52ddc20239ac8bf91480a6f5c50a637351fc2a3d607)**
+
+| | |
+|---|---|
+| Download | `AnarchyME_v2.1.1.zip` |
+| Size | 80,748,971 bytes (77 MB) |
+| Zip checksum (SHA-256) | `dc9a0024a095ee1a1162228edb1ec83113b5410509a3e11ac2fa5e475c8f57a4` |
+| `AnarchyME.exe` checksum (SHA-256) | `ef63f4fdd06828065fcfe52ddc20239ac8bf91480a6f5c50a637351fc2a3d607` |
+
+
 ## v2.1.0
 
 Music Modding System packs can now be turned into XIPOD packs.
