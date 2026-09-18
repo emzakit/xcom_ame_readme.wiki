@@ -25,6 +25,47 @@ doesn't matter.
 
 <!-- releases below, newest first -->
 
+## v2.1.2
+
+Fixes for v2.1.1, and a note about the overlay.
+
+
+**THE OVERLAY NEEDS BORDERLESS WINDOW, AND NOW IT SAYS SO**
+If XCOM 2 is running in fullscreen, the in-game overlay cannot appear at all.
+The music plays, everything else works, and the overlay simply never shows --
+which looks exactly like something being broken.
+
+There is a line in the left-hand column now, under the launch-flag strip,
+saying so. It is always there rather than something the app tries to detect:
+the display mode lives in the game's own settings and can change between
+launches without this app hearing about it, so a line that claimed to know
+would be wrong half the time.
+
+
+**THE RESISTANCE RADIO STATIONS APPEARED TWICE**
+Each of the four showed up once as a station from the pack and once as a
+station with its DJ attached. Now there are four, each with its presenter.
+
+Turning the DJs off used to remove the four stations along with them. It does
+not any more -- the stations stay, they just play with nobody talking over
+them.
+
+
+**A FIRST RUN WITH NO SETTINGS FILE**
+v2.1.1 could fail to start on a machine that had no settings file yet. Fixed.
+
+### Checksums for this build
+
+**[Scan report for this build's exe](https://www.virustotal.com/gui/file/db3f30ccbc8b5fc0bf83c2a7f940c86cfd6c63f77d3529ac8c0b10f583fd7438)**
+
+| | |
+|---|---|
+| Download | `AnarchyME_v2.1.2.zip` |
+| Size | 80,751,462 bytes (77 MB) |
+| Zip checksum (SHA-256) | `2db076adb9b7f1721a53c225dddc2cd9806f2a7ffd11990211d762bc78d6b4d9` |
+| `AnarchyME.exe` checksum (SHA-256) | `db3f30ccbc8b5fc0bf83c2a7f940c86cfd6c63f77d3529ac8c0b10f583fd7438` |
+
+
 ## v2.1.1
 
 The Resistance Radio stations bring their own DJs.
