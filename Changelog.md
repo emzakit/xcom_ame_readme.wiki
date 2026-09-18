@@ -25,6 +25,69 @@ doesn't matter.
 
 <!-- releases below, newest first -->
 
+## v2.1.0
+
+Music Modding System packs can now be turned into XIPOD packs.
+
+
+**TURN AN MMS PACK INTO ONE OF YOURS**
+There are years of Music Modding System soundtracks on the Workshop, and until
+now none of them could be used here -- their music is locked inside Unreal
+package files rather than sitting in folders.
+
+There is an MMS tab now. It finds the MMS packs you are subscribed to, and
+converts the ones you pick into ordinary XIPOD music packs: real audio files in
+real folders, listed on the Addons tab like anything else. Once converted, a
+pack is yours -- per-screen volume, effects, loop, the lot.
+
+It reads the pack's own settings to work out what belongs where, so the main
+menu music lands on the main menu and the combat music lands in combat. It does
+not guess: anything the pack's settings do not account for is left out and
+named, so you can see what was skipped and why.
+
+You do not need Music Modding System installed, and converting changes nothing
+about the original -- it is only ever read.
+
+
+**CHOOSE WHAT THE MUSIC IS SAVED AS**
+Unreal stores its audio uncompressed, so a big pack converts to a LOT of disk.
+One of the packs tested came to 14 GB.
+
+So there is a choice, on the tab:
+
+* WAV keeps the audio exactly as the pack shipped it. Nothing is re-encoded,
+  so nothing is lost. It is also the biggest by far.
+* MP3 is about a seventh of the size, and plays anywhere.
+* OGG is about an eighth, and encodes faster than MP3.
+
+WAV is the default, because it is the one that changes nothing. The size shown
+beside each pack follows whichever you pick, so you can see the cost before you
+start.
+
+
+**IT TELLS YOU WHAT IT IS DOING**
+Converting a large pack takes a while, so the tab says which pack it is on and
+which track it has reached, and the comms log follows along. Packs you have
+already converted are marked and left unticked, so pressing Convert again does
+not redo work you have already done.
+
+
+**ALSO**
+* The Import MMS button on the Addons tab opens the MMS tab, rather than a
+  second converter of its own.
+
+### Checksums for this build
+
+**[Scan report for this build's exe](https://www.virustotal.com/gui/file/0783886f848e52d95e7f6b949ed14b5e4e459d1461c04f73e2773afa0abc0679)**
+
+| | |
+|---|---|
+| Download | `AnarchyME_v2.1.0.zip` |
+| Size | 80,732,169 bytes (77 MB) |
+| Zip checksum (SHA-256) | `591379c37843f578a6f5bf29723218e8d99945aa70418e2a957254aa138b8ec6` |
+| `AnarchyME.exe` checksum (SHA-256) | `0783886f848e52d95e7f6b949ed14b5e4e459d1461c04f73e2773afa0abc0679` |
+
+
 ## v2.0.3
 
 Radio stations play again, the music stops jumping, and there is an update
