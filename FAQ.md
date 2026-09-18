@@ -8,7 +8,7 @@ Right now there's one question on this page. It's the technical one people keep 
 
 ## 🎛️ Is this heavy on my PC compared with Wwise?
 
-**Short answer: it costs the game almost nothing, and your desktop a bit of memory.** If that's all you wanted, you can stop here.
+**Short answer: it costs the game almost nothing, and your desktop about 160–170 MB.** If that's all you wanted, you can stop here.
 
 The longer answer is worth having, because the two things aren't really doing the same job — and the honest answer flips depending on whose money you're counting.
 
@@ -46,6 +46,14 @@ Before we play a track we unpack it into raw sound, which takes roughly **10 MB 
 Wwise would use a fraction of that for the same result. It keeps its audio squashed down and unpacks it in small pieces as it goes, it manages its memory properly, and its effects are hand-tuned by people who do this for a living. If your question is *how much of my RAM does this cost*, Wwise wins and it isn't close.
 
 **The trade is deliberate.** We spend the **desktop's** memory — which in 2026 is plentiful and sitting idle while a turn-based game thinks about its next move — so that we can spend none of the **game's**.
+
+### So what does it actually use?
+
+**About 160–170 MB.** That's the app playing music, measured rather than guessed, and it's what you'll see next to it in Task Manager. On a machine with enough room to run XCOM 2 it's barely noticeable.
+
+That's nowhere near the 657 MB above, and the difference is the whole point: 657 MB is the bill we *don't* pay. It's what an hour-long station rip would cost if we unpacked the lot in one go, and we never do. We unpack the first minute, then five minutes at a time after that, so only the piece you're actually listening to is ever open.
+
+One caveat, because a number without a moment attached is how these pages end up wrong: that figure is the app in flight. Unpacking a fresh five-minute window and running the reverb over it spikes well above it for a second or two before handing the memory back, so if you catch it mid-change you'll see a bigger number than the one you'll see the rest of the time.
 
 ### Reaction time: Wwise wins, and we built around it
 
