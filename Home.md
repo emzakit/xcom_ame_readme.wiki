@@ -38,6 +38,10 @@ The same four steps, slowly, with nothing left to guess.
 
 ### 1 · Subscribe, and switch the two mods on
 
+<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3801304028">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_covers/anarchyme_binaries.jpg" alt="Anarchy Music Engine Binaries" align="center" width="360">
+</a>
+
 Open the **[install pack](https://steamcommunity.com/workshop/filedetails/?id=3801328303)** and press **Subscribe to all**. Three things arrive:
 
 | What you get | What it is |
@@ -59,10 +63,6 @@ Skip this step and your music plays straight over every cinematic. [Here's why t
 > **You don't have to do this blind.** The app checks your launcher and tells you on its main window whether the setting is there. If it isn't, and you're using the Alternative Mod Launcher, there's a **Fix it** button right beside the message. It backs your settings file up first and changes nothing else.
 
 ### 3 · Find the zip, and unzip it somewhere of your own
-
-<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3801304028">
-  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_covers/anarchyme_binaries.jpg" alt="Anarchy Music Engine Binaries" align="center" width="720">
-</a>
 
 Steam puts it in `steamapps\workshop\content\268500\3801304028`.
 
