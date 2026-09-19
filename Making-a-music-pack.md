@@ -4,7 +4,9 @@
 
 This page is for you if you want to publish music for other people. If you only want a favourite album scoring your own campaign, you don't need a pack at all — drop the files straight into your own `STATE_*` folders and you're done.
 
-**No SDK. No ModBuddy. No code.** A pack is music and a few lines of settings. There is nothing in it to compile, so there is nothing to build. You copy a folder, drop your audio in, fill in a few lines, and you're done. In the owner's words: *"Since Anarchy Music Engine doesn't care about doing things via the SDK, creating packs is very, very easy!"*
+**No SDK. No ModBuddy. No code.** A pack is music and a few lines of settings. There is nothing in it to compile, so there is nothing to build. You copy a folder, drop your audio in, fill in a few lines, and you're done.
+
+Since Anarchy Music Engine doesn't care about doing things via the SDK, creating packs is very, very easy!
 
 Think of it as handing someone else a copy of your tape.
 
