@@ -169,7 +169,7 @@ You'll need `-allowconsole` in your launch options first. Full list: **[Console 
 | **[Troubleshooting](Troubleshooting)** | Two soundtracks at once, dead silence, antivirus panic, known gremlins |
 | **[Console commands](Console-commands)** | All eighteen — the fallback for exclusive fullscreen |
 | **[Programme a station](The-format-clock)** | Running orders, idents, DJ links — a station with a real shape instead of shuffle |
-| **[Making a music pack](Making-a-music-pack)** | Build your own pack and put it on the Workshop |
+| **[Making a music pack](Making-a-music-pack)** | The complete handbook: soundtracks, stations, format clocks, DJs, and live battle events |
 | **[Stations](Stations)** | Build your own dial — a name, your music, a place in the game, and a DJ if you want one |
 | **[FAQ](FAQ)** | Questions that keep coming up |
 

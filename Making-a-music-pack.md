@@ -1,583 +1,553 @@
-# 📦 Start your own station
+# 📦 The Complete Music Pack & Station Handbook
 
-**How to build a music pack and share it.** A pack is a folder holding audio files and one small settings file. Anyone who gets hold of it has your tracks turn up in their library alongside their own, with a simple on/off switch in the **Addons** tab.
+**How to build music packs, run radio stations, script format clocks, and host DJ personalities in Anarchy Music Engine.**
 
-This page is for you if you want to publish music for other people. If you only want a favourite album scoring your own campaign, you don't need a pack at all — drop the files straight into your own `STATE_*` folders and you're done.
+Whether you want to drop three favourite songs into the Avenger, build a full 24/7 radio station with custom jingles and adverts, or script dynamic combat music that reacts when a rookie panics and takes a dirt nap — you can do all of it right here.
 
-**No SDK. No ModBuddy. No code.** A pack is music and a few lines of settings. There is nothing in it to compile, so there is nothing to build. You copy a folder, drop your audio in, fill in a few lines, and you're done. In the owner's words: *"Since Anarchy Music Engine doesn't care about doing things via the SDK, creating packs is very, very easy!"*
+**No SDK. No ModBuddy. No compiling UnrealScript.** Since Anarchy Music Engine reads files directly off the disk and hooks into game logs without injecting into the executable, creating packs is dead simple. You copy a folder, drop your audio in, fill in a few lines of JSON, and you're broadcast-ready.
 
-Think of it as handing someone else a copy of your tape.
+> 🛸 **No mod launcher faff.** Listeners don't need to enable your pack in the Alternative Mod Launcher or the default 2K launcher. The app spots packs automatically on disk — players just flick the on/off switch in the **Addons** tab.
 
-> **And nobody has to enable it in a mod launcher.** Not the Alternative Mod Launcher, not XCOM's own. The app reads the files off disk itself — *"just go to the addon tab in the music engine and enable it there."*
-
-> **The Workshop is no longer the only route.** The app looks for packs in three places: the Steam Workshop folder, your **Addon Testing / Offline Mod Folder**, and the listener's own music folder. That last one means a pack you zip up and send a friend has somewhere legitimate to go without either of you touching Steam — see [Handing a pack to a friend](#handing-a-pack-to-a-friend).
+> 🌐 **Workshop, local folder, or a zip sent to a mate.** The engine searches three places: the Steam Workshop, your **Addon Testing / Offline Mod Folder**, and the listener's own music folder. That means you can zip up a pack and hand it to a friend without touching Steam — see [Handing a pack to a friend](#handing-a-pack-to-a-friend).
 
 ---
 
 ## Contents
 
-- [Before you start: what you're allowed to upload](#-before-you-start-what-youre-allowed-to-upload)
-- [What you'll need](#what-youll-need)
-- [1. Copy the template](#1-copy-the-template)
-- [2. Drop your audio in](#2-drop-your-audio-in)
-- [3. Say who your pack is](#3-say-who-your-pack-is)
-- [4. Say what it plays](#4-say-what-it-plays)
-- [5. Test it](#5-test-it)
-- [6. Upload it](#6-upload-it)
-- [7. Updating a pack you already published](#7-updating-a-pack-you-already-published)
-- [Soundtrack, station or DJ?](#soundtrack-station-or-dj)
-- [The optional bits](#the-optional-bits)
-- [Handing a pack to a friend](#handing-a-pack-to-a-friend)
-- [Troubleshooting](#troubleshooting)
-- [Reference: the folder names](#reference-the-folder-names)
-- [Reference: what's in the template](#reference-whats-in-the-template)
+- [⚖️ What you're allowed to upload](#-what-youre-allowed-to-upload)
+- [🧰 What you'll need](#what-youll-need)
+- [⚡ Quickstart: Build a pack in 5 minutes](#-quickstart-build-a-pack-in-5-minutes)
+- [🎛️ The Big Three: Soundtrack, Station, or DJ?](#-the-big-three-soundtrack-station-or-dj)
+- [💥 The Powerhouse: Combining Clock, Soundtrack, DJ, and Stations](#-the-powerhouse-combining-clock-soundtrack-dj-and-stations)
+- [🕐 The Format Clock Deep-Dive](#-the-format-clock-deep-dive)
+- [🗺️ Scoring the Battlefield](#-scoring-the-battlefield)
+- [📻 Stations & The In-Game Dial](#-stations--the-in-game-dial)
+- [🎚️ The Optional Bits & Audio FX](#-the-optional-bits--audio-fx)
+- [🧪 Testing Your Pack](#5-test-it)
+- [🚀 Uploading to Steam Workshop](#6-upload-it)
+- [🔄 Updating an Existing Pack](#7-updating-a-pack-you-already-published)
+- [🤝 Handing a Pack to a Friend](#handing-a-pack-to-a-friend)
+- [🔧 Troubleshooting](#troubleshooting)
+- [📚 Reference: Game States, Roles & Template Files](#-reference-tables)
 
 ---
 
-## ⚖️ Before you start: what you're allowed to upload
+## ⚖️ What you're allowed to upload
 
-**This is the section that can get your Steam account slapped**, so it earns a few paragraphs before we get to the fun part.
+<details>
+<summary><b>Click to expand legal notes and upload advice</b> — avoid getting your Steam account slapped</summary>
 
-You'd be publishing audio to Steam **under your own account**, which makes it entirely your responsibility. Not mine. Not Valve's.
+Publishing audio to the Steam Workshop happens **under your own Steam account**, which makes it entirely your responsibility. Not ours. Not Valve's.
 
-> **Just want a favourite album scoring your own Avenger? You don't need a pack for that.** Drop the files straight into your own `STATE_*` folders and enjoy them there. Nothing leaves your machine, and none of the above applies — that concern only kicks in the moment you publish something for other people to download.
+> **Just want your own tunes scoring your own campaign?** Drop your audio straight into your own `STATE_*` folders in your music directory and enjoy. Nothing leaves your PC, nothing touches Steam, and copyright concerns don't apply. That only kicks in when you publish something for the public to download.
 
-*Not legal advice — I'm a modder, not a lawyer. If you're genuinely unsure about a track, the safe answer is don't publish it.*
+*Not legal advice — we build mods, we don't wear powdered wigs. If you're genuinely unsure about a track, don't publish it.*
 
-Realistically, some of you will publish it anyway (I know I probably will) — that's just how this hobby goes, and I'm not pretending otherwise. So if you're going to gamble, gamble smart: things like radio station mixes, (like GTA or your own), DJ sets, podcasts, or film and game scores tend to sit in much friendlier territory than a chart album ripped straight off a streaming service. Applying effects onto the mp3 will also help (like reverbs, radio effect, or adding radio static, crackles, audio dips in / out to simulate disruption and so on), because it destroys the original and makes it useless for anyone downloading it to use outside of the game engine.
+Realistically, people upload custom music packs all the time — that's how modding goes. But if you're going to share music, be smart about it:
+- Radio station mixes (like custom GTA-style broadcasts), original music, DJ sets, podcasts, or game/film scores tend to sit in friendlier territory than ripping a Top 40 chart album straight off a streaming platform.
+- **Applying audio effects** (radio filter, light vinyl crackle, slight room reverb, simulated shortwave interference) helps protect you. It fits the in-game resistance broadcast vibe, alters the master, and renders it useless as a pirated music download outside of XCOM.
 
-You're broadcasting under the Anarchy Music Engine banner now. ADVENT's not the only one who can end a station's run — so be smart about it.
+You're broadcasting under the Anarchy Music Engine banner now. ADVENT's not the only authority that can pull your plug — so broadcast clever.
+
+</details>
 
 ---
 
 ## What you'll need
 
-**The template — it ships with the app.** Look in the folder you unzipped Anarchy Music Engine into:
-
-```
-AnarchyME_v<version>/
-  Music Pack Template/
-    xipod_addon_name/      <- this is the one you copy
-```
-
-That folder is an empty music pack: the folders already made, the settings files already written and commented. You copy it and fill it in.
-
-**Your audio**, in a format Anarchy Music Engine actually reads: `.mp3`, `.ogg`, `.wav`, `.flac`, `.m4a`, `.opus`, `.wma`. No conversion required.
-
-**The Alternative Mod Uploader**, and only if you're putting the pack on the Steam Workshop. It's a small free tool, it's the whole toolchain, and it needs nothing but a running Steam client:
-
-**https://steamcommunity.com/sharedfiles/filedetails/?id=1134322341**
-
-That's the list. There is no SDK on it, no ModBuddy, and nothing to install beyond that one tool.
-
-> **This used to be much worse.** The old route ran through the XCOM 2 SDK and a ModBuddy project template, which grew out of E3245's [mammoth modding guide](https://docs.google.com/document/d/1qWKWoiinOu-A4u4W6L9g7gUdWPabb5_vkd0zHO6egSw/edit?tab=t.0) — yes, it was every bit as fiddly as it looks. It turned out that for a pack with no code in it, that whole build was a file copy and a four-line text file, so it's gone. Without robojumper, E3245 and the rest of the XCOM modding crowd this mod wouldn't exist at all; they're rockstars, and the route being easy now doesn't change that.
+1. **The template folder** — it ships with the engine. Look in your unzipped Anarchy Music Engine folder:
+   ```
+   AnarchyME_v<version>/
+     Music Pack Template/
+       xipod_addon_name/      <- copy this folder
+   ```
+2. **Your audio files** in any standard format: `.mp3`, `.ogg`, `.wav`, `.flac`, `.m4a`, `.opus`, `.wma`. No transcoding or re-encoding required.
+3. **The Alternative Mod Uploader** (only needed if publishing to Steam Workshop):
+   [Steam Workshop Link](https://steamcommunity.com/sharedfiles/filedetails/?id=1134322341). A standalone tool that handles uploads with zero SDK clutter.
 
 ---
 
-## 1. Copy the template
+## ⚡ Quickstart: Build a pack in 5 minutes
 
-1. Copy the `xipod_addon_name` folder somewhere of your own.
-2. Rename it to your pack — letters, digits and underscores, no spaces. `Sea_Shanties`, `GTA_Radio`, `Nordic_Doom`.
-3. Rename the two files inside that carry the old name, so all three agree.
+<details open>
+<summary><b>The Core Steps (1 to 4)</b> — click to collapse</summary>
 
+### 1. Copy the template
+1. Copy the `xipod_addon_name` folder to a working directory of your choice.
+2. Rename the folder to your pack's name using letters, numbers, and underscores (no spaces): e.g. `Lost_Sectors_Radio`, `Advent_Buster_OST`.
+3. Rename the two project files inside so they match your folder name:
+   ```
+   Lost_Sectors_Radio/
+     Lost_Sectors_Radio.XComMod     <- was xipod_addon_name.XComMod
+     Lost_Sectors_Radio.x2proj      <- was xipod_addon_name.x2proj
+   ```
+
+### 2. Drop your audio in
+Inside `Content/`, you'll find folders mapped to game states. Drop your audio files directly into the states you want to score:
 ```
-Sea_Shanties/
-  Sea_Shanties.XComMod     <- was xipod_addon_name.XComMod
-  Sea_Shanties.x2proj      <- was xipod_addon_name.x2proj
+Content/STATE_AVENGER/          <- music for the Avenger ship
+Content/STATE_GEOSCAPE/         <- music for the world map
+Content/STATE_MISSION_COMBAT/   <- music for firefights
+Content/STATE_MISSION_EXPLORE/  <- music for stealth / concealed exploration
 ```
+- **Empty folders are safely skipped.** If you don't put music in a state, the game's default soundtrack keeps playing there.
+- **No nested subfolders without a clock.** The app reads the files directly inside each folder. If you want deep genre trees or subfolders, use a format clock (explained below).
 
-> This is the *folder* name, not what people will see. The public title comes later, at [step 6](#6-upload-it), and that one wants **(XIPOD)** on the end.
+### 3. Say who your pack is
+Open `xipod_settings.json` in Notepad. This file declares identity:
+```json
+{
+  "name": "Lost Sectors Radio",
+  "author": "Commander",
+  "description": "Lo-fi beats and gritty post-invasion resistance synth.",
+  "genres": ["synthwave", "lo-fi"]
+}
+```
+*Never rename `xipod_settings.json` — that exact filename is how the engine discovers your pack.*
+
+### 4. Say what it plays
+The template includes three running-order files:
+- `xipod_clock_soundtrack.json` — changes music as the player moves around the game (Avenger, Geoscape, Combat). **Most packs use this.**
+- `xipod_clock_station.json` — custom radio station tuned via the dial.
+- `xipod_clock_dj.json` — a voice host who talks between records.
+
+Keep the one you need and delete the other two, or write everything directly into `xipod_settings.json`!
+
+</details>
 
 ---
 
-## 2. Drop your audio in
+## 🎛️ The Big Three: Soundtrack, Station, or DJ?
 
-`Content/` already holds one folder per part of the game. Put your files **directly** in the folder you want them to play in — not in another folder tucked inside it:
+Your pack can be one of three primary flavors:
 
-```
-Content/STATE_AVENGER/          music for the Avenger
-Content/STATE_GEOSCAPE/         music for the Geoscape
-Content/STATE_MISSION_COMBAT/   music for a fight
-...
-```
-
-The full list of folder names, and when each one plays, is in [the reference](#reference-the-folder-names) at the bottom of this page.
-
-**Fill only the folders you care about.** An empty folder isn't played, and the game's own music carries on there. A pack with three tracks in one folder is a perfectly good pack.
-
-**The six `_LOOP` folders are optional.** They play for a listener who has turned looping on for that part of the game. Fill them only if you want *different* music then — the two borrow from each other in both directions, so a pack that fills only the plain folders still plays with looping on, and one that fills only the `_LOOP` folders still plays with it off.
-
-> **⚠️ The app reads the folder you name, and no folders inside it.** Point a screen at `Content/` and it plays everything sitting directly in `Content/`. It does **not** go on into `Content/somesubfolder/`.
->
-> If you want your music sorted into subfolders, either give each subfolder its own line, or write a running order — see [The format clock](The-format-clock), which is the app's name for one. A running order's `pool` *does* go all the way down, and that difference is what trips people up.
+| Type | What it does | How to declare it |
+|---|---|---|
+| **Soundtrack** | Context-sensitive music that changes automatically with the game screen (ship, map, battle). Player never has to manually tune to it. | Default behavior! Just fill `folders` in `xipod_settings.json` or keep `xipod_clock_soundtrack.json`. |
+| **Station** | A radio station that sits on the in-game overlay dial (`Ctrl+Alt+R`). The player tunes in deliberately, and it stays playing across screens. | Add `"type": "radio"` or list station entries under `"dial"` in `xipod_settings.json`. |
+| **DJ / Host** | A personality pack with **no music of their own**. Jingles, idents, banter, and adverts that host the listener's own music library! | Add `"type": "host"` in `xipod_settings.json` and use `"yours": true` in the clock. |
 
 ---
 
-## 3. Say who your pack is
+## 💥 The Powerhouse: Combining Clock, Soundtrack, DJ, and Stations
 
-Open `xipod_settings.json`. It's a small text file you can edit in Notepad, and it's short on purpose: it says **who** your pack is and nothing else.
+Here is where Anarchy Music Engine truly shines. You are not forced to pick just *one* type. **You can combine all of them into a single, cohesive mod pack!**
+
+Because you can do that! Imagine a single pack that provides:
+1. **Atmospheric Background Soundtrack:** Moody synth on the Avenger and tense ambient music during stealth exploration.
+2. **Dedicated In-Game Radio Station:** A dial station ("Resistance FM 101.4") that players can tune to whenever they want.
+3. **Charismatic Radio DJ:** A presenter who pops in between songs on that station to crack jokes about Advent Burgers and whine about missing 99% hit chance shots.
+4. **Adaptive Battlefield Combat:** Special combat music that automatically kicks in when fighting in sewers (`TUN`) or facing down the Chosen Assassin.
+5. **Dynamic Event Interruptions:** Custom voice lines that duck the music when a soldier bleeds out or when the squad pulls off a flawless area wipe!
+
+<details open>
+<summary><b>🔥 Full Multi-Layer Hybrid Recipe (JSON)</b> — click to view</summary>
+
+Here is how you wire the entire hybrid beast in `xipod_settings.json`:
 
 ```json
 {
-  "name": "Sea Shanties",
-  "author": "your name",
-  "description": "One line players read on the card.",
-  "genres": ["folk", "shanty"]
+  "name": "Anarchy All-Stars Resistance Radio",
+  "author": "Radio Free Earth",
+  "description": "Full campaign soundtrack + Resistance dial radio with DJ Jax & reactive battle commentary.",
+  "genres": ["synthwave", "rock", "talk"],
+
+  "folders": {
+    "STATE_AVENGER": "Content/soundtrack/avenger",
+    "STATE_GEOSCAPE": "Content/soundtrack/geoscape",
+    "STATE_MISSION_EXPLORE": "Content/soundtrack/explore",
+    "STATE_MISSION_COMBAT": "Content/soundtrack/combat_default"
+  },
+
+  "dial": {
+    "resistance_fm": {
+      "name": "Resistance FM 101.4",
+      "folder": "Content/radio_music"
+    }
+  },
+
+  "stations": {
+    "Resistance FM 101.4": {
+      "host": "DJ Jax",
+      "host_note": "Former skyranger pilot with questionable music taste and zero filter.",
+      "state": "state_resistance_radio",
+      "sfx": {
+        "radio_switch": { "folder": "Content/sfx/shortwave", "max_ms": 1200 }
+      },
+      "clock": [
+        { "pool": "Content/radio/jingles" },
+        { "one_of": [
+            { "pool": "Content/radio/dj_banter", "weight": 60, "pick": "sequential" },
+            { "pool": "Content/radio/fake_ads", "weight": 40 }
+          ],
+          "name": "Station Break"
+        },
+        { "pool": "Content/radio_music", "count": 2 },
+        { "role": "ident", "chance": 0.5 },
+        { "pool": "Content/radio_music", "count": 2 }
+      ]
+    },
+
+    "Combat In The Sewers": {
+      "state": "state_mission_combat",
+      "biome": "TUN",
+      "clock": [
+        { "pool": "Content/soundtrack/combat_sewers" }
+      ]
+    },
+
+    "Chosen Assassin Encounter": {
+      "state": "state_mission_combat",
+      "chosen": "ChosenAssassin",
+      "clock": [
+        { "pool": "Content/soundtrack/combat_assassin" }
+      ]
+    }
+  },
+
+  "events": {
+    "soldier_bleeding_out": {
+      "clock": [
+        { "pool": "Content/events/medic_urgent" }
+      ]
+    },
+    "squad_wipe": {
+      "clock": [
+        { "pool": "Content/events/dj_eulogy", "pick": "once" },
+        { "track": "Content/events/sad_bugle.mp3" }
+      ]
+    },
+    "area_clear": {
+      "clock": [
+        { "pool": "Content/events/all_clear_chime", "chance": 0.4 }
+      ]
+    }
+  },
+
+  "fx": {
+    "folders": {
+      "Content/soundtrack/avenger": "none"
+    },
+    "roles": {
+      "dj": "none"
+    }
+  },
+
+  "force": {
+    "loop": ["STATE_AVENGER", "STATE_GEOSCAPE"]
+  }
 }
 ```
 
-That's the whole required file. `name`, `author` and `description` are what people read in the Addons tab; `genres` is what the genre filter there sorts by.
+### Why this setup is legendary:
+- **Zero collisions:** Background soundtrack handles normal gameplay seamlessly.
+- **Dial station:** Players can open the overlay and switch over to Resistance FM at any time.
+- **Context-aware combat:** If the mission is in the sewers, "Combat In The Sewers" overrides the default combat music. If the Assassin appears, her boss theme takes top priority!
+- **Battlefield reactivity:** When a soldier goes down, the game ducks music by 12 dB and plays your panic transmission.
 
-**Don't rename the file.** That exact filename is how Anarchy Music Engine recognises a pack, and it's identical for every pack anyone's ever made.
-
-> **A line that starts with `_` is switched off.** The template uses that to ship examples you can see without them doing anything — `_type` is off, `type` is on. Delete the underscore to switch a line on, and the note above it says what it does.
-
-> **Use forward slashes** in any folder path you write. A single backslash means something special inside this kind of file, and one in a path breaks the whole thing.
-
-> Lost the file entirely? Open Notepad, paste the example above in, and save it in your pack's main folder as `xipod_settings.json`. Watch that Notepad doesn't quietly tack `.txt` onto the end without asking.
+</details>
 
 ---
 
-## 4. Say what it plays
+## 🕐 The Format Clock Deep-Dive
 
-Three more files sit beside it, one per kind of pack. **They hold what your pack plays**, which is the half that actually differs between a soundtrack, a DJ and a station:
+<details>
+<summary><b>Click to expand Format Clock mechanics</b> — pools, roles, picking rules, and weighted breaks</summary>
 
-| File | For |
-|---|---|
-| `xipod_clock_soundtrack.json` | Music that follows the screen: the Avenger, the Geoscape, a mission. **Most packs are this.** |
-| `xipod_clock_dj.json` | A presenter who talks between records. |
-| `xipod_clock_station.json` | Something a listener tunes to from the dial. |
+A format clock is what radio stations use to schedule programming: e.g. *ident -> presenter -> 2 songs -> advert -> 3 songs*.
 
-**Open the one you're making and delete the other two.** Leaving them does no harm — a running-order file pointing at folders you never made finds nothing and stays quiet — so delete them for your own sake rather than the app's.
+### 1. `pool`: Folder Tree is Your Genre Tree
+`pool` points to a folder, and picks from **everything underneath it**:
+```json
+{ "pool": "Content/music/rock" }
+```
+- Pointing at `Content/music` plays everything in all rock, punk, and metal subfolders.
+- Pointing at `Content/music/rock/grunge` narrows it down strictly to grunge.
 
-For a plain soundtrack you may not have to change anything at all: every screen in `xipod_clock_soundtrack.json` is already pointed at the folder it's named after, so filling `Content/STATE_AVENGER` is the entire job.
+### 2. `role`: Tagging Filenames
+Instead of making folders for every single bumper or jingle, append a tag to your filename:
+```
+station_ident_jingle.mp3      -> jingle
+dj_morning_rant_dj.mp3        -> dj
+fake_gene_therapy_ad.mp3      -> ad
+CombatTrack01.mp3             -> no tag, defaults to music
+```
+Supported roles: `music`, `jingle`, `dj`, `transition`, `ad`, `news`, `id`, `intro`, `outro`, `bed`, `time`, `weather`.
+*(Only the last two parts of the filename separated by `_` or `-` are inspected, so `The_DJ_Song.mp3` stays music!)*
 
-> **Prefer one file?** Write the whole pack in `xipod_settings.json` and delete all three running-order files. That's how every published pack works today and it still works exactly the same. Everything described on the rest of this page can go in either place.
+### 3. Slot Parameters
+Every slot inside `"clock": [ ... ]` can take:
+| Key | Default | What it does |
+|---|---|---|
+| `pool` | — | Folder path to draw tracks from. |
+| `track` | — | One exact audio file path. |
+| `role` | — | Filter by filename tag (e.g. `"role": "jingle"`). |
+| `count` | `1` | Number of tracks to play before advancing. |
+| `chance` | `1.0` | Probability of playing this slot (`0.5` = 50% coin flip). |
+| `pick` | `random` | Selection mode: `random` (shuffle rotation), `sequential` (plays 01, 02 in order and remembers position), or `once` (plays each file once per campaign, then stops). |
+| `one_of` | — | Weighted list of choices. Exactly **one** choice plays. |
+| `yours` | `false` | If `true`, plays from the **listener's personal music library**! |
+| `optional` | `true` | If `false`, logs a warning in the comms log if the folder is empty. |
 
-### When the same thing is written in two files
+### 4. `one_of`: Smooth Presenter Breaks
+Don't use `chance` on multiple consecutive DJ lines — you'll end up with awkward silence 30% of the time and the DJ talking twice 20% of the time. Use `one_of`:
+```json
+{ "one_of": [
+    { "pool": "Content/dj/idents", "weight": 50 },
+    { "pool": "Content/dj/stories", "weight": 30, "pick": "sequential" },
+    { "pool": "Content/dj/rants", "weight": 20 }
+  ],
+  "name": "Host Break"
+}
+```
+Weights represent percentage shares. If one folder is empty, its share is automatically redistributed among the remaining choices so the station never stalls or falls silent.
 
-The rule, in one sentence: **`xipod_settings.json` wins, and the running-order files fill in what it didn't say.**
+### 5. `yours: true` — Shipping a DJ with No Music
+Want to create a personality pack without copyright worries? Ship the DJ chatter, jingles, and idents, but use `"yours": true` for music slots:
+```json
+{
+  "stations": {
+    "Guerilla DJ": {
+      "host": "Echo",
+      "host_note": "Broadcasting from somewhere in Sector 4.",
+      "clock": [
+        { "pool": "Content/jingles" },
+        { "role": "dj", "pool": "Content/chatter" },
+        { "yours": true, "count": 3 }
+      ]
+    }
+  }
+}
+```
+The listener assigns Echo to their own station, points it at 4,000 of their own songs, and your DJ hosts their library!
 
-Spelled out, because a rule nobody can predict is worse than no rule:
+</details>
 
-| The situation | What happens |
-|---|---|
-| A line only a running-order file has | that file's value |
-| A line `xipod_settings.json` has | `xipod_settings.json` wins, always |
-| Both hold a `{ … }` block | merged line by line, `xipod_settings.json`'s entries winning |
-| Two running-order files both set it | merged in filename order |
+---
 
-**And the lines that say what a pack *is* are refused in a running-order file.** `name`, `author`, `description`, `genres`, `id`, `type`, `test` and `template` only count in `xipod_settings.json`.
+## 🗺️ Scoring the Battlefield
 
-Write one in a running-order file and it's ignored, with a line in the comms log naming the file and the setting — because a leftover running-order file that could rename your pack, or quietly turn it into a DJ, is exactly the trap the split was meant to avoid.
+<details>
+<summary><b>Click to expand battlefield conditions & reactive events</b> — scoring biomes, missions, and Chosen</summary>
+
+You can set up custom tactical stations that take over during missions based on exact battlefield conditions.
+
+### The Six Match Conditions
+Inside a station definition, combine `state: "state_mission_combat"` with:
+| Condition | Detects | Examples |
+|---|---|---|
+| `biome` | Three-letter biome prefix from the map plot | `TUN` (Tunnels/Sewers), `CTY` (City Center), `ABN` (Abandoned), `TWN` (Small Town), `SLM` (Slums), `WLD` (Wilderness) |
+| `map` | Exact map name loaded | `Plot_TUN_Sewer_Guerilla_02`, `Plot_ABN_LostAndAbandonedB` |
+| `mission` | Specific mission source | `MissionSource_GuerillaOp`, `MissionSource_Retaliation`, `MissionSource_SupplyRaid`, `MissionSource_Council`, `MissionSource_AvengerDefense`, `MissionSource_ChosenStronghold` |
+| `chosen` | Which Chosen is active | `ChosenAssassin`, `ChosenSniper`, `ChosenWarlock` |
+| `ruler` | Which Alien Ruler is active | `ViperKing`, `ArchonKing`, `BerserkerQueen` |
+| `boss` | Named mission boss | `Sectopod_Markov` (Julian in Shen's Last Gift) |
+
+### Specificity Rule
+> **Every condition a station specifies must match. The matching station with the most conditions wins.**
+- A station with 0 conditions (`state_mission_combat`) is your general combat fallback.
+- A station with `biome: "TUN"` wins in sewers over the general station.
+- A station with `biome: "TUN"` AND `chosen: "ChosenAssassin"` beats everything when facing the Assassin underground!
+
+### 💥 Reactive Battlefield Events
+Events trigger in real time when combat situations unfold, immediately ducking the music by 12 dB:
+```json
+"events": {
+  "soldier_bleeding_out": {
+    "clock": [ { "pool": "Content/events/medic_call" } ]
+  },
+  "squad_wipe": {
+    "clock": [ { "pool": "Content/events/funeral_march", "pick": "once" } ]
+  }
+}
+```
+Supported event triggers:
+- `soldier_bleeding_out` · `soldier_stabilised` · `soldier_down` · `soldier_unconscious` · `soldier_critical`
+- `last_soldier_standing` · `squad_wipe`
+- `enemies_sighted` · `enemy_killed` · `area_clear`
+- `chosen_appeared` · `ruler_appeared`
+
+*Events have built-in cooldowns and priority arbitration so multiple clips never talk over each other.*
+
+</details>
+
+---
+
+## 📻 Stations & The In-Game Dial
+
+<details>
+<summary><b>Click to expand Station UI controls & configuration</b></summary>
+
+Stations can be built by pack authors or crafted directly by players in the app's **Stations** tab:
+
+1. **Creating a station in GUI:** Type a name, hit **Create station**, choose a music folder with **Browse…**, and tick the game screens it plays on.
+2. **Default Station:** When multiple stations claim the same screen (e.g. two stations claiming the Avenger), the **Default station** button decides which one starts on launch.
+3. **Assigning a DJ:** Pick any installed DJ pack from the dropdown. Audition them beforehand using **Preview Jingle** and **Preview DJ**.
+4. **Songs between links:** Controls how many tracks play between DJ appearances (starts at 5 by default).
+5. **Break filters:** Toggle check boxes for *Jingles*, *Station idents*, *Ads*, *News*, *Weather*, or specific DJ banter styles (*Stories*, *Rants*).
+6. **In-game dial (`Ctrl+Alt+R`):** Shows active stations and allows immediate manual tuning while in-game.
+
+</details>
+
+---
+
+## 🎚️ The Optional Bits & Audio FX
+
+<details>
+<summary><b>Click to expand FX overrides, looping, and random start</b></summary>
+
+### Protecting Your Audio: `fx`
+Normally, players apply audio effect presets (reverb, radio EQ) to the game. If you have already mastered your tracks to sound like a vintage radio, double filtering sounds muddy. Override it in `xipod_settings.json`:
+```json
+"fx": "none"
+```
+Or apply overrides selectively by folder or role:
+```json
+"fx": {
+  "folders": {
+    "Content/radio_music": "none"
+  },
+  "roles": {
+    "dj": "none"
+  }
+}
+```
+*(Folder rules beat role rules; role rules beat pack-wide rules.)*
+
+### Forcing Loops: `force.loop`
+For ambient background beds that should loop indefinitely on a screen rather than shuffling to another track:
+```json
+"force": {
+  "loop": ["STATE_AVENGER", "STATE_GEOSCAPE"]
+}
+```
+
+### Random Starting Points: `force.random_start`
+For hour-long DJ mix sets or full radio rips where starting at 0:00 every time would mean never hearing the second half:
+```json
+"force": {
+  "random_start": ["Content/long_mixes"]
+}
+```
+Files in these folders drop in at a random point when tuned, exactly like catching a real broadcast in progress. Jingles and DJ speech always start cleanly at 0:00.
+
+### Custom Tuning SFX: `sfx`
+Customize the shortwave static heard when tuning into your station:
+```json
+"sfx": {
+  "radio_switch": { "folder": "Content/sfx/static", "max_ms": 1500 }
+}
+```
+*Tuning audio resolution order: Station's own SFX -> Music folder's SFX -> Addon pack SFX -> Base mod default SFX.*
+
+</details>
 
 ---
 
 ## 5. Test it
 
-**Nothing here needs uploading to try it, and you don't need to start XCOM.**
+**You don't need to launch XCOM to test your pack.**
 
-1. In Anarchy Music Engine open **Options** and set the **Addon Testing / Offline Mod Folder** to any folder you like.
-2. Put your pack folder in it.
-3. On the **Addons** tab press **Refresh**. Your pack is listed with a **TEST** badge and its track count showing. Tick it on.
-4. On the **Test Bench** tab press **Arm test mode**, press each screen button, and listen.
-5. Press **Disarm** when you're done.
+1. In Anarchy Music Engine, open **Options** and set your **Addon Testing / Offline Mod Folder** to any working directory.
+2. Place your pack folder inside it.
+3. Head to the **Addons** tab and click **Refresh**. Your pack appears with a **TEST** badge and total track count. Tick it ON.
+4. Switch to the **Test Bench** tab, click **Arm test mode**, and click each game state button to audition transitions and playback.
+5. Click **Disarm** when finished.
 
-The Test Bench writes real log lines into a fake log and the app reads them exactly the way it reads XCOM's, so a pack that behaves there behaves in the game. Load the game afterwards if you like, but you don't need to for this.
-
-**There's no Save button.** Ticking or unticking a pack writes the setting and rescans the library on its own, a beat after your last click — so the change is audible without restarting anything.
-
-**Not there?** Hit **Refresh** again. The list is built when the panel is, so a pack you've only just dropped in is invisible until something goes and looks again — that's what Refresh is. It re-reads every pack's settings file *and* rescans the music behind it.
-
-Every card carries a badge saying which folder its pack came out of, so you can always tell your in-progress copy from a subscribed one:
-
-| Badge | Means |
-|---|---|
-| **TEST** | Found in your Addon Testing / Offline Mod Folder |
-| **Music Library Folder** | Someone dropped it in beside your own tracks |
-| **Workshop Folder** | An ordinary subscribed pack |
-
-And a second badge says what kind of pack the app decided it is — **SOUNDTRACK**, **STATION** or **DJ** — which is the quickest way to find out that your `type` line didn't take. The list is grouped under those three headings too.
-
-Working somewhere else? Copy the folder into `\SteamLibrary\steamapps\workshop\content\268500` instead. Either works — but a pack placed by hand is only searched for **three folders deep**, so don't bury it.
+*Cards display badges indicating pack origin: **TEST** (testing folder), **Workshop Folder** (Steam subscribed), or **Music Library Folder** (local music folder).*
 
 ---
 
 ## 6. Upload it
 
-Subscribe to the [Alternative Mod Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=1134322341), then run it from wherever Steam put it. Steam has to be running; nothing else does.
+Upload using the [Alternative Mod Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=1134322341):
 
-### Step 1 — Begin
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_upload_instructions/amu_step_01.png" alt="The uploader's opening screen, with a single Begin button" width="480">
-</p>
-
-### Step 2 — Upload…
-
-**Click Upload… — top right, under *Open Workshop*. This is for a *new* pack.**
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_upload_instructions/amu_step_02.png" alt="The uploader's list of your Workshop items, with Upload... at the top right" width="720">
-</p>
-
-> ### ⚠️ **Upload…** always creates a *brand new* Workshop item
->
-> Every time. It doesn't matter what id is sitting in your `.XComMod` file — the uploader discards it and makes a new one, then writes the new id back over your file. Use this button **once per pack, ever.**
->
-> To update a pack you've already published, use [step 2b](#7-updating-a-pack-you-already-published) below instead. Getting this wrong is how you end up with three copies of your own pack on the Workshop and no idea which one your subscribers have.
-
-### Step 2b — updating one you've already published
-
-Click the pack's row in the list. Two links appear across it: **Edit Item** on the left and **Upload a new version** on the right. Either one keeps the item you already have.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_upload_instructions/amu_step_02b.png" alt="A selected row showing the Edit Item and Upload a new version links" width="720">
-</p>
-
-### Step 3 — choose your `.XComMod` file
-
-Browse to your pack folder and pick the `.XComMod` file you renamed in [step 1](#1-copy-the-template). **The uploader ships whatever sits in that file's folder**, so picking the file is how you choose the pack.
-
-Five green bars confirm it's happy: the mod info exists, the title is under 128 characters, the description is under 8,000, and there's no leftover code in the folder. A music pack has no code in it at all, so those last two are free.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_upload_instructions/amu_step_03.png" alt="Select Mod Package, with the file browser open on a pack's .XComMod" width="720">
-</p>
-
-### Step 4 — fill in the details, then **Next**
-
-Title, description, preview image, visibility and tags, all on one page.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_upload_instructions/amu_step_04.png" alt="Additional Details: title, description, preview image, visibility and tags" width="720">
-</p>
-
-> ### 📛 Put **(XIPOD)** in the Workshop title
->
-> ```
-> GTA Radio Rock (XIPOD)
-> Synthwave Avenger Pack (XIPOD)
-> ```
->
-> **Please do this.** The Workshop has no category for "music pack that needs Anarchy Music Engine", so the tag in the title is the only thing making these findable — searching **XIPOD** brings up the lot, yours included.
->
-> It also saves someone subscribing to a pack, hearing nothing, and assuming it's broken. It isn't; they just don't have the app. The tag is a hint before that happens rather than an explanation afterwards.
->
-> Only the **Workshop title** needs it. Your folder name from [step 1](#1-copy-the-template) stays short and punctuation-free.
->
-> **Published examples to copy from:** the [**addon collection**](https://steamcommunity.com/workshop/filedetails/?id=3785517540) — every pack in it has its title, description and preview image laid out the way this section describes. Worth a look before you write your own.
-
-Worth putting in the Workshop description itself:
-
-- That it needs **Anarchy Music Engine** — the pack alone makes no sound whatsoever.
-- That nobody has to enable it in a mod launcher; the Addons tab is the switch.
-- Which parts of the game it covers, so people know what they're subscribing to.
-- Where the music came from and under what licence, especially if it's your own work.
-
-> **The preview picture has a hard size limit: 1,000,000 bytes.** Replace `ModPreview.jpg` in your pack folder with your own picture, under the same name, and keep it under that. The uploader drops a bigger one without a word — you find out when the Workshop page has no image on it. 512 × 512 is the recommended shape.
->
-> It's worth doing well for a second reason: Anarchy Music Engine uses that same `ModPreview.jpg` as your pack's **cover art** on the in-game overlay, for free, without you declaring anything.
-
-> **New items start as Friends Only.** That's Steam's default, not a mistake. Change the visibility on the item's own Workshop page when you're ready.
-
-### Step 5 — upload
-
-A change summary box, then **Upload**.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_upload_instructions/amu_step_05.png" alt="The What's changed page, with a change summary box and the Upload button" width="720">
-</p>
-
-### Step 6 — choose your `.x2proj` file
-
-Partway through the upload it asks to *Select Mod Project to link with upload*. Point it at the `.x2proj` file in your pack folder.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_upload_instructions/amu_step_06.png" alt="Uploading, with the Select Mod Project dialog open on the pack's .x2proj" width="720">
-</p>
-
-> **That file is a formality and the template ships one.** Open it and it says *"This has been left purposely empty. Leave it empty."* — and it means it. Nothing reads it. The dialog only needs a file with that extension to exist, and all it does is write an id file down beside whichever one you pick.
-
-Watch the Status panel while it works. **"Creating a new item."** is the line that tells you which route you took — if you meant to update an existing pack and you see that, you've just made a duplicate, and [step 2b](#7-updating-a-pack-you-already-published) is the fix for next time.
-
-Then check your Steam Workshop page to confirm it arrived. And tell me about it — I'd genuinely like to see what people build with this.
+1. Launch Steam, then launch the Alternative Mod Uploader.
+2. Click **Upload…** (top right) — **use this button once per new pack**.
+3. Browse to your pack folder and select your `.XComMod` file.
+4. Fill in details:
+   - **Put `(XIPOD)` in your Steam Workshop title** (e.g. `Synthwave Resistance Radio (XIPOD)`). This makes your pack discoverable in the Workshop collection.
+   - Replace `ModPreview.jpg` in your folder with custom cover art (keep under 1,000,000 bytes; 512×512 recommended). This also displays in the in-game overlay!
+5. Click **Upload**, then select your `.x2proj` file when prompted.
 
 ---
 
 ## 7. Updating a pack you already published
 
-**This is the one that catches people out**, so it gets its own heading rather than a footnote.
-
-The **Upload…** button at step 2 *always creates a brand new Workshop item*. It throws away whatever id your `.XComMod` file is carrying and mints a fresh one. Use it once, for a pack that has never been published, and never again for that pack.
-
-To update a pack you've already published:
-
-1. Find it in the uploader's list.
-2. Click its **row** — not the Upload… button.
-3. Use **Upload a new version** or **Edit item**.
-
-Your existing item is updated, your subscribers get the new version, and you don't end up with three copies of your own pack on the Workshop competing for the same audience.
-
----
-
-## Soundtrack, station or DJ?
-
-Your pack is one of three things, and by default it's the first. It's the same three the running-order files are named after, and the same three the Addons tab groups by.
-
-**A soundtrack** plays in the background and changes with where the player is in the game — on the Avenger, on the Geoscape, in a firefight. The player never picks it and never sees it in a list. This is what you get by doing nothing, and for most packs it's the right answer: you wrote music for the game, and the game plays it at the right moments.
-
-**A station** sits on the dial in the in-game overlay. The player can flick through the stations, tune to yours on purpose, and it stays on as they move around the game. You have to ask for this one.
-
-**A DJ** is a presenter rather than a station. The listener assigns it to one of *their* stations on the **Stations** tab, and it talks between the records — its jingles, idents and chatter over their music or yours. It deliberately does **not** get a dial row of its own, because a DJ with nothing to play was an empty station nobody could tune out of.
-
-Ask for a station in one of two ways.
-
-**The whole pack is one station** — the common case. One line:
-
-```json
-{
-  "name": "The Sundown Frequency 89.3",
-  "type": "radio"
-}
-```
-
-**Or only part of it is** — for a pack that carries background music *and* a station. List the stations under `dial`. Anything you don't list there stays background music:
-
-```json
-{
-  "name": "Big Pack",
-  "folders": {
-    "STATE_AVENGER": "Content/ambient"
-  },
-  "dial": {
-    "sundown": {
-      "name": "The Sundown Frequency 89.3",
-      "folder": "Content/sundown"
-    }
-  }
-}
-```
-
-`folders` is your soundtrack half — parts of the game pointed at folders. `dial` is your station half. The two don't affect each other, and a pack can have either, both, or neither.
-
-A `dial` entry's `folder` is a **`STATE_` name**, not a path — the same name you used on the left in `folders`. Write a path there and you get a station that matches no track and quietly never appears.
-
-Leave `"name"` off a `dial` entry and the station borrows the pack's own name. That's fine for one station and confusing for four, so name them if you have more than one.
-
-For a DJ, the line is `"type": "host"`, and the template's `xipod_clock_dj.json` has the rest of it already written: which folder holds which kind of line, how often each kind comes up, and how many records play between two breaks.
-
-> **`type` only counts in `xipod_settings.json`.** A running-order file that sets it is refused out loud, and that refusal is the whole reason the rule exists — a leftover `xipod_clock_dj.json` in a soundtrack pack would otherwise relabel it as a presenter and take it off the screens it was written for.
-
-> **Why you have to ask for a station at all.** Every pack used to land on the dial automatically, which meant a pack of forty combat tracks showed up as forty things to tune to. Nobody tunes to Combat Music on purpose. Asking keeps the dial down to the things somebody actually built as stations.
-
----
-
-## The optional bits
-
-Everything above is a complete pack. These are the extras, and every one of them is optional — leave them out and nothing changes. They go in `xipod_settings.json` or in your running-order file; either works.
-
-### More you can write
-
-| Add this line | What it does |
-|---|---|
-| `"id": "my-radio"` | A name your pack gives itself, so the listener's on/off switch still finds it after the folder gets renamed. **Only used for a pack sitting in the listener's music folder** — Workshop and testing packs already have a name that doesn't move. 1–64 letters, digits, `-` or `_`; anything else is turned down flat, with a line in the comms log saying so. |
-| `"track_names": { … }` | What your files are called **on air**, rather than what they're called on disk. On the left, just the filename — capital letters don't matter. On the right, the name you want people to see. Write nothing here and your filenames show, which is what every published pack does today. |
-| `"fx": "none"` | **Leave my audio alone.** No filter, no room, no crusher — what you mastered is what plays. |
-| `"fx": { … }` | These exact settings, for everything in this pack. Same words the app's own presets use. |
-| `"fx": { "folders": { … }, … }` | One pack, two kinds of audio. |
-| `"force": { "loop": [ … ] }` | **This music goes round.** The screens where *your* tracks should play again instead of moving on, whether or not the listener has that screen's Loop Track box ticked. |
-| `"force": { "random_start": [ … ] }` | **This recording is too long to start at the top.** Folders whose files drop in at a random point, the way you tune into something already playing. |
-
-**About `fx`, because it's the one worth understanding.** Normally the *listener* owns the sound: they pick a preset for each part of the game and everything plays through it. That's right when your pack is ordinary music.
-
-It's wrong when you've already dressed it up — if you mastered your tracks to sound like a radio, their radio filter goes on top of yours, and two radios stacked is not a stronger one.
-
-Anything you don't mention falls back to the app's own starting value, not to the listener's sliders, so your pack sounds the same for everyone. That's the whole point of writing `fx` at all.
-
-`fx.folders` exists because a pack can be both. Resistance Radio Redux is what it was built for: its songs were mastered with the radio sound already on them, and its DJ was voiced dry.
-
-```json
-"fx": {
-    "folders": {
-        "RRM_Blues/music_blues": "none",
-        "RRM_Rock/music_rock": "none"
-    }
-}
-```
-
-The songs play untouched. **A folder you leave out is left alone too** — the DJ's folders aren't listed, so his lines go through whatever the listener has set for wherever they are in the game. That's what makes him sound like he's on the same radio as the music instead of standing in the room next to it. A path that points outside your pack is ignored, and the rest of your `fx` settings still apply.
-
-**`fx.roles` says the same thing by what a file *is*, rather than where it sits.** If your music is spread across a dozen folders — or mixed in beside the DJ — one line covers all of it:
-
-```json
-"fx": {
-    "roles": { "music": "none" }
-}
-```
-
-Every music track plays untouched — files ending `_music`, and files with no tag at all, since an untagged file counts as music — whatever folder it's in. The jingles and the DJ still go through the listener's settings.
-
-When two of your rules cover the same file, the narrower one wins: a **folder** rule beats a **role** rule, and a **role** rule beats the setting you gave the whole pack.
-
-**About `force`, for music with no ending.** A Geoscape bed written to run under the screen is spoiled by shuffling to something else halfway through. Looping is normally the listener's switch — one box per screen, and it starts off — so a bed like that only loops for the people who go and find it. Name the screen instead:
-
-```json
-"force": {
-    "loop": ["STATE_GEOSCAPE", "STATE_SQUADSELECT"]
-}
-```
-
-**It covers your tracks and nobody else's.** On the same screen, on the same evening, a track from another pack or from the listener's own folder plays the way *they* set it. Nothing of theirs is changed or remembered: their boxes still say what they chose, and the comms log says whose pack looped a track each time it happens.
-
-Name screens the way they're named in `folders` — a screen and its `_LOOP` twin mean the same screen here, so `STATE_GEOSCAPE` and `STATE_GEOSCAPE_LOOP` both say "the Geoscape". The six that can loop are main menu, Avenger, Geoscape, squad select, mission explore and mission combat; victory and defeat play once and stop, so naming one gets you a line in the log and nothing else. There's no way to force looping *off* — if you don't name a screen, the listener decides.
-
-**One thing to get right: name the plain screen in `folders` too.** If your looping music sits in a folder you called `STATE_GEOSCAPE_LOOP`, point `STATE_GEOSCAPE` at that same folder as well:
-
-```json
-"folders": {
-    "STATE_GEOSCAPE":      "Content/geoscape_loop",
-    "STATE_GEOSCAPE_LOOP": "Content/geoscape_loop"
-}
-```
-
-A screen plays out of the **plain** pool while the listener's Loop Track box is off — and that pool has their own Geoscape folder in it. Name only the `_LOOP` one and, for anybody who has music there already, yours never comes up at all, so there's nothing of yours for `force` to loop. Name both and they share one pool, which is where "mine loops, theirs doesn't" happens. The app warns you by name if you force a screen you haven't named.
-
-**About `random_start`, for mixes and long sets.** A two-hour DJ mix is not a track, it's a broadcast. Start it at 0:00 every time and nobody ever hears past the first few minutes — the app rebuilds the playlist whenever the screen changes, so a station someone tuned to begins its file again each time they move. Name the folder and it drops in somewhere at random instead:
-
-```json
-"force": {
-    "random_start": ["Content/resistance_radio"]
-}
-```
-
-This one names **folders** where `loop` names screens, and it has to: a station someone tuned to plays over every screen, so there's no screen to name it by.
-
-**It's not Radio Mode.** Radio Mode drops in at random *and* re-tunes to something else five minutes later. This moves the start and nothing else — your recording plays on from where it came in, right to the end. Only music is ever cut into: a jingle, an ident or a DJ line always starts at the top, whatever folder it's in. A folder outside your pack is refused, and the log says which.
-
-**Watch it near a station.** Looping one track means a running order never reaches its next slot, so if you wrote one for that screen, only name it if you meant it.
-
-**Naming your stations.** Each entry under `stations` takes a `"name"`, and that name is what the listener sees. Leave `name` off and the entry borrows the pack's own name — which is why four stations in one pack all reading "Test Pack" means you've forgotten one.
-
-> **Naming one doesn't put it on the dial.** The `name` is only what it's *called*. Whether a listener can tune to it at all is a separate question, answered by `type` or `dial` — see [Soundtrack, station or DJ?](#soundtrack-station-or-dj). Name a station and skip that step and you've named something nobody can pick.
-
-> `"station_names"` is **not** for you. It's a setting in the *listener's* own `xipod_settings.json`, sitting beside their music, and it renames *their* `STATE_` folders on the dial. Put it in a pack and nothing happens at all — we tried it in the real app and confirmed that. Use `name` on your station entries instead.
-
-### Naming your files
-
-You don't have to name files anything in particular. A file with no tag on it counts as music, which is what most files are.
-
-But end the name with a word saying what the file is — a **role** — and the app knows what it's holding:
-
-```
-blues_jingle_01.mp3        ->  jingle
-blues_stationid_id_04.mp3  ->  id
-blues_daytoday_dj_12.mp3   ->  dj
-```
-
-The roles are `music`, `jingle`, `dj`, `transition`, `ad`, `news`, `id`, `intro`, `outro`, `bed`, `time` and `weather`, and most have alternatives — `sweeper` is a `transition`, `host` is a `dj`, `advert` is an `ad`.
-
-**Only the last two parts of a name are read**, and that's on purpose: it's what stops a song called `The_DJ_Song.mp3` being treated as host chatter. Tag a folder this way and you get a sensible rotation for free, without writing a running order at all.
-
-### A running order, and its own sound effects
-
-> The setting below is called `stations`, and it is **not** what puts your pack on the in-game dial. It sets a running order. The dial is `dial`, described in [Soundtrack, station or DJ?](#soundtrack-station-or-dj) above. Two different jobs that both got called "station" for a long time.
-
-Add `stations` and your pack stops being a folder to shuffle and becomes a **running order** — jingle, the host says one line, four songs, round again. `xipod_clock_station.json` in the template is one already written, with three lines in it you can add to.
-
-That has [a page of its own](The-format-clock), where it's called a format clock; everything on it applies to a pack unchanged.
-
-That includes **[scoring the battlefield](The-format-clock#-scoring-the-battlefield)** — different music in the sewers than downtown, a theme for the Assassin, something ominous for a Retaliation. There is **no folder naming trick for any of that**: a `STATE_MISSION_COMBAT_CHOSEN` folder is a folder the app ignores. Those extra conditions only exist inside a running order, so if you want them, this is the setting to write.
-
-*(Read the honesty section on that page before you build a pack around a Chosen theme — pointing music at a particular enemy is very experimental and can be missed.)*
-
-An `sfx` setting in the same file swaps out the tuning sound for your pack. Which one wins, in the app's own words: *"Nearest the listener wins: a station's own `sfx` block, then the `sfx` block in the music folder's `xipod_settings.json`, then an enabled addon's, then the installed mod's."*
+> ⚠️ **DO NOT click the main "Upload…" button to update!**
+> That creates an entirely new duplicate Workshop item and burns a fresh ID.
+
+To update an existing pack:
+1. In the Alternative Mod Uploader's item list, find your pack.
+2. Click the **item row**.
+3. Click **Upload a new version** or **Edit Item**.
 
 ---
 
 ## Handing a pack to a friend
 
-The Workshop isn't the only way out. Zip your pack folder up, send it, and they unzip it into their music folder — whichever one their **Music Library Folder** setting points at. It'll show up in the Addons tab with a **Music Library Folder** badge, and it plays exactly as a subscribed pack does.
-
-Two things make this worth doing properly:
-
-- **Give it an `"id"`.** A pack in the music folder is identified by whatever the folder is called, and folder names don't survive travel — unzip it as `RadioPack (1)` because there was already one, and it's a different pack as far as the app is concerned, so a pack they'd switched off comes back on. An `"id"` travels with the pack. The app tells them off in the comms log if you didn't write one.
-- **Give it a folder of its own.** Unzip it *beside* their `STATE_*` folders, not *into* one. A pack found inside one gets named and skipped: *"STATE_AVENGER looks like a music pack, but it is one of your own music folders — move the pack into a folder of its own beside it."*
+Share packs directly without Steam:
+1. Zip up your pack folder.
+2. Give your pack an `"id"` in `xipod_settings.json`:
+   ```json
+   {
+     "name": "My Pack",
+     "id": "my-unique-pack-id"
+   }
+   ```
+   *(The `"id"` preserves enabled/disabled states across folder renames).*
+3. Have your friend unzip the folder directly into their **Music Library Folder** (beside their `STATE_*` folders, never inside one).
+4. Click **Refresh** in the **Addons** tab and enable it!
 
 ---
 
 ## Troubleshooting
 
-**Pack doesn't appear in the Addons tab.**
-- Press **Refresh** first. The list doesn't check on its own, and a pack that arrived after the app started isn't in it.
-- Is the file named exactly `xipod_settings.json`? That filename is the only thing marking a folder as a pack. Check Notepad hasn't saved it as `xipod_settings.json.txt` — turn file extensions on in Explorer if you can't tell at a glance.
-- Can the app still read the file? One comma in the wrong place is enough to break the whole thing. When the app can't read one it names the file and the problem in the comms log, so look there before you look anywhere else.
-- Is it buried? A pack placed by hand is searched **three folders deep** and no further. In the Workshop folder, a folder Steam made (the numeric one) is searched at its root only.
-- Changed a folder in **Options** just now? Refresh reads the *saved* settings. Options commits when a box loses focus, so click somewhere else first.
+<details>
+<summary><b>Click to expand common issues & fixes</b></summary>
 
-**Pack appears but shows 0 tracks.**
-The folder's genuinely empty. That count is every audio file anywhere under your pack, so if it reads 0 the audio isn't in the folder you think it is — open the folder you handed over and look.
+- **Pack doesn't appear in Addons:** Click **Refresh**. Verify the file is named `xipod_settings.json` (not `xipod_settings.json.txt`). Verify JSON syntax with no stray commas or unescaped backslashes.
+- **Pack appears with 0 tracks:** Ensure audio files sit directly in the state folders, not buried in sub-subfolders (unless specified via format clock).
+- **Pack has tracks but nothing plays:** Check that the game state you're on has audio assigned. Make sure forward slashes (`/`) are used in JSON paths.
+- **Station not appearing on dial:** Verify `"type": "radio"` is set, or that the station is declared in `"dial": { ... }` in `xipod_settings.json`. Remember that `type` cannot be set from a clock file.
+- **DJ has no music:** A DJ pack requires the listener to assign it to a station pointing at their music library. Check that the station card has a valid music folder selected.
 
-**Pack appears with tracks but nothing plays.**
-- **Is your audio in a folder inside the folder you named?** Only the folder you name is read. That's the most common version of this by a distance.
-- Does the part of the game you filled in match where you're actually testing? A pack that only covers `STATE_AVENGER` will stay dead quiet on the Geoscape.
-- Does the path in your settings match the folder you actually made? A name the app doesn't recognise on the left is skipped, and it says so in the comms log.
-- Have you switched that part of the game off in the app? Those switches take effect immediately, so flip it and listen — no restart needed.
-- Is your own music folder covering the same part of the game? Yours always wins when two files share a filename.
-
-**It's on the dial when it shouldn't be, or missing when it should.**
-Check the kind badge on its card — **SOUNDTRACK**, **STATION** or **DJ**. If it's not the one you meant, your `type` line didn't take: check it's in `xipod_settings.json` and not in a running-order file, and check the comms log for a refusal naming it.
-
-**Two packs, one part of the game.**
-Their tracks go into one pile and get shuffled together, so airtime works out roughly in proportion to how many tracks each one brought — a forty-track pack will be heard more than a four-track one, and that's arithmetic rather than a bug. Untick one in the Addons tab if you'd rather hear the other.
-
-**I uploaded an update and got a second Workshop item.**
-You used **Upload…** instead of the row. See [step 7](#7-updating-a-pack-you-already-published). Delete the duplicate from your own Workshop page and use the row route from now on.
+</details>
 
 ---
 
-## Reference: the folder names
+## 📚 Reference Tables
+
+<details>
+<summary><b>Folder Names (Game States)</b></summary>
 
 | Name | When it plays |
 |---|---|
 | `STATE_SHELL_MENU` | Main menu |
-| `STATE_AVENGER` | On board the Avenger |
-| `STATE_GEOSCAPE` | Geoscape |
-| `STATE_SQUADSELECT` | Squad select |
-| `STATE_MISSION_EXPLORE` | In a mission, concealed / calm |
-| `STATE_MISSION_COMBAT` | In a mission, fighting |
-| `STATE_VICTORY` | Mission won |
-| `STATE_DEFEAT` | Mission lost |
-| `STATE_RESISTANCE_RADIO` | Whatever Radio Mode plays |
+| `STATE_AVENGER` | Avenger strategy deck |
+| `STATE_GEOSCAPE` | Geoscape holographic map |
+| `STATE_SQUADSELECT` | Squad loadout screen |
+| `STATE_MISSION_EXPLORE` | In mission, concealed / stealth |
+| `STATE_MISSION_COMBAT` | In mission, active combat firefight |
+| `STATE_VICTORY` | Mission accomplished |
+| `STATE_DEFEAT` | Squad wiped / mission failed |
+| `STATE_RESISTANCE_RADIO` | Radio mode broadcast |
 
-Each of the first six also comes in a `_LOOP` version — `STATE_AVENGER_LOOP` and so on. The app uses the `_LOOP` folder when the player has turned looping on for that part of the game: one track, repeated, instead of cycling through the lot.
+*Each of the first six states also supports a `_LOOP` variant (e.g. `STATE_AVENGER_LOOP`) for repeated track playback.*
 
-It borrows from the other folder in either direction, so a pack that fills only the `_LOOP` folders still plays with looping off, and one that fills only the plain folders still plays with it on.
+</details>
 
-`STATE_RESISTANCE_RADIO` is the interesting one: it feeds **Radio Mode**, where every track starts at a random point, as though you'd tuned into a broadcast that was already well underway. Long stuff — DJ banter, fake adverts, hour-long station rips — is precisely what it's built for.
+<details>
+<summary><b>Template Files Reference</b></summary>
 
-Type a name that isn't on this list and the app skips it and says so in the comms log.
-
----
-
-## Reference: what's in the template
-
-| | |
+| File | Purpose |
 |---|---|
-| `xipod_settings.json` | Who your pack is. **Required** — it's how the app finds you. |
-| `xipod_clock_soundtrack.json` | What a soundtrack plays. Keep this one, or delete it. |
-| `xipod_clock_dj.json` | What a DJ pack plays. |
-| `xipod_clock_station.json` | What a station plays. |
-| `Content/STATE_*` | One folder per part of the game. |
-| `Content/dj`, `Content/jingle`, `Content/music` | For a DJ pack. |
-| `ModPreview.jpg` | Your Workshop picture, and your cover art in the overlay. Replace it, same name, under 1,000,000 bytes. |
-| `<name>.XComMod` | What Steam reads. This is the file you pick partway through [uploading](#6-upload-it), and picking it is how you choose which folder goes up. |
-| `<name>.x2proj` | What the uploader asks for at the end. Deliberately empty — nothing reads it, it only has to exist. |
-| `Readme.txt` | Scratch paper for your Workshop description. |
-| `README.md` | The template's own full guide, kept beside the files: every setting a pack can have, and both ways of writing one. You never have to come back here mid-job. Rewrite it for your players or delete it — a pack doesn't need it. |
+| `xipod_settings.json` | Master pack declaration (identity, folders, stations, fx, force). |
+| `xipod_clock_soundtrack.json` | Running order for soundtrack packs. |
+| `xipod_clock_station.json` | Running order for radio station packs. |
+| `xipod_clock_dj.json` | Running order for DJ host packs. |
+| `ModPreview.jpg` | Steam preview image and in-game overlay album art. |
+| `<name>.XComMod` | Mod metadata file read by the uploader. |
+| `<name>.x2proj` | Linking file for the uploader. |
 
----
-
-## Getting help
-
-Stuck? Get in touch through the Steam Workshop page and say which step you're on. If it's an upload problem, say which button you pressed — nearly all of them come down to **Upload…** versus the row.
+</details>

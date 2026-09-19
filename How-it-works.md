@@ -126,7 +126,7 @@ The one part that's source-only is *Replay a real session*: the captured logs li
 
 The in-game overlay (`Ctrl+Alt+R`) looks like it's part of XCOM. It isn't. It's a second window belonging to **our app**, drawn over the top of the game — which is also why the app says, plainly: *the overlay only shows over XCOM in borderless-windowed mode. In exclusive fullscreen the game covers it.*
 
-That distinction is the entire argument for it, in the owner's words: *"the mod works great because crashes are basically non-existent with the game. If the game crashes we know for certain it's not our mod."*
+That distinction is the entire argument for it: the mod works great because crashes are basically non-existent with the game. If the game crashes, you know for certain it's not our mod.
 
 It's held to that in code rather than in good intentions. `src/gui/overlay.py` imports the engine, the director, the player and the library **exactly nowhere** — everything in and out goes over the message bus, and `tests/test_overlay.py` walks the file's imports to make sure it stays that way. One convenient `from audio_engine import ...` would quietly cost the property, with no symptom until somebody's campaign died for it.
 
@@ -140,11 +140,12 @@ You need **Python 3.10 or newer** (built and tested on 3.13). That's the whole r
 
 **1 · Install [Python](https://www.python.org/downloads/).** **Tick "Add Python to PATH"** on the very first screen. Skipping that box is a rite of passage nobody actually enjoys.
 
-**2 · Grab the repo.**
+**2 · Grab the source code.**
 
-```bash
-# the source folder
-```
+Download the source code zip from the **`_source_code`** folder on Google Drive:
+👉 [Google Drive: `_source_code` Archive](https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA)
+
+Unzip it into a folder of your choice.
 
 **3 · Run `launch.bat`.**
 
@@ -219,7 +220,7 @@ Three files, and they don't hold the same kinds of thing. This trips people up, 
 |---|---|---|
 | `xipod_config.json` | Next to the app | Your **folders**, and how the app behaves — crossfade length, transition style, keyboard shortcuts, interface size, shuffle, and your plugin and room recording. Not tracked in git; `xipod_config.example.json` shows the shape of it. |
 | `XComXiPod.ini` | Your game config folder | Your on/off switches, volumes and effects **for each part of the game** — none of these are in the JSON file — plus the track list the game reads. |
-| `xipod_presets.json` | Next to the app | Every sound you have saved, by the name you gave it. Empty on a fresh install; the owner's own presets are no longer shipped. |
+| `xipod_presets.json` | Next to the app | Every sound you have saved, by the name you gave it. Empty on a fresh install; custom presets are no longer bundled. |
 
 `XComXiPod.ini` is the odd one out, and it's worth knowing why it's still an `.ini` at all: it is a **contract with the mod's UnrealScript**. The app is the only thing that writes it and reads it back at startup, which is how your choices for each part of the game survive a restart. The half XCOM reads is the track list — `XiPodStates`, `XiPodTracks` and `XiPodStations` all walk it, which is how the console can list your tracks by where they play or by pack.
 

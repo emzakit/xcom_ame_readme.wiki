@@ -63,13 +63,11 @@ Victory and Defeat don't get one — they're one-off jingles, they play once and
 >
 > Folders the app already knows about are never mentioned: the `STATE_` folders themselves, anything one of your own stations points at, an installed pack, and any folder you've handed to a DJ. Empty folders are ignored too — a warning you learn to scroll past is worth less than no warning.
 
-> ### 🎯 Fill the Avenger folders first. Think twice about the combat ones.
+> ### 🎯 Tactical transitions: make sure log flushing is active
 >
-> **The strategy layer is where this design is at its best** — main menu, Avenger, Geoscape, squad select, victory, defeat. Unambiguous places you sit in for minutes. It just works.
+> Both exploration (`STATE_MISSION_EXPLORE`) and combat (`STATE_MISSION_COMBAT`) transitions work smoothly. The app detects firefights as soon as pods activate.
 >
-> **Combat and explore work too, but you may get results you didn't ask for.** A firefight isn't you walking into a new part of the game, and the sneaking/shooting switch isn't even ours — the app reads it out of **Music Modding System's own log lines**, after the fact, off a disk. It can arrive late, twice, or for a moment of being spotted that came to nothing.
->
-> So for the two mission folders, we honestly suggest **leaving them empty and using [Music Modding System music packs](https://steamcommunity.com/sharedfiles/filedetails/?id=757398474) instead.** That mod is required anyway, it's already the thing deciding when combat starts, and it doesn't have to tell us through a log file. [The reasoning in full](How-it-works#-where-this-works-well-and-where-it-doesnt).
+> To make sure combat music cuts in the exact second shooting starts rather than lagging behind Windows log buffers, **add `-forcelogflush` to your XCOM launch arguments**. See [Troubleshooting](Troubleshooting#-music-plays-over-cinematics).
 
 Full breakdown in `music_readme.md`, in your music folder.
 
@@ -556,4 +554,4 @@ Don't want any part of it? Untick **Check for updates when Anarchy Music Engine 
 >
 > There's an `update_manually.bat` in the app folder that opens the Drive folder for you. It's the one to reach for if a bad update stops the app starting at all, because a button inside the app is no use then — and because a plain batch file still works when nothing else in the folder does.
 
-Running from source? It'll just mention the new version and leave the rest to `git pull`.
+Running from source? The app will notify you when a new version is available. Source code lives in the [_source_code folder on Google Drive](https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA) — grab the latest zip from there.
