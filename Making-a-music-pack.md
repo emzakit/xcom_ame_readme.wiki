@@ -40,17 +40,11 @@ Think of it as handing someone else a copy of your tape.
 
 You'd be publishing audio to Steam **under your own account**, which makes it entirely your responsibility. Not mine. Not Valve's.
 
-The actual rules, no dressing up:
-
-- **Music you don't hold the rights to doesn't belong on the Workshop.** Ripping a commercial album, a film score or a radio station into a pack and publishing it is copyright infringement, however routine it looks across modding communities generally.
-- Valve acts on takedown notices. The realistic outcome is your item pulled and a strike landing on **your** account, not a stern warning.
-- Safe ground: **your own compositions**, music you have **explicit permission** to redistribute, or tracks under a licence that clearly allows it — Creative Commons, public domain, royalty-free libraries. Check the actual licence, and honour any credit it asks for.
-
 > **Just want a favourite album scoring your own Avenger? You don't need a pack for that.** Drop the files straight into your own `STATE_*` folders and enjoy them there. Nothing leaves your machine, and none of the above applies — that concern only kicks in the moment you publish something for other people to download.
 
 *Not legal advice — I'm a modder, not a lawyer. If you're genuinely unsure about a track, the safe answer is don't publish it.*
 
-Realistically, some of you will publish it anyway — that's just how this hobby goes, and I'm not pretending otherwise. So if you're going to gamble, gamble smart: things like radio station rips (GTA and friends), DJ sets, podcasts, or film and game scores tend to sit in much friendlier territory than a chart album ripped straight off a streaming service. A scraped mp3 collection is a far easier target for an automated takedown than most other content on here. Keep the risky stuff on your own desktop, where it's just for you.
+Realistically, some of you will publish it anyway (I know I probably will) — that's just how this hobby goes, and I'm not pretending otherwise. So if you're going to gamble, gamble smart: things like radio station mixes, (like GTA or your own), DJ sets, podcasts, or film and game scores tend to sit in much friendlier territory than a chart album ripped straight off a streaming service. Applying effects onto the mp3 will also help (like reverbs, radio effect, or adding radio static, crackles, audio dips in / out to simulate disruption and so on), because it destroys the original and makes it useless for anyone downloading it to use outside of the game engine.
 
 You're broadcasting under the Anarchy Music Engine banner now. ADVENT's not the only one who can end a station's run — so be smart about it.
 
