@@ -1,0 +1,11 @@
+# Shortcut files
+*.lnk
+*.url
+
+# Symlink to main readme
+README.md
+
+# OS cruft
+Thumbs.db
+desktop.ini
+.DS_Store
