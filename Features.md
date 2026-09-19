@@ -444,7 +444,25 @@ For this to work the pack needs an `"id"` line in its own settings file. A folde
 
 Subscribe to whatever sounds good and it turns up in the **Addons** tab on its own — nothing to unzip, nothing copied onto your drive.
 
-**Want one thing to start with? Take Resistance Radio.** Seven stations on the dial, and it's the pack [Radio Mode](#-radio-mode) was built around: switch Radio Mode on with it and you tune in mid-sentence rather than at the top of an episode, which is the entire effect in one subscribe.
+<br clear="left">
+
+#### 🎙️ Featured Pack: Resistance Radio Remade (XIPOD)
+
+<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3803922248">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_covers/mod_resistance_radio_remade.jpg" alt="Resistance Radio Remade" align="left" width="140" hspace="14">
+</a>
+
+The new and improved rebuild of the original [Resistance Radio mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2863096697), remade from the ground up for Anarchy Music Engine:
+
+- **[Steam Workshop: Resistance Radio Remade (XIPOD)](https://steamcommunity.com/sharedfiles/filedetails/?id=3803922248)**
+- **Four dedicated dial stations**, each with its own genre and tracklist:
+  - **The Sundown Frequency 89.3** — Blues
+  - **Boom-Bap Insurgency 96.1** — Hip-Hop
+  - **Doomsday Drivetime 104.7** — Pop
+  - **Scorched Earth Radio 66.6** — Rock
+- **Track Selection:** Unlike the original mod, you can pick and play the exact song you want directly from the overlay!
+- **Baked Reverb:** Audio has the original Avenger echo/reverb pre-baked into the files, so Anarchy Music Engine automatically bypasses its own filters (`fx: "none"`).
+- **Auto-Assigned DJs:** Shows up in the **Stations** tab automatically. If you subscribe to the [DJ personality packs](https://steamcommunity.com/workshop/filedetails/?id=3785517540), each host takes their booth automatically on launch (Roy Hollis on 89.3, Boom-Bap Steele on 96.1, Roxy on 104.7, Valentine Sable on 66.6). If not subscribed, stations play the music cleanly on their own.
 
 <br clear="left">
 
@@ -548,10 +566,16 @@ When you do open it, it names the version you're on and the version on offer, an
 
 Don't want any part of it? Untick **Check for updates when Anarchy Music Engine starts**.
 
+> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3801304028">
+>   <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_covers/anarchyme_binaries.jpg" alt="Anarchy Music Engine Binaries" align="left" width="110" hspace="12">
+> </a>
+>
 > 🤨 **Updated and nothing looks different?** Right-click `AnarchyME.exe` → Properties → Details and check the version. If it hasn't moved, grab the zip and unzip it by hand — that always works.
 >
 > It's in the [Workshop Binaries item](https://steamcommunity.com/sharedfiles/filedetails/?id=3801304028) if you're subscribed, sitting in `steamapps\workshop\content\268500\3801304028`, and in the [Drive folder](https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA) if you'd rather not go near Steam for it. Same zip either way. Unzip it somewhere of your own rather than running it out of the Workshop folder, for the reason [above](#steam-brings-you-the-zip).
 >
 > There's an `update_manually.bat` in the app folder that opens the Drive folder for you. It's the one to reach for if a bad update stops the app starting at all, because a button inside the app is no use then — and because a plain batch file still works when nothing else in the folder does.
+>
+> <br clear="left">
 
 Running from source? The app will notify you when a new version is available. Source code lives in the [_source_code folder on Google Drive](https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA) — grab the latest zip from there.

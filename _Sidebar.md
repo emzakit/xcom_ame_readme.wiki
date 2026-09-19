@@ -23,5 +23,6 @@
 - [**Install pack**](https://steamcommunity.com/workshop/filedetails/?id=3801328303) — *everything you need, one subscribe*
   - *Unzip the app somewhere of your own — Steam wipes that folder every update*
   - [Google Drive](https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA) — *the app on its own, as a fallback*
+- [**Resistance Radio Remade**](https://steamcommunity.com/sharedfiles/filedetails/?id=3803922248) — *4 dial stations & auto-assigned DJs*
 - [Music packs](https://steamcommunity.com/workshop/filedetails/?id=3785517540) — *soundtracks, stations and DJs*
 - [Report a bug](https://github.com/emzakit/xcom_ame_readme/issues)

@@ -140,6 +140,16 @@ Because you can do that! Imagine a single pack that provides:
 4. **Adaptive Battlefield Combat:** Special combat music that automatically kicks in when fighting in sewers (`TUN`) or facing down the Chosen Assassin.
 5. **Dynamic Event Interruptions:** Custom voice lines that duck the music when a soldier bleeds out or when the squad pulls off a flawless area wipe!
 
+> 📻 **Real-World Showcase: [Resistance Radio Remade (XIPOD)](https://steamcommunity.com/sharedfiles/filedetails/?id=3803922248)**
+>
+> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3803922248">
+>   <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_covers/mod_resistance_radio_remade.jpg" alt="Resistance Radio Remade" align="left" width="130" hspace="14">
+> </a>
+>
+> Rebuilt from the ground up for Anarchy Music Engine from the original [Resistance Radio mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2863096697). It features four full radio stations (Blues on 89.3, Hip-Hop on 96.1, Pop on 104.7, Rock on 66.6) with baked reverb, exact track selection from the overlay, and auto-assigned DJ packs (Roy Hollis, Boom-Bap Steele, Roxy, Valentine Sable)!
+>
+> <br clear="left">
+
 <details open>
 <summary><b>🔥 Full Multi-Layer Hybrid Recipe (JSON)</b> — click to view</summary>
 

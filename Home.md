@@ -60,6 +60,10 @@ Skip this step and your music plays straight over every cinematic. [Here's why t
 
 ### 3 · Find the zip, and unzip it somewhere of your own
 
+<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3801304028">
+  <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_covers/anarchyme_binaries.jpg" alt="Anarchy Music Engine Binaries" align="right" width="130" hspace="14">
+</a>
+
 Steam puts it in `steamapps\workshop\content\268500\3801304028`.
 
 The quickest way there: right-click **XCOM 2 in Steam → Manage → Browse local files**. That opens `steamapps\common\XCOM 2`. Go **up two folders** to `steamapps`, then down into `workshop\content\268500\3801304028`.
@@ -71,6 +75,8 @@ The quickest way there: right-click **XCOM 2 in Steam → Manage → Browse loca
 > **Can't see the new version yet?** Steam only refreshes Workshop items for games you have installed, and usually only when the game starts. Launch XCOM once and look again. In a hurry, or not on Steam? The same zip is in the **[Google Drive folder](https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA)**.
 
 > 🛡️ **Antivirus stopped you?** That's a false alarm, and [here's the honest reason why](Troubleshooting#-flagged-as-a-virus).
+
+<br clear="right">
 
 ### 4 · Tell the app where things are
 
@@ -185,6 +191,7 @@ You'll need `-allowconsole` in your launch options first. Full list: **[Console 
 - 📂 Which folder plays where — `music_readme.md`, in your music folder
 - ⬇️ [The install pack](https://steamcommunity.com/workshop/filedetails/?id=3801328303) — all three items in one subscribe
 - ⬇️ [The app's zip on Google Drive](https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA) — the fallback, and where the app's own updater looks
+- 📻 [Resistance Radio Remade (XIPOD)](https://steamcommunity.com/sharedfiles/filedetails/?id=3803922248) — the flagship 4-station radio overhaul with auto-assigned DJs
 - 📻 [The music pack collection](https://steamcommunity.com/workshop/filedetails/?id=3785517540) — the packs we've put out, in one place
 - 🐛 [Report a bug](https://github.com/emzakit/xcom_ame_readme/issues)
 
