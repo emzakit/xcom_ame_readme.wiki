@@ -65,6 +65,9 @@ You're broadcasting under the Anarchy Music Engine banner now. ADVENT's not the 
 3. **The Alternative Mod Uploader** (only needed if publishing to Steam Workshop):
    [Steam Workshop Link](https://steamcommunity.com/sharedfiles/filedetails/?id=1134322341). A standalone tool that handles uploads with zero SDK clutter.
 
+> 🔄 **Converting from Music Modding System (MMS)?**
+> If you already have MMS mods, you don't need to rebuild them from scratch or unpack `.upk` files by hand. The **MMS Converter** tab in the app discovers your installed MMS mods and extracts their audio into ready-to-use Anarchy Music Engine packs automatically!
+
 ---
 
 ## ⚡ Quickstart: Build a pack in 5 minutes
@@ -146,7 +149,7 @@ Because you can do that! Imagine a single pack that provides:
 >   <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_covers/mod_resistance_radio_remade.jpg" alt="Resistance Radio Remade" align="left" width="130" hspace="14">
 > </a>
 >
-> Rebuilt from the ground up for Anarchy Music Engine from the original [Resistance Radio mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2863096697). It features four full radio stations (Blues on 89.3, Hip-Hop on 96.1, Pop on 104.7, Rock on 66.6) with baked reverb, exact track selection from the overlay, and auto-assigned DJ packs (Roy Hollis, Boom-Bap Steele, Roxy, Valentine Sable)!
+> Rebuilt from the ground up for Anarchy Music Engine from the original [Resistance Radio mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2863096697). It features eight full radio stations across blues, hip-hop, dance, classic rock, rock, metal, pop, and electro with baked reverb, exact track selection from the overlay, and auto-assigned DJ packs (Roy Hollis, Boom-Bap Steele, Roxy, Valentine Sable, Jetpack Jimmy, Duke Van Halen, Sister Don Daddy Cool, and DJ Donk On It)!
 >
 > <br clear="left">
 
@@ -449,6 +452,16 @@ Customize the shortwave static heard when tuning into your station:
 }
 ```
 *Tuning audio resolution order: Station's own SFX -> Music folder's SFX -> Addon pack SFX -> Base mod default SFX.*
+
+### Custom Track Titles: `track_names`
+Instead of having filenames like `combat_01.mp3` or `track_14.ogg` show up in the in-game overlay, map filenames to clean, readable song titles:
+```json
+"track_names": {
+  "combat_01.mp3": "Viper's Nest - Tactical Mix",
+  "track_14.ogg": "Resistance Underground (feat. Mox)"
+}
+```
+*Mapped titles display cleanly in the overlay and console. Any track not mapped safely falls back to its filename on disk.*
 
 </details>
 

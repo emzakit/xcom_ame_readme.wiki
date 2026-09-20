@@ -25,6 +25,41 @@ doesn't matter.
 
 <!-- releases below, newest first -->
 
+## v2.1.3
+
+Support for DJ packs bundled in the Workshop Binaries item, and station track names.
+
+
+**WORKSHOP BINARIES DJ PACK DISCOVERY**
+DJ packs bundled directly inside the Steam Workshop binaries item (under DJs/)
+are now automatically discovered. Workshop items were previously scanned only
+one folder deep; the binaries item is now searched up to three folders deep,
+so bundled presenter packs appear on the Addons tab ready to enable.
+
+
+**TRACK NAMES FROM PACK SETTINGS**
+Stations playing tracks from an addon now read custom track name overrides
+defined in the pack's settings file, rather than falling back to raw filenames
+in the in-game overlay.
+
+
+**TEMPLATE PACKS ARE NOT ACTIVE PACKS**
+The template folder provided for pack authors is now tagged as a template,
+preventing it from appearing as an empty selectable music pack in the Addons
+list.
+
+### Checksums for this build
+
+**[Scan report for this build's exe](https://www.virustotal.com/gui/file/2a73791c73d88c03efa2e51b4937b05aa78bf1a9cf14ac670b34b85386ca285b)**
+
+| | |
+|---|---|
+| Download | `AnarchyME_v2.1.3.zip` |
+| Size | 88,322,840 bytes (84 MB) |
+| Zip checksum (SHA-256) | `b279638dd4db4415c2c36c8e8204e3d95c40d02c26d8f17ec73b10388f6ee0fd` |
+| `AnarchyME.exe` checksum (SHA-256) | `2a73791c73d88c03efa2e51b4937b05aa78bf1a9cf14ac670b34b85386ca285b` |
+
+
 ## v2.1.2
 
 Fixes for v2.1.1, and a note about the overlay.

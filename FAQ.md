@@ -62,3 +62,23 @@ Wwise reacts instantly. We react to a line turning up in a log file, so the fast
 For a radio station that mostly doesn't matter — you're picking a record for the next four minutes, not ducking a gunshot.
 
 Where it *does* bite is the thing we've documented rather than buried: a cinematic starts, XCOM stops writing to its log until the film's over, and the news of it arrives far too late to be any use. That's a real limit of listening to a log, and no amount of cleverness fixes it. It's why the mod shouts *before* a cinematic starts instead of reacting when one does.
+
+---
+
+## 🎙️ Where do the DJ personality packs come from?
+
+**They're already bundled with the app!**
+
+All eight official DJ packs (Roy Hollis, Boom-Bap Steele, Roxy, Valentine Sable, Jetpack Jimmy, Duke Van Halen, Sister Don Daddy Cool, and DJ Donk On It) are bundled directly inside the Steam Workshop binaries item (`3801304028` under `DJs/`).
+
+When you subscribe to the binaries item, Anarchy Music Engine searches that folder automatically and lists the presenters in your **Addons** tab and **Stations** dropdowns ready to host your stations.
+
+---
+
+## 🔄 Can I bring over my old Music Modding System (MMS) mods?
+
+**Yes, with one click in the app.**
+
+Open the **MMS Converter** tab in the app. It scans your Steam Workshop subscriptions (or lets you browse to any mod folder on disk) for MMS packs. Pick the mods you want, choose your export format (lossless **WAV**, compact **MP3**, or modern **OGG Opus**), and hit **Convert Selected**.
+
+The app extracts the audio out of the `.upk` files and builds clean, native Anarchy Music Engine addons with valid state folders and settings files.

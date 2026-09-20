@@ -17,6 +17,7 @@ Just want it playing? [Home](Home) is four steps and you're done.
 - [Effects](#-effects)
 - [The in-game overlay](#-the-in-game-overlay)
 - [Music addons](#-music-addons)
+- [MMS Converter](#-mms-converter)
 - [Driving it without the window](#-driving-it-without-the-window)
 - [Staying up to date](#-staying-up-to-date)
 
@@ -440,7 +441,7 @@ For this to work the pack needs an `"id"` line in its own settings file. A folde
   <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/xipod_artwork.png" align="left" width="120" hspace="14">
 </a>
 
-**[The addon collection](https://steamcommunity.com/workshop/filedetails/?id=3785517540)** — soundtracks, stations and DJs, all free, all built with this app.
+**[The addon collection](https://steamcommunity.com/workshop/filedetails/?id=3785517540)** — soundtracks and stations, all free, all built with this app. (All 8 official DJ packs come pre-bundled directly in the app binaries, so you don't even need to subscribe to them individually!)
 
 Subscribe to whatever sounds good and it turns up in the **Addons** tab on its own — nothing to unzip, nothing copied onto your drive.
 
@@ -455,14 +456,18 @@ Subscribe to whatever sounds good and it turns up in the **Addons** tab on its o
 The new and improved rebuild of the original [Resistance Radio mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2863096697), remade from the ground up for Anarchy Music Engine:
 
 - **[Steam Workshop: Resistance Radio Remade (XIPOD)](https://steamcommunity.com/sharedfiles/filedetails/?id=3803922248)**
-- **Four dedicated dial stations**, each with its own genre and tracklist:
-  - **The Sundown Frequency 89.3** — Blues
-  - **Boom-Bap Insurgency 96.1** — Hip-Hop
-  - **Doomsday Drivetime 104.7** — Pop
-  - **Scorched Earth Radio 66.6** — Rock
-- **Track Selection:** Unlike the original mod, you can pick and play the exact song you want directly from the overlay!
+- **Eight dedicated dial stations**, each with its own genre, tracklist, and custom track names:
+  - **The Sundown Frequency 89.3** — Blues (hosted by DJ Roy Hollis)
+  - **Boom-Bap Insurgency 96.1** — Hip-Hop (hosted by DJ Boom-Bap Steele)
+  - **Doomsday Drivetime 104.7** — Dance (hosted by DJ Roxy)
+  - **Scorched Earth Radio 66.6** — Classic Rock (hosted by DJ Valentine Sable)
+  - **High-Altitude Truth 99.9** — Rock (hosted by DJ Jetpack Jimmy)
+  - **Demoncrusher 61.6** — Metal (hosted by DJ Duke Van Halen)
+  - **Sorry Baby 106.9** — Pop (hosted by DJ Sister Don Daddy Cool)
+  - **Donk FM 108.4** — Electro / Donk (hosted by DJ Donk On It)
+- **Track Selection & Titles:** Unlike the original mod, you can browse and play the exact song you want directly from the overlay, with human-readable track names.
 - **Baked Reverb:** Audio has the original Avenger echo/reverb pre-baked into the files, so Anarchy Music Engine automatically bypasses its own filters (`fx: "none"`).
-- **Auto-Assigned DJs:** Shows up in the **Stations** tab automatically. If you subscribe to the [DJ personality packs](https://steamcommunity.com/workshop/filedetails/?id=3785517540), each host takes their booth automatically on launch (Roy Hollis on 89.3, Boom-Bap Steele on 96.1, Roxy on 104.7, Valentine Sable on 66.6). If not subscribed, stations play the music cleanly on their own.
+- **Auto-Assigned DJs:** Shows up in the **Stations** tab automatically. All 8 DJ packs ship bundled directly inside the [Workshop Binaries item (3801304028)](https://steamcommunity.com/sharedfiles/filedetails/?id=3801304028) under `DJs/`! Each host takes their booth automatically on launch. If a DJ is disabled or not present, the station plays cleanly on its own.
 
 <br clear="left">
 
@@ -475,6 +480,28 @@ The new and improved rebuild of the original [Resistance Radio mod](https://stea
 > ⚠️ Publishing a pack means uploading audio to Steam **under your own account**, so what's in it is on you. Your own music, or something you've been explicitly allowed to share. The guide leads with this for a reason.
 
 Only want an album scoring your own campaign, nothing more? **You don't need a pack for that.** Just drop the files straight into your own `STATE_*` folders.
+
+---
+
+## 🔄 MMS Converter
+
+**Turn your existing Music Modding System (MMS) mods into Anarchy Music Engine addons in one click.**
+
+If you have spent years collecting MMS music packs on the Steam Workshop, you do not have to leave them behind or unpack them by hand. The **MMS Converter** tab scans your subscribed Workshop items (and lets you browse for any loose mod folder on your disk) to discover installed MMS mods.
+
+### How it works
+1. Open the **MMS Converter** tab.
+2. The list populates with all detected MMS mods, showing their title, author, published ID, and track count.
+3. Select the pack(s) you wish to convert.
+4. Choose your **Export format**:
+   - **WAV** — bit-identical PCM audio extracted directly from the `.upk` package with zero generation loss.
+   - **MP3** — high quality encoding that saves substantial disk space.
+   - **OGG (Opus)** — modern, ultra-efficient container with pristine clarity.
+5. Click **Convert Selected**.
+
+The converter extracts the audio, creates standard `STATE_*` folders (e.g. `STATE_MISSION_COMBAT`, `STATE_AVENGER`, `STATE_SHELL_MENU`), maps the cue loops and explore/combat transitions, and writes a valid `xipod_settings.json` descriptor.
+
+Converted packs land right in your music library or addons folder, ready to enable immediately on the **Addons** tab!
 
 ---
 

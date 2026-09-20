@@ -99,10 +99,17 @@ Some packs don't ship music. They ship a **person** — the jingles, the station
 
 You get a DJ with patter. The DJ gets four thousand of your MP3s. Everybody wins, and nobody has to post four gigabytes of somebody else's music around to make it happen.
 
-To use one:
-1. Install the pack the way you'd install any pack — subscribe on the Workshop, or drop the folder into your music folder.
+> 🎁 **8 Bundled DJs:** All eight official DJ packs (Roy Hollis, Boom-Bap Steele, Roxy, Valentine Sable, Jetpack Jimmy, Duke Van Halen, Sister Don Daddy Cool, and DJ Donk On It) ship bundled directly inside the Steam Workshop binaries item (`3801304028` under `DJs/`). When you subscribe to the app, they're discovered automatically!
+>
+> 📻 **Automatic booth assignment:** Station packs like **Resistance Radio Remade** declare their own hosts. When both the station pack and DJs are present, the app automatically pairs each presenter to their booth without you lifting a finger.
+
+To use one manually:
+1. Install the pack — subscribe on the Workshop, use the bundled DJs, or drop a pack into your music folder.
 2. Switch it on in the **Addons** tab.
 3. It turns up in the **DJ** dropdown on every station card. Pick it there.
+
+### Track names on the dial
+When a station plays audio from an addon pack whose `xipod_settings.json` includes custom `track_names`, the overlay shows clean, formatted song titles and artist names rather than raw file names on disk.
 
 ### Preview — hear them first
 Two buttons, one per half of what a presenter brings. **Preview Jingle** plays the station ident. **Preview DJ** plays them talking.

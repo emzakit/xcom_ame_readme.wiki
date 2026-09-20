@@ -171,7 +171,7 @@ You'll need `-allowconsole` in your launch options first. Full list: **[Console 
 
 | Page | What's in it |
 |---|---|
-| **[Features](Features)** | The full tour — Radio Mode, the overlay, effects, music packs, settings for each part of the game |
+| **[Features](Features)** | The full tour — Radio Mode, the overlay, effects, music packs, MMS converter, settings for each part of the game |
 | **[Troubleshooting](Troubleshooting)** | Two soundtracks at once, dead silence, antivirus panic, known gremlins |
 | **[Console commands](Console-commands)** | All eighteen — the fallback for exclusive fullscreen |
 | **[Programme a station](The-format-clock)** | Running orders, idents, DJ links — a station with a real shape instead of shuffle |
@@ -191,7 +191,7 @@ You'll need `-allowconsole` in your launch options first. Full list: **[Console 
 - 📂 Which folder plays where — `music_readme.md`, in your music folder
 - ⬇️ [The install pack](https://steamcommunity.com/workshop/filedetails/?id=3801328303) — all three items in one subscribe
 - ⬇️ [The app's zip on Google Drive](https://drive.google.com/drive/folders/1ALThBR63ANKujNiqlUrygeqxSCVFXRHA) — the fallback, and where the app's own updater looks
-- 📻 [Resistance Radio Remade (XIPOD)](https://steamcommunity.com/sharedfiles/filedetails/?id=3803922248) — the flagship 4-station radio overhaul with auto-assigned DJs
+- 📻 [Resistance Radio Remade (XIPOD)](https://steamcommunity.com/sharedfiles/filedetails/?id=3803922248) — the flagship 8-station radio overhaul with auto-assigned DJs
 - 📻 [The music pack collection](https://steamcommunity.com/workshop/filedetails/?id=3785517540) — the packs we've put out, in one place
 - 🐛 [Report a bug](https://github.com/emzakit/xcom_ame_readme/issues)
 

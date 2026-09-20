@@ -246,6 +246,7 @@ Drop `.wav`, `.aiff`, `.aif` or `.flac` room recordings into the `impulses` fold
 3. **Check Options → Workshop Folder** to make sure the app knows where Steam downloads mods.
 4. **Dropped into your music folder?** It needs a folder of its own, sitting *alongside* your music folders — not *inside* one.
 5. **Pack needs an `"id"` line** in `xipod_settings.json` (1 to 64 alphanumeric characters, `-` or `_`).
+6. **Template folders are ignored:** Folders marked with `"template": true` (such as the shipped starter template) are intentionally hidden from the playable addons list.
 
 </details>
 
