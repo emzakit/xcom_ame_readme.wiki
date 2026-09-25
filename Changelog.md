@@ -50,14 +50,14 @@ list.
 
 ### Checksums for this build
 
-**[Scan report for this build's exe](https://www.virustotal.com/gui/file/2a73791c73d88c03efa2e51b4937b05aa78bf1a9cf14ac670b34b85386ca285b)**
+**[Scan report for this build's exe](https://www.virustotal.com/gui/file/d25f2341685732a33a2e6cbb1a4d7ab4e83dda70cb6ac671b666d2e6ebc47107)**
 
 | | |
 |---|---|
 | Download | `AnarchyME_v2.1.3.zip` |
 | Size | 88,322,840 bytes (84 MB) |
-| Zip checksum (SHA-256) | `b279638dd4db4415c2c36c8e8204e3d95c40d02c26d8f17ec73b10388f6ee0fd` |
-| `AnarchyME.exe` checksum (SHA-256) | `2a73791c73d88c03efa2e51b4937b05aa78bf1a9cf14ac670b34b85386ca285b` |
+| Zip checksum (SHA-256) | `6b44103d3923637114544cb87d8b69d2b9a3753add7009da1e93eb5af2fff66c` |
+| `AnarchyME.exe` checksum (SHA-256) | `d25f2341685732a33a2e6cbb1a4d7ab4e83dda70cb6ac671b666d2e6ebc47107` |
 
 
 ## v2.1.2
