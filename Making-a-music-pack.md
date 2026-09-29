@@ -118,9 +118,122 @@ Keep the one you need and delete the other two, or write everything directly int
 
 </details>
 
+## 5. Test it
+
+**You don't need to launch XCOM to test your pack.**
+
+1. In Anarchy Music Engine, open **Options** and set your **Addon Testing / Offline Mod Folder** to any working directory.
+2. Place your pack folder inside it.
+3. Head to the **Addons** tab and click **Refresh**. Your pack appears with a **TEST** badge and total track count. Tick it ON.
+4. Switch to the **Test Bench** tab, click **Arm test mode**, and click each game state button to audition transitions and playback.
+5. Click **Disarm** when finished.
+
+*Cards display badges indicating pack origin: **TEST** (testing folder), **Workshop Folder** (Steam subscribed), or **Music Library Folder** (local music folder).*
+
 ---
 
-## 🎛️ The Big Three: Soundtrack, Station, or DJ?
+## 6. Upload it
+
+Upload using the [Alternative Mod Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=1134322341):
+
+1. Launch Steam, then launch the Alternative Mod Uploader.
+2. Click **Upload…** (top right) — **use this button once per new pack**.
+3. Browse to your pack folder and select your `.XComMod` file.
+4. Fill in details:
+   - **Put `(XIPOD)` in your Steam Workshop title** (e.g. `Synthwave Resistance Radio (XIPOD)`). This makes your pack discoverable in the Workshop collection.
+   - Replace `ModPreview.jpg` in your folder with custom cover art (keep under 1,000,000 bytes; 512×512 recommended). This also displays in the in-game overlay!
+5. Click **Upload**, then select your `.x2proj` file when prompted.
+
+---
+
+## 7. Updating a pack you already published
+
+> ⚠️ **DO NOT click the main "Upload…" button to update!**
+> That creates an entirely new duplicate Workshop item and burns a fresh ID.
+
+To update an existing pack:
+1. In the Alternative Mod Uploader's item list, find your pack.
+2. Click the **item row**.
+3. Click **Upload a new version** or **Edit Item**.
+
+---
+
+## 📻 Stations & The In-Game Dial
+
+<details>
+<summary><b>Click to expand Station UI controls & configuration</b></summary>
+
+Stations can be built by pack authors or crafted directly by players in the app's **Stations** tab:
+
+1. **Creating a station in GUI:** Type a name, hit **Create station**, choose a music folder with **Browse…**, and tick the game screens it plays on.
+2. **Default Station:** When multiple stations claim the same screen (e.g. two stations claiming the Avenger), the **Default station** button decides which one starts on launch.
+3. **Assigning a DJ:** Pick any installed DJ pack from the dropdown. Audition them beforehand using **Preview Jingle** and **Preview DJ**.
+4. **Songs between links:** Controls how many tracks play between DJ appearances (starts at 5 by default).
+5. **Break filters:** Toggle check boxes for *Jingles*, *Station idents*, *Ads*, *News*, *Weather*, or specific DJ banter styles (*Stories*, *Rants*).
+6. **In-game dial (`Ctrl+Alt+R`):** Shows active stations and allows immediate manual tuning while in-game.
+</details>
+
+---
+
+## Troubleshooting
+
+<details>
+<summary><b>Click to expand common issues & fixes</b></summary>
+
+- **Pack doesn't appear in Addons:** Click **Refresh**. Verify the file is named `xipod_settings.json` (not `xipod_settings.json.txt`). Verify JSON syntax with no stray commas or unescaped backslashes.
+- **Pack appears with 0 tracks:** Ensure audio files sit directly in the state folders, not buried in sub-subfolders (unless specified via format clock).
+- **Pack has tracks but nothing plays:** Check that the game state you're on has audio assigned. Make sure forward slashes (`/`) are used in JSON paths.
+- **Station not appearing on dial:** Verify `"type": "radio"` is set, or that the station is declared in `"dial": { ... }` in `xipod_settings.json`. Remember that `type` cannot be set from a clock file.
+- **DJ has no music:** A DJ pack requires the listener to assign it to a station pointing at their music library. Check that the station card has a valid music folder selected.
+
+</details>
+
+---
+
+## 📚 Reference Tables
+
+<details>
+<summary><b>Folder Names (Game States)</b></summary>
+
+| Name | When it plays |
+|---|---|
+| `STATE_SHELL_MENU` | Main menu |
+| `STATE_AVENGER` | Avenger strategy deck |
+| `STATE_GEOSCAPE` | Geoscape holographic map |
+| `STATE_SQUADSELECT` | Squad loadout screen |
+| `STATE_MISSION_EXPLORE` | In mission, concealed / stealth |
+| `STATE_MISSION_COMBAT` | In mission, active combat firefight |
+| `STATE_VICTORY` | Mission accomplished |
+| `STATE_DEFEAT` | Squad wiped / mission failed |
+| `STATE_RESISTANCE_RADIO` | Radio mode broadcast |
+
+*Each of the first six states also supports a `_LOOP` variant (e.g. `STATE_AVENGER_LOOP`) for repeated track playback.*
+
+</details>
+
+<details>
+<summary><b>Template Files Reference</b></summary>
+
+| File | Purpose |
+|---|---|
+| `xipod_settings.json` | Master pack declaration (identity, folders, stations, fx, force). |
+| `xipod_clock_soundtrack.json` | Running order for soundtrack packs. |
+| `xipod_clock_station.json` | Running order for radio station packs. |
+| `xipod_clock_dj.json` | Running order for DJ host packs. |
+| `ModPreview.jpg` | Steam preview image and in-game overlay album art. |
+| `<name>.XComMod` | Mod metadata file read by the uploader. |
+| `<name>.x2proj` | Linking file for the uploader. |
+
+</details>
+
+---
+
+# I wanna do MORE!
+
+Good news! You can!
+
+<details>
+<summary><b>Soundtrack, Station, or DJ?</b></summary>
 
 Your pack can be one of three primary flavors:
 
@@ -130,9 +243,12 @@ Your pack can be one of three primary flavors:
 | **Station** | A radio station that sits on the in-game overlay dial (`Ctrl+Alt+R`). The player tunes in deliberately, and it stays playing across screens. | Add `"type": "radio"` or list station entries under `"dial"` in `xipod_settings.json`. |
 | **DJ / Host** | A personality pack with **no music of their own**. Jingles, idents, banter, and adverts that host the listener's own music library! | Add `"type": "host"` in `xipod_settings.json` and use `"yours": true` in the clock. |
 
+</details>
+
 ---
 
-## 💥 The Powerhouse: Combining Clock, Soundtrack, DJ, and Stations
+<details>
+<summary><b>💥 The Powerhouse: Combining Clock, Soundtrack, DJ, and Stations</b></summary>
 
 Here is where Anarchy Music Engine truly shines. You are not forced to pick just *one* type. **You can combine all of them into a single, cohesive mod pack!**
 
@@ -140,8 +256,7 @@ Because you can do that! Imagine a single pack that provides:
 1. **Atmospheric Background Soundtrack:** Moody synth on the Avenger and tense ambient music during stealth exploration.
 2. **Dedicated In-Game Radio Station:** A dial station ("Resistance FM 101.4") that players can tune to whenever they want.
 3. **Charismatic Radio DJ:** A presenter who pops in between songs on that station to crack jokes about Advent Burgers and whine about missing 99% hit chance shots.
-4. **Adaptive Battlefield Combat:** Special combat music that automatically kicks in when fighting in sewers (`TUN`) or facing down the Chosen Assassin.
-5. **Dynamic Event Interruptions:** Custom voice lines that duck the music when a soldier bleeds out or when the squad pulls off a flawless area wipe!
+4. **Adaptive Battlefield Combat:** Special combat music that automatically kicks in when facing down the Chosen.
 
 > 📻 **Real-World Showcase: [Resistance Radio Remade (XIPOD)](https://steamcommunity.com/sharedfiles/filedetails/?id=3803922248)**
 >
@@ -152,6 +267,8 @@ Because you can do that! Imagine a single pack that provides:
 > Rebuilt from the ground up for Anarchy Music Engine from the original [Resistance Radio mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2863096697). It features eight full radio stations across blues, hip-hop, dance, classic rock, rock, metal, pop, and electro with baked reverb, exact track selection from the overlay, and auto-assigned DJ packs (Roy Hollis, Boom-Bap Steele, Roxy, Valentine Sable, Jetpack Jimmy, Duke Van Halen, Sister Don Daddy Cool, and DJ Donk On It)!
 >
 > <br clear="left">
+
+</details>
 
 <details open>
 <summary><b>🔥 Full Multi-Layer Hybrid Recipe (JSON)</b> — click to view</summary>
@@ -251,13 +368,6 @@ Here is how you wire the entire hybrid beast in `xipod_settings.json`:
   }
 }
 ```
-
-### Why this setup is legendary:
-- **Zero collisions:** Background soundtrack handles normal gameplay seamlessly.
-- **Dial station:** Players can open the overlay and switch over to Resistance FM at any time.
-- **Context-aware combat:** If the mission is in the sewers, "Combat In The Sewers" overrides the default combat music. If the Assassin appears, her boss theme takes top priority!
-- **Battlefield reactivity:** When a soldier goes down, the game ducks music by 12 dB and plays your panic transmission.
-
 </details>
 
 ---
@@ -338,10 +448,14 @@ The listener assigns Echo to their own station, points it at 4,000 of their own 
 
 ---
 
-## 🗺️ Scoring the Battlefield
+## 🗺️ EXPERIMENTAL: Scoring the Battlefield
 
 <details>
 <summary><b>Click to expand battlefield conditions & reactive events</b> — scoring biomes, missions, and Chosen</summary>
+
+Sometimes this works well, sometimes it doesn't...
+
+Mission source, Chosen and boss wiring work best.
 
 You can set up custom tactical stations that take over during missions based on exact battlefield conditions.
 
@@ -362,7 +476,10 @@ Inside a station definition, combine `state: "state_mission_combat"` with:
 - A station with `biome: "TUN"` wins in sewers over the general station.
 - A station with `biome: "TUN"` AND `chosen: "ChosenAssassin"` beats everything when facing the Assassin underground!
 
-### 💥 Reactive Battlefield Events
+### 💥 EXPERIMENTAL: Reactive Battlefield Events
+
+Sometimes it works great, other times it does not...
+
 Events trigger in real time when combat situations unfold, immediately ducking the music by 12 dB:
 ```json
 "events": {
@@ -381,25 +498,6 @@ Supported event triggers:
 - `chosen_appeared` · `ruler_appeared`
 
 *Events have built-in cooldowns and priority arbitration so multiple clips never talk over each other.*
-
-</details>
-
----
-
-## 📻 Stations & The In-Game Dial
-
-<details>
-<summary><b>Click to expand Station UI controls & configuration</b></summary>
-
-Stations can be built by pack authors or crafted directly by players in the app's **Stations** tab:
-
-1. **Creating a station in GUI:** Type a name, hit **Create station**, choose a music folder with **Browse…**, and tick the game screens it plays on.
-2. **Default Station:** When multiple stations claim the same screen (e.g. two stations claiming the Avenger), the **Default station** button decides which one starts on launch.
-3. **Assigning a DJ:** Pick any installed DJ pack from the dropdown. Audition them beforehand using **Preview Jingle** and **Preview DJ**.
-4. **Songs between links:** Controls how many tracks play between DJ appearances (starts at 5 by default).
-5. **Break filters:** Toggle check boxes for *Jingles*, *Station idents*, *Ads*, *News*, *Weather*, or specific DJ banter styles (*Stories*, *Rants*).
-6. **In-game dial (`Ctrl+Alt+R`):** Shows active stations and allows immediate manual tuning while in-game.
-
 </details>
 
 ---
@@ -465,112 +563,4 @@ Instead of having filenames like `combat_01.mp3` or `track_14.ogg` show up in th
 
 </details>
 
----
-
-## 5. Test it
-
-**You don't need to launch XCOM to test your pack.**
-
-1. In Anarchy Music Engine, open **Options** and set your **Addon Testing / Offline Mod Folder** to any working directory.
-2. Place your pack folder inside it.
-3. Head to the **Addons** tab and click **Refresh**. Your pack appears with a **TEST** badge and total track count. Tick it ON.
-4. Switch to the **Test Bench** tab, click **Arm test mode**, and click each game state button to audition transitions and playback.
-5. Click **Disarm** when finished.
-
-*Cards display badges indicating pack origin: **TEST** (testing folder), **Workshop Folder** (Steam subscribed), or **Music Library Folder** (local music folder).*
-
----
-
-## 6. Upload it
-
-Upload using the [Alternative Mod Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=1134322341):
-
-1. Launch Steam, then launch the Alternative Mod Uploader.
-2. Click **Upload…** (top right) — **use this button once per new pack**.
-3. Browse to your pack folder and select your `.XComMod` file.
-4. Fill in details:
-   - **Put `(XIPOD)` in your Steam Workshop title** (e.g. `Synthwave Resistance Radio (XIPOD)`). This makes your pack discoverable in the Workshop collection.
-   - Replace `ModPreview.jpg` in your folder with custom cover art (keep under 1,000,000 bytes; 512×512 recommended). This also displays in the in-game overlay!
-5. Click **Upload**, then select your `.x2proj` file when prompted.
-
----
-
-## 7. Updating a pack you already published
-
-> ⚠️ **DO NOT click the main "Upload…" button to update!**
-> That creates an entirely new duplicate Workshop item and burns a fresh ID.
-
-To update an existing pack:
-1. In the Alternative Mod Uploader's item list, find your pack.
-2. Click the **item row**.
-3. Click **Upload a new version** or **Edit Item**.
-
----
-
-## Handing a pack to a friend
-
-Share packs directly without Steam:
-1. Zip up your pack folder.
-2. Give your pack an `"id"` in `xipod_settings.json`:
-   ```json
-   {
-     "name": "My Pack",
-     "id": "my-unique-pack-id"
-   }
-   ```
-   *(The `"id"` preserves enabled/disabled states across folder renames).*
-3. Have your friend unzip the folder directly into their **Music Library Folder** (beside their `STATE_*` folders, never inside one).
-4. Click **Refresh** in the **Addons** tab and enable it!
-
----
-
-## Troubleshooting
-
-<details>
-<summary><b>Click to expand common issues & fixes</b></summary>
-
-- **Pack doesn't appear in Addons:** Click **Refresh**. Verify the file is named `xipod_settings.json` (not `xipod_settings.json.txt`). Verify JSON syntax with no stray commas or unescaped backslashes.
-- **Pack appears with 0 tracks:** Ensure audio files sit directly in the state folders, not buried in sub-subfolders (unless specified via format clock).
-- **Pack has tracks but nothing plays:** Check that the game state you're on has audio assigned. Make sure forward slashes (`/`) are used in JSON paths.
-- **Station not appearing on dial:** Verify `"type": "radio"` is set, or that the station is declared in `"dial": { ... }` in `xipod_settings.json`. Remember that `type` cannot be set from a clock file.
-- **DJ has no music:** A DJ pack requires the listener to assign it to a station pointing at their music library. Check that the station card has a valid music folder selected.
-
-</details>
-
----
-
-## 📚 Reference Tables
-
-<details>
-<summary><b>Folder Names (Game States)</b></summary>
-
-| Name | When it plays |
-|---|---|
-| `STATE_SHELL_MENU` | Main menu |
-| `STATE_AVENGER` | Avenger strategy deck |
-| `STATE_GEOSCAPE` | Geoscape holographic map |
-| `STATE_SQUADSELECT` | Squad loadout screen |
-| `STATE_MISSION_EXPLORE` | In mission, concealed / stealth |
-| `STATE_MISSION_COMBAT` | In mission, active combat firefight |
-| `STATE_VICTORY` | Mission accomplished |
-| `STATE_DEFEAT` | Squad wiped / mission failed |
-| `STATE_RESISTANCE_RADIO` | Radio mode broadcast |
-
-*Each of the first six states also supports a `_LOOP` variant (e.g. `STATE_AVENGER_LOOP`) for repeated track playback.*
-
-</details>
-
-<details>
-<summary><b>Template Files Reference</b></summary>
-
-| File | Purpose |
-|---|---|
-| `xipod_settings.json` | Master pack declaration (identity, folders, stations, fx, force). |
-| `xipod_clock_soundtrack.json` | Running order for soundtrack packs. |
-| `xipod_clock_station.json` | Running order for radio station packs. |
-| `xipod_clock_dj.json` | Running order for DJ host packs. |
-| `ModPreview.jpg` | Steam preview image and in-game overlay album art. |
-| `<name>.XComMod` | Mod metadata file read by the uploader. |
-| `<name>.x2proj` | Linking file for the uploader. |
-
-</details>
+Alright, that covers just about everything. Have fun!
