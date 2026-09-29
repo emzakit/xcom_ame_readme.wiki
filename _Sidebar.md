@@ -10,7 +10,6 @@
 - [Something's wrong](Troubleshooting)
 - [FAQ](FAQ)
 - [Console commands](Console-commands)
-- [Programme a station](The-format-clock)
 - [Make a music pack](Making-a-music-pack)
 - [Stations](Stations)
 - [Changelog](Changelog) — *every release, and its checksums*
