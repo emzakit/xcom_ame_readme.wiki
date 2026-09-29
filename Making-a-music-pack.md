@@ -35,7 +35,7 @@ Whether you want to drop three favourite songs into the Avenger, build a full 24
 ## ⚖️ What you're allowed to upload
 
 <details>
-<summary><b>Click to expand legal notes and upload advice</b> — avoid getting your Steam account slapped</summary>
+<summary><b>Click to expand legal notes and upload advice</b></summary>
 
 Publishing audio to the Steam Workshop happens **under your own Steam account**, which makes it entirely your responsibility. Not ours. Not Valve's.
 
@@ -48,7 +48,6 @@ Realistically, people upload custom music packs all the time — that's how modd
 - **Applying audio effects** (radio filter, light vinyl crackle, slight room reverb, simulated shortwave interference) helps protect you. It fits the in-game resistance broadcast vibe, alters the master, and renders it useless as a pirated music download outside of XCOM.
 
 You're broadcasting under the Anarchy Music Engine banner now. ADVENT's not the only authority that can pull your plug — so broadcast clever.
-
 </details>
 
 ---
@@ -71,9 +70,6 @@ You're broadcasting under the Anarchy Music Engine banner now. ADVENT's not the 
 ---
 
 ## ⚡ Quickstart: Build a pack in 5 minutes
-
-<details open>
-<summary><b>The Core Steps (1 to 4)</b> — click to collapse</summary>
 
 ### 1. Copy the template
 1. Copy the `xipod_addon_name` folder to a working directory of your choice.
@@ -135,12 +131,8 @@ The template includes three running-order files:
 - `xipod_clock_dj.json` — a voice host who talks between records.
 
 Keep the one you need and delete the other two, or write everything directly into `xipod_settings.json`!
-</details>
 
 ## 🎚️ The Optional Bits & Audio FX
-
-<details>
-<summary><b>Click to expand FX overrides, looping, and random start</b></summary>
 
 ### Protecting Your Audio: `fx`
 Normally, players apply audio effect presets (reverb, radio EQ) to the game. If you have already mastered your tracks to sound like a vintage radio, double filtering sounds muddy. Override it in `xipod_settings.json`:
