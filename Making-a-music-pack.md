@@ -195,6 +195,7 @@ Instead of having filenames like `combat_01.mp3` or `track_14.ogg` show up in th
 }
 ```
 *Mapped titles display cleanly in the overlay and console. Any track not mapped safely falls back to its filename on disk.*
+</details>
 
 ## 5. Test it
 
