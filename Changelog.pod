@@ -23,6 +23,14 @@ unzipped to and run `Get-FileHash .\AnarchyME.exe`. Compare what it prints
 with the number below — they should match exactly, and upper or lower case
 doesn't matter.
 
+Download source code here:
+
+https://drive.google.com/drive/folders/1WSQk0aXRQExnR4gbJlhFQTb8tA83d_vo
+
+Why is it not on GitHub? Wasn’t fully explained to me, but the OG version had a Spotify and YouTube feature being routed through an audio channel and that seemed to have caused a stir and got all my accounts suspended for a while…
+
+This no longer has it, but I decided to play it safe.
+
 <!-- releases below, newest first -->
 
 ## v2.1.3
