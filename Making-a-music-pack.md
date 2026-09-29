@@ -355,7 +355,7 @@ Here is how you wire the entire hybrid beast in `xipod_settings.json`:
 
 ---
 
-## 🕐 The Format Clock Quick Rundown
+## 🕐 The Format Clock
 
 A format clock is what radio stations use to schedule programming: e.g. *ident -> presenter -> 2 songs -> advert -> 3 songs*.
 
