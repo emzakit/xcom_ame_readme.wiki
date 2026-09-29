@@ -230,34 +230,13 @@ To update an existing pack:
 2. Click the **item row**.
 3. Click **Upload a new version** or **Edit Item**.
 
----
-
-## 📻 Stations & The In-Game Dial
-
-Stations can be built by pack authors or crafted directly by players in the app's **Stations** tab:
-
-1. **Creating a station in GUI:** Type a name, hit **Create station**, choose a music folder with **Browse…**, and tick the game screens it plays on.
-2. **Default Station:** When multiple stations claim the same screen (e.g. two stations claiming the Avenger), the **Default station** button decides which one starts on launch.
-3. **Assigning a DJ:** Pick any installed DJ pack from the dropdown. Audition them beforehand using **Preview Jingle** and **Preview DJ**.
-4. **Songs between links:** Controls how many tracks play between DJ appearances (starts at 5 by default).
-5. **Break filters:** Toggle check boxes for *Jingles*, *Station idents*, *Ads*, *News*, *Weather*, or specific DJ banter styles (*Stories*, *Rants*).
-6. **In-game dial (`Ctrl+Alt+R`):** Shows active stations and allows immediate manual tuning while in-game.
-
----
-
-## Troubleshooting
-
-- **Pack doesn't appear in Addons:** Click **Refresh**. Verify the file is named `xipod_settings.json` (not `xipod_settings.json.txt`). Verify JSON syntax with no stray commas or unescaped backslashes.
-- **Pack appears with 0 tracks:** Ensure audio files sit directly in the state folders, not buried in sub-subfolders (unless specified via format clock).
-- **Pack has tracks but nothing plays:** Check that the game state you're on has audio assigned. Make sure forward slashes (`/`) are used in JSON paths.
-- **Station not appearing on dial:** Verify `"type": "radio"` is set, or that the station is declared in `"dial": { ... }` in `xipod_settings.json`. Remember that `type` cannot be set from a clock file.
-- **DJ has no music:** A DJ pack requires the listener to assign it to a station pointing at their music library. Check that the station card has a valid music folder selected.
+**And you're done! Easy, right? Keep reading if you want to get even more creative with this...**
 
 ---
 
 # I WANNA DO MORE!!!!
 
-##💥 The Powerhouse: Combining Clock, Soundtrack, DJ, and Stations##
+##💥 The Powerhouse: Combining Clock, Soundtrack, DJ, and Stations
 
 You are not forced to pick just *one* type. **You can combine all of them into a single, cohesive mod pack!**
 
@@ -501,5 +480,13 @@ Supported event triggers:
 *Events have built-in cooldowns and priority arbitration so multiple clips never talk over each other.*
 
 ---
+
+## Troubleshooting
+
+- **Pack doesn't appear in Addons:** Click **Refresh**. Verify the file is named `xipod_settings.json` (not `xipod_settings.json.txt`). Verify JSON syntax with no stray commas or unescaped backslashes.
+- **Pack appears with 0 tracks:** Ensure audio files sit directly in the state folders, not buried in sub-subfolders (unless specified via format clock).
+- **Pack has tracks but nothing plays:** Check that the game state you're on has audio assigned. Make sure forward slashes (`/`) are used in JSON paths.
+- **Station not appearing on dial:** Verify `"type": "radio"` is set, or that the station is declared in `"dial": { ... }` in `xipod_settings.json`. Remember that `type` cannot be set from a clock file.
+- **DJ has no music:** A DJ pack requires the listener to assign it to a station pointing at their music library. Check that the station card has a valid music folder selected.
 
 Alright, that covers just about everything. Have fun!
