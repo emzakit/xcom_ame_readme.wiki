@@ -1,10 +1,5 @@
-# 🕐 Programme your own station: The Format Clock
-
-**How to give a station a running order instead of a shuffle.**
-
-> 📦 **Full Music Pack & Station Guide:** The format clock is now fully integrated into the master guide: **[Making a music pack → The Format Clock Deep-Dive](Making-a-music-pack#-the-format-clock-deep-dive)**. Head over there if you're building a pack that combines format clocks with custom soundtracks, DJs, and live battlefield events!
-
-Radio people call a written running order a **format clock**. That's all the name means: an ident, then the host saying something, then a couple of tracks, then an advert — rather than your music just cycling round.
+<details>
+<summary>In-depth guide... it's a big one</summary>
 
 ```json
 {
@@ -26,46 +21,6 @@ Radio people call a written running order a **format clock**. That's all the nam
 ```
 
 Read that top to bottom and you can *hear* it. That's the entire idea.
-
----
-
-## Contents
-
-- [Where the file goes](#where-the-file-goes)
-- [Your first station](#your-first-station)
-- [`state`: where in the game your station plays](#state-where-in-the-game-your-station-plays)
-- [🗺️ Scoring the battlefield](#-scoring-the-battlefield) — *map, mission type, Chosen and Rulers*
-- [`pool`: the folder tree is your genre tree](#pool-the-folder-tree-is-your-genre-tree)
-- [Or name your files instead: `role`](#or-name-your-files-instead-role)
-- [Every setting a line can take](#every-setting-a-line-can-take)
-- [`one_of`: one line per break, never two](#one_of-one-line-per-break-never-two)
-- [Picking: rotation, in order, or once](#picking-rotation-in-order-or-once)
-- [Events: making the station talk back](#events-making-the-station-talk-back)
-- [The rule that stops it breaking](#the-rule-that-stops-it-breaking)
-- [A station's own sound](#a-stations-own-sound)
-- [How your DJ ends up in the game](#how-your-dj-ends-up-in-the-game)
-- [Shipping a DJ with no music](#shipping-a-dj-with-no-music) — *the one that changes what a pack can be*
-- [Shipping a station as a pack](#shipping-a-station-as-a-pack)
-- [Troubleshooting](#troubleshooting)
-- [A full worked example](#a-full-worked-example)
-
----
-
-## Where the file goes
-
-One file, called exactly `xipod_settings.json`, in the top level of your music folder — the same folder your `STATE_*` folders live in. It's a plain text file you can open in Notepad.
-
-```
-music/
-    xipod_settings.json         <- here
-    STATE_AVENGER/
-    STATE_RESISTANCE_RADIO/
-        jingles/
-        chatter/
-        music/
-```
-
-**Don't have one? Nothing changes.** No file means the app behaves normally — your `STATE_*` folders play the way they always did.
 
 ---
 
@@ -427,5 +382,6 @@ Put the same `stations` section in your pack's `xipod_settings.json`.
   }
 }
 ```
+</details>
 
 </details>
