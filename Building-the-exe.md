@@ -2,6 +2,14 @@
 
 **How to build the app from the source code, so you don't have to trust anyone's download.** This page is for developers and for anyone whose antivirus has made them suspicious.
 
+Download it here:
+
+https://drive.google.com/drive/folders/1WSQk0aXRQExnR4gbJlhFQTb8tA83d_vo
+
+Why is it not on GitHub? Wasn’t fully explained to me, but the OG version had a Spotify and YouTube feature being routed through an audio channel and that seemed to have caused a stir and got all my accounts suspended for a while…
+
+This no longer has it, but I decided to play it safe.
+
 It turns the Python code into a Windows program that runs on a machine with no Python installed. The in-game Workshop **mod** is built separately in ModBuddy from the source in `steam/XiPod/`, and isn't covered here.
 
 > 🎵 **Making a music pack needs none of this.** No SDK, no ModBuddy, no build at all — you copy a folder. See [Making a music pack](Making-a-music-pack).
