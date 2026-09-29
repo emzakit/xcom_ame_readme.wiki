@@ -135,8 +135,66 @@ The template includes three running-order files:
 - `xipod_clock_dj.json` — a voice host who talks between records.
 
 Keep the one you need and delete the other two, or write everything directly into `xipod_settings.json`!
-
 </details>
+
+## 🎚️ The Optional Bits & Audio FX
+
+<details>
+<summary><b>Click to expand FX overrides, looping, and random start</b></summary>
+
+### Protecting Your Audio: `fx`
+Normally, players apply audio effect presets (reverb, radio EQ) to the game. If you have already mastered your tracks to sound like a vintage radio, double filtering sounds muddy. Override it in `xipod_settings.json`:
+```json
+"fx": "none"
+```
+Or apply overrides selectively by folder or role:
+```json
+"fx": {
+  "folders": {
+    "Content/radio_music": "none"
+  },
+  "roles": {
+    "dj": "none"
+  }
+}
+```
+*(Folder rules beat role rules; role rules beat pack-wide rules.)*
+
+### Forcing Loops: `force.loop`
+For ambient background beds that should loop indefinitely on a screen rather than shuffling to another track:
+```json
+"force": {
+  "loop": ["STATE_AVENGER", "STATE_GEOSCAPE"]
+}
+```
+
+### Random Starting Points: `force.random_start`
+For hour-long DJ mix sets or full radio rips where starting at 0:00 every time would mean never hearing the second half:
+```json
+"force": {
+  "random_start": ["Content/long_mixes"]
+}
+```
+Files in these folders drop in at a random point when tuned, exactly like catching a real broadcast in progress. Jingles and DJ speech always start cleanly at 0:00.
+
+### Custom Tuning SFX: `sfx`
+Customize the shortwave static heard when tuning into your station:
+```json
+"sfx": {
+  "radio_switch": { "folder": "Content/sfx/static", "max_ms": 1500 }
+}
+```
+*Tuning audio resolution order: Station's own SFX -> Music folder's SFX -> Addon pack SFX -> Base mod default SFX.*
+
+### Custom Track Titles: `track_names`
+Instead of having filenames like `combat_01.mp3` or `track_14.ogg` show up in the in-game overlay, map filenames to clean, readable song titles:
+```json
+"track_names": {
+  "combat_01.mp3": "Viper's Nest - Tactical Mix",
+  "track_14.ogg": "Resistance Underground (feat. Mox)"
+}
+```
+*Mapped titles display cleanly in the overlay and console. Any track not mapped safely falls back to its filename on disk.*
 
 ## 5. Test it
 
@@ -483,65 +541,6 @@ Supported event triggers:
 </details>
 
 ---
-
-## 🎚️ The Optional Bits & Audio FX
-
-<details>
-<summary><b>Click to expand FX overrides, looping, and random start</b></summary>
-
-### Protecting Your Audio: `fx`
-Normally, players apply audio effect presets (reverb, radio EQ) to the game. If you have already mastered your tracks to sound like a vintage radio, double filtering sounds muddy. Override it in `xipod_settings.json`:
-```json
-"fx": "none"
-```
-Or apply overrides selectively by folder or role:
-```json
-"fx": {
-  "folders": {
-    "Content/radio_music": "none"
-  },
-  "roles": {
-    "dj": "none"
-  }
-}
-```
-*(Folder rules beat role rules; role rules beat pack-wide rules.)*
-
-### Forcing Loops: `force.loop`
-For ambient background beds that should loop indefinitely on a screen rather than shuffling to another track:
-```json
-"force": {
-  "loop": ["STATE_AVENGER", "STATE_GEOSCAPE"]
-}
-```
-
-### Random Starting Points: `force.random_start`
-For hour-long DJ mix sets or full radio rips where starting at 0:00 every time would mean never hearing the second half:
-```json
-"force": {
-  "random_start": ["Content/long_mixes"]
-}
-```
-Files in these folders drop in at a random point when tuned, exactly like catching a real broadcast in progress. Jingles and DJ speech always start cleanly at 0:00.
-
-### Custom Tuning SFX: `sfx`
-Customize the shortwave static heard when tuning into your station:
-```json
-"sfx": {
-  "radio_switch": { "folder": "Content/sfx/static", "max_ms": 1500 }
-}
-```
-*Tuning audio resolution order: Station's own SFX -> Music folder's SFX -> Addon pack SFX -> Base mod default SFX.*
-
-### Custom Track Titles: `track_names`
-Instead of having filenames like `combat_01.mp3` or `track_14.ogg` show up in the in-game overlay, map filenames to clean, readable song titles:
-```json
-"track_names": {
-  "combat_01.mp3": "Viper's Nest - Tactical Mix",
-  "track_14.ogg": "Resistance Underground (feat. Mox)"
-}
-```
-*Mapped titles display cleanly in the overlay and console. Any track not mapped safely falls back to its filename on disk.*
 
 </details>
 
