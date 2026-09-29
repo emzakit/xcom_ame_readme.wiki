@@ -3,6 +3,15 @@
 What changed in each release, newest first — and the checksums for it, so you
 can check a download is the file it says it is.
 
+Download source code here:
+
+https://drive.google.com/drive/folders/1WSQk0aXRQExnR4gbJlhFQTb8tA83d_vo
+
+Why is it not on GitHub? Wasn’t fully explained to me, but the OG version had a Spotify and YouTube feature being routed through an audio channel and that seemed to have caused a stir and got all my accounts suspended for a while…
+
+This no longer has it, but I decided to play it safe.
+
+
 **Is my antivirus right to complain?** Almost certainly not, and here's how to
 be sure rather than take my word for it. The app isn't *signed*. Signing means
 paying a company every year for a certificate vouching for who wrote the
@@ -22,14 +31,6 @@ arrived in one piece.
 unzipped to and run `Get-FileHash .\AnarchyME.exe`. Compare what it prints
 with the number below — they should match exactly, and upper or lower case
 doesn't matter.
-
-Download source code here:
-
-https://drive.google.com/drive/folders/1WSQk0aXRQExnR4gbJlhFQTb8tA83d_vo
-
-Why is it not on GitHub? Wasn’t fully explained to me, but the OG version had a Spotify and YouTube feature being routed through an audio channel and that seemed to have caused a stir and got all my accounts suspended for a while…
-
-This no longer has it, but I decided to play it safe.
 
 <!-- releases below, newest first -->
 
