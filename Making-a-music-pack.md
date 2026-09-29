@@ -190,7 +190,6 @@ Instead of having filenames like `combat_01.mp3` or `track_14.ogg` show up in th
 }
 ```
 *Mapped titles display cleanly in the overlay and console. Any track not mapped safely falls back to its filename on disk.*
-</details>
 
 ## 5. Test it
 
@@ -235,8 +234,6 @@ To update an existing pack:
 ---
 
 # I WANNA DO MORE!!!!
-
-##💥 The Powerhouse: Combining Clock, Soundtrack, DJ, and Stations
 
 You are not forced to pick just *one* type. **You can combine all of them into a single, cohesive mod pack!**
 
