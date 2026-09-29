@@ -87,12 +87,41 @@ You're broadcasting under the Anarchy Music Engine banner now. ADVENT's not the 
 
 ### 2. Drop your audio in
 Inside `Content/`, you'll find folders mapped to game states. Drop your audio files directly into the states you want to score:
-```
-Content/STATE_AVENGER/          <- music for the Avenger ship
-Content/STATE_GEOSCAPE/         <- music for the world map
-Content/STATE_MISSION_COMBAT/   <- music for firefights
-Content/STATE_MISSION_EXPLORE/  <- music for stealth / concealed exploration
-```
+
+<details>
+<summary><b>Folder Names (Game States)</b></summary>
+
+| Name | When it plays |
+|---|---|
+| `STATE_SHELL_MENU` | Main menu |
+| `STATE_AVENGER` | Avenger strategy deck |
+| `STATE_GEOSCAPE` | Geoscape holographic map |
+| `STATE_SQUADSELECT` | Squad loadout screen |
+| `STATE_MISSION_EXPLORE` | In mission, concealed / stealth |
+| `STATE_MISSION_COMBAT` | In mission, active combat firefight |
+| `STATE_VICTORY` | Mission accomplished |
+| `STATE_DEFEAT` | Squad wiped / mission failed |
+| `STATE_RESISTANCE_RADIO` | Radio mode broadcast |
+
+*Each of the first six states also supports a `_LOOP` variant (e.g. `STATE_AVENGER_LOOP`) for repeated track playback.*
+
+</details>
+
+<details>
+<summary><b>Template Files Reference</b></summary>
+
+| File | Purpose |
+|---|---|
+| `xipod_settings.json` | Master pack declaration (identity, folders, stations, fx, force). |
+| `xipod_clock_soundtrack.json` | Running order for soundtrack packs. |
+| `xipod_clock_station.json` | Running order for radio station packs. |
+| `xipod_clock_dj.json` | Running order for DJ host packs. |
+| `ModPreview.jpg` | Steam preview image and in-game overlay album art. |
+| `<name>.XComMod` | Mod metadata file read by the uploader. |
+| `<name>.x2proj` | Linking file for the uploader. |
+
+</details>
+
 - **Empty folders are safely skipped.** If you don't put music in a state, the game's default soundtrack keeps playing there.
 - **No nested subfolders without a clock.** The app reads the files directly inside each folder. If you want deep genre trees or subfolders, use a format clock (explained below).
 
@@ -190,45 +219,7 @@ Stations can be built by pack authors or crafted directly by players in the app'
 
 ---
 
-## 📚 Reference Tables
-
-<details>
-<summary><b>Folder Names (Game States)</b></summary>
-
-| Name | When it plays |
-|---|---|
-| `STATE_SHELL_MENU` | Main menu |
-| `STATE_AVENGER` | Avenger strategy deck |
-| `STATE_GEOSCAPE` | Geoscape holographic map |
-| `STATE_SQUADSELECT` | Squad loadout screen |
-| `STATE_MISSION_EXPLORE` | In mission, concealed / stealth |
-| `STATE_MISSION_COMBAT` | In mission, active combat firefight |
-| `STATE_VICTORY` | Mission accomplished |
-| `STATE_DEFEAT` | Squad wiped / mission failed |
-| `STATE_RESISTANCE_RADIO` | Radio mode broadcast |
-
-*Each of the first six states also supports a `_LOOP` variant (e.g. `STATE_AVENGER_LOOP`) for repeated track playback.*
-
-</details>
-
-<details>
-<summary><b>Template Files Reference</b></summary>
-
-| File | Purpose |
-|---|---|
-| `xipod_settings.json` | Master pack declaration (identity, folders, stations, fx, force). |
-| `xipod_clock_soundtrack.json` | Running order for soundtrack packs. |
-| `xipod_clock_station.json` | Running order for radio station packs. |
-| `xipod_clock_dj.json` | Running order for DJ host packs. |
-| `ModPreview.jpg` | Steam preview image and in-game overlay album art. |
-| `<name>.XComMod` | Mod metadata file read by the uploader. |
-| `<name>.x2proj` | Linking file for the uploader. |
-
-</details>
-
----
-
-# I wanna do MORE!
+# I WANNA DO MORE!!!!
 
 Good news! You can!
 
