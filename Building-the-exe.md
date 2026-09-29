@@ -72,56 +72,6 @@ dist/AnarchyME_v<version>.zip
 
 **Size, measured on the v2.0.0 build: 194 MB installed, 78.1 MB zipped.**
 
-## 🔢 Before a release
-
-Bump `__version__` in **`src/version.py`** first. It's the one number in the repo that has to be right — the zip is named from it, and every install compares what it finds against it.
-
-Then the zip `make_release.py` produces goes to **two places**, under **exactly the name it was given** in both.
-
-### 🎮 The Steam Workshop — where people actually get it now
-
-```bash
-venv\Scripts\python.exe tools/make_steam_item.py
-```
-
-That fills `steam/Binaries/` — the zip, `releases/CHANGELOG.txt`, the music pack template and a `xipod_release.json` manifest — from the files that already hold each of those facts, so nothing in the published item is a hand-typed second copy going stale on its own. It **doesn't upload**: publishing is a decision somebody makes, not a step a build script gets to take for them.
-
-Then upload that folder with the [Alternative Mod Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=1134322341) to **Anarchy Music Engine (XIPOD: Binaries)**, item [`3801304028`](https://steamcommunity.com/sharedfiles/filedetails/?id=3801304028).
-
-> ⚠️ **Use "Upload a new version", never the plain Upload button.** The plain one throws the item's id away and publishes a *second, duplicate* item — and every existing subscriber stays pointed at the old one, which you can no longer update.
-
-That item is deliberately separate from the [mod itself](https://steamcommunity.com/sharedfiles/filedetails/?id=3796844123), which keeps its own id. Steam re-scans an item every time it's published, so folding the app into the mod would put the one thing nobody can play without at risk on a release that never touched a line of its UnrealScript — and would make every subscriber re-download 80 MB of app to get a mod that didn't change.
-
-> ⚠️ **Steam owns the Workshop folder and wipes it on every update.** It lands in `steamapps\workshop\content\268500\3801304028`, and the contents are replaced wholesale each time you publish — so anyone running the app straight out of there loses their `xipod_config.json` and their presets the moment a new version goes up. **Unzip it somewhere of your own and run it from there** is the one instruction that has to survive into every place this route is explained; `steam/Binaries/readme.txt` is where the Workshop page's copy of it lives.
-
-Steam only refreshes Workshop items for games that are actually installed, and usually on launch — so something you publish today may not appear for somebody until the next time they start XCOM. That's normal, and worth knowing before you go looking for a bug that isn't there.
-
-### ☁️ Google Drive — still the fallback, and still what the app itself reads
-
-**Steam delivers the zip. It does not update the app.** The in-app updater reads the public Drive folder whose id lives in `version.DRIVE_FOLDER_ID`, and it has never heard of the Workshop. Skip the Drive upload and every install already out there silently stops finding updates, however current the Workshop item is. Both uploads, every release.
-
-**The filename is the only place the version lives.** That Drive folder has no notion of a tag, a title or a list of files — so the zip carries its own version in its name, and `updater.newest_asset` reads it straight back out. Rename the zip and nothing fails loudly; every install simply stops finding updates. `make_release.py` checks the name it produces against what the updater looks for, and refuses to build if the two disagree.
-
-### 🦠 Refresh the VirusTotal fingerprint
-
-"My antivirus flagged it" is the first question an unsigned mod app gets, and the answer is a report link. That link is built from a SHA-256 — a fingerprint of one exact build — so **every release needs a new one**.
-
-Every release's fingerprint and its report link live on the **[changelog page](https://github.com/emzakit/xcom_ame_readme/wiki/Changelog)**, which is the one place they are published. Nothing else in the project quotes a build's fingerprint any more: they used to be copied into five hand-maintained files, and `--write` kept four of them honest while silently being unable to reach the fifth, which quoted bare numbers with no URL for the search to match.
-
-**It's the EXE that's fingerprinted, never the zip.** An antivirus flags the program, so a report page built from the zip's fingerprint is a page nobody has ever scanned — a dead link in the one place whose entire job is answering that question. Anyone can check the build they downloaded against it:
-
-```powershell
-Get-FileHash .\AnarchyME.exe -Algorithm SHA256
-```
-
-`tools/virustotal_check.py` looks the build up and, with `--write`, rewrites every file in the repo that quotes an old report URL — it searches for them rather than carrying a list, because the time this was done by hand one file carried v1.0.1's fingerprint while another still had v1.0.0's and nobody had a way to notice.
-
-`tools/stamp_release_page.py` then adds the release to the changelog page. That page is **append-only** and `--write` refuses to open it: it rewrites *every* report URL in a file it fixes, which is right for a page about one build and would restamp the entire history of a page about all of them.
-
-`--upload` sends the whole program so it gets scanned in the first place; that publishes it and shares it with antivirus vendors, which is the point, but it's somebody's decision to make on purpose, so it's a flag and never the default. The key comes from `$env:VIRUSTOTAL_API_KEY` and is never written into a file.
-
-**Never rebuild a version that's already published.** Two different builds under one number means the updater will never offer the newer one to anyone, `build.json` will disagree with whatever zip is actually in the folder, and the published fingerprint will disagree with the program people have.
-
 ---
 
 ## 📁 Why a folder, not a single file
