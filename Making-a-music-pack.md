@@ -91,7 +91,6 @@ You're broadcasting under the Anarchy Music Engine banner now. ADVENT's not the 
 | `<name>.XComMod` | Mod metadata file read by the uploader. |
 | `<name>.x2proj` | Linking file for the uploader. |
 
-
 ### 2. Drop your audio in
 Inside `Content/`, you'll find folders mapped to game states. Drop your audio files directly into the states you want to score:
 
@@ -125,10 +124,14 @@ Open `xipod_settings.json` in Notepad. This file declares identity:
 *Never rename `xipod_settings.json` — that exact filename is how the engine discovers your pack.*
 
 ### 4. Say what it plays
-The template includes three running-order files:
-- `xipod_clock_soundtrack.json` — changes music as the player moves around the game (Avenger, Geoscape, Combat). **Most packs use this.**
-- `xipod_clock_station.json` — custom radio station tuned via the dial.
-- `xipod_clock_dj.json` — a voice host who talks between records.
+
+Your pack can be one of three primary flavors:
+
+| Type | What it does | How to declare it |
+|---|---|---|
+| **Soundtrack** | `xipod_clock_soundtrack.json` | Context-sensitive music that changes automatically with the game screen (ship, map, battle). Player never has to manually tune to it. | Default behavior! Just fill `folders` in `xipod_settings.json` or keep `xipod_clock_soundtrack.json`. |
+| **Station** | `xipod_clock_station.json` | A radio station that sits on the in-game overlay dial (`Ctrl+Alt+R`). The player tunes in deliberately, and it stays playing across screens. | Add `"type": "radio"` or list station entries under `"dial"` in `xipod_settings.json`. |
+| **DJ / Host** | xipod_clock_dj.json` | A personality pack with **no music of their own**. Jingles, idents, banter, and adverts that host the listener's own music library! | Add `"type": "host"` in `xipod_settings.json` and use `"yours": true` in the clock. |
 
 Keep the one you need and delete the other two, or write everything directly into `xipod_settings.json`!
 
@@ -231,9 +234,6 @@ To update an existing pack:
 
 ## 📻 Stations & The In-Game Dial
 
-<details>
-<summary><b>Click to expand Station UI controls & configuration</b></summary>
-
 Stations can be built by pack authors or crafted directly by players in the app's **Stations** tab:
 
 1. **Creating a station in GUI:** Type a name, hit **Create station**, choose a music folder with **Browse…**, and tick the game screens it plays on.
@@ -242,14 +242,10 @@ Stations can be built by pack authors or crafted directly by players in the app'
 4. **Songs between links:** Controls how many tracks play between DJ appearances (starts at 5 by default).
 5. **Break filters:** Toggle check boxes for *Jingles*, *Station idents*, *Ads*, *News*, *Weather*, or specific DJ banter styles (*Stories*, *Rants*).
 6. **In-game dial (`Ctrl+Alt+R`):** Shows active stations and allows immediate manual tuning while in-game.
-</details>
 
 ---
 
 ## Troubleshooting
-
-<details>
-<summary><b>Click to expand common issues & fixes</b></summary>
 
 - **Pack doesn't appear in Addons:** Click **Refresh**. Verify the file is named `xipod_settings.json` (not `xipod_settings.json.txt`). Verify JSON syntax with no stray commas or unescaped backslashes.
 - **Pack appears with 0 tracks:** Ensure audio files sit directly in the state folders, not buried in sub-subfolders (unless specified via format clock).
@@ -257,33 +253,13 @@ Stations can be built by pack authors or crafted directly by players in the app'
 - **Station not appearing on dial:** Verify `"type": "radio"` is set, or that the station is declared in `"dial": { ... }` in `xipod_settings.json`. Remember that `type` cannot be set from a clock file.
 - **DJ has no music:** A DJ pack requires the listener to assign it to a station pointing at their music library. Check that the station card has a valid music folder selected.
 
-</details>
-
 ---
 
 # I WANNA DO MORE!!!!
 
-Good news! You can!
+##💥 The Powerhouse: Combining Clock, Soundtrack, DJ, and Stations##
 
-<details>
-<summary><b>Soundtrack, Station, or DJ?</b></summary>
-
-Your pack can be one of three primary flavors:
-
-| Type | What it does | How to declare it |
-|---|---|---|
-| **Soundtrack** | Context-sensitive music that changes automatically with the game screen (ship, map, battle). Player never has to manually tune to it. | Default behavior! Just fill `folders` in `xipod_settings.json` or keep `xipod_clock_soundtrack.json`. |
-| **Station** | A radio station that sits on the in-game overlay dial (`Ctrl+Alt+R`). The player tunes in deliberately, and it stays playing across screens. | Add `"type": "radio"` or list station entries under `"dial"` in `xipod_settings.json`. |
-| **DJ / Host** | A personality pack with **no music of their own**. Jingles, idents, banter, and adverts that host the listener's own music library! | Add `"type": "host"` in `xipod_settings.json` and use `"yours": true` in the clock. |
-
-</details>
-
----
-
-<details>
-<summary><b>💥 The Powerhouse: Combining Clock, Soundtrack, DJ, and Stations</b></summary>
-
-Here is where Anarchy Music Engine truly shines. You are not forced to pick just *one* type. **You can combine all of them into a single, cohesive mod pack!**
+You are not forced to pick just *one* type. **You can combine all of them into a single, cohesive mod pack!**
 
 Because you can do that! Imagine a single pack that provides:
 1. **Atmospheric Background Soundtrack:** Moody synth on the Avenger and tense ambient music during stealth exploration.
@@ -291,20 +267,18 @@ Because you can do that! Imagine a single pack that provides:
 3. **Charismatic Radio DJ:** A presenter who pops in between songs on that station to crack jokes about Advent Burgers and whine about missing 99% hit chance shots.
 4. **Adaptive Battlefield Combat:** Special combat music that automatically kicks in when facing down the Chosen.
 
-> 📻 **Real-World Showcase: [Resistance Radio Remade (XIPOD)](https://steamcommunity.com/sharedfiles/filedetails/?id=3803922248)**
->
-> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3803922248">
->   <img src="https://raw.githubusercontent.com/emzakit/xcom_ame_readme/main/assets/mod_covers/mod_resistance_radio_remade.jpg" alt="Resistance Radio Remade" align="left" width="130" hspace="14">
-> </a>
->
-> Rebuilt from the ground up for Anarchy Music Engine from the original [Resistance Radio mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2863096697). It features eight full radio stations across blues, hip-hop, dance, classic rock, rock, metal, pop, and electro with baked reverb, exact track selection from the overlay, and auto-assigned DJ packs (Roy Hollis, Boom-Bap Steele, Roxy, Valentine Sable, Jetpack Jimmy, Duke Van Halen, Sister Don Daddy Cool, and DJ Donk On It)!
->
-> <br clear="left">
+Published examples collection:
 
-</details>
+https://steamcommunity.com/workshop/filedetails/?id=3785517540
+
+Subscribe to these and have a look at the files to see how they're wired up:
+
+* [Resistance Radio Remade](https://steamcommunity.com/sharedfiles/filedetails/?id=3803922248) - Radio station wiring with DJs
+* [Absolute Cinema](https://steamcommunity.com/sharedfiles/filedetails/?id=3801229186) - Complete soundtrack replacement, including radio stations
+* [XCOM: The Musical](https://steamcommunity.com/sharedfiles/filedetails/?id=3798400919) - Similar to the above, but a bit sillier
 
 <details open>
-<summary><b>🔥 Full Multi-Layer Hybrid Recipe (JSON)</b> — click to view</summary>
+<summary><b>Example JSON config for `xipod_settings.json` approach</b> — click to view</summary>
 
 Here is how you wire the entire hybrid beast in `xipod_settings.json`:
 
@@ -407,10 +381,9 @@ Here is how you wire the entire hybrid beast in `xipod_settings.json`:
 
 ## 🕐 The Format Clock Deep-Dive
 
-<details>
-<summary><b>Click to expand Format Clock mechanics</b> — pools, roles, picking rules, and weighted breaks</summary>
-
 A format clock is what radio stations use to schedule programming: e.g. *ident -> presenter -> 2 songs -> advert -> 3 songs*.
+
+This is how Anarchy Music Engine functions.
 
 ### 1. `pool`: Folder Tree is Your Genre Tree
 `pool` points to a folder, and picks from **everything underneath it**:
@@ -477,14 +450,9 @@ Want to create a personality pack without copyright worries? Ship the DJ chatter
 ```
 The listener assigns Echo to their own station, points it at 4,000 of their own songs, and your DJ hosts their library!
 
-</details>
-
 ---
 
 ## 🗺️ EXPERIMENTAL: Scoring the Battlefield
-
-<details>
-<summary><b>Click to expand battlefield conditions & reactive events</b> — scoring biomes, missions, and Chosen</summary>
 
 Sometimes this works well, sometimes it doesn't...
 
@@ -531,10 +499,7 @@ Supported event triggers:
 - `chosen_appeared` · `ruler_appeared`
 
 *Events have built-in cooldowns and priority arbitration so multiple clips never talk over each other.*
-</details>
 
 ---
-
-</details>
 
 Alright, that covers just about everything. Have fun!
